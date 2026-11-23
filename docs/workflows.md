@@ -42,6 +42,7 @@ Twelve core workflows from the activity analysis of Claude Code, Codex, OpenCode
 | `antislop-review` | `/antislop-review` | W10 Diseño UI / landing |
 | `motion-graphic` | `/motion-graphic` | W10 Diseño UI / landing |
 | `seo-audit` | `/seo-audit` | W7 Contenido, productos y docs |
+| `seo` | `/seo` | W7 Contenido, productos y docs |
 | `humanize` | `/humanize` | W7 Contenido, productos y docs |
 | `write-readme-opensource` | `/write-readme-opensource` | W7 Contenido, productos y docs |
 | `cleanup-worktrees-branches` | `/cleanup-worktrees-branches` | W5 Publicar y git |
