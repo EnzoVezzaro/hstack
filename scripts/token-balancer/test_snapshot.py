@@ -20,6 +20,8 @@ FIXTURE = {
     "cursor": {"provider": "cursor", "status": "ok",
                "buckets": [{"name": "Cursor Models", "usedPercent": 70}]},
     "kimi": {"provider": "kimi", "status": "unavailable", "error": "Not signed in to Kimi Code"},
+    "opencodeGo": {"provider": "opencodeGo", "status": "error",
+                   "error": "No OpenCode Go subscription exists for this account"},
     "minimaxCookieConfigured": False,
     "antigravityAccounts": [{"email": "someone@example.com"}],
 }
@@ -40,15 +42,46 @@ class SnapshotTest(unittest.TestCase):
         self.assertEqual(self.rows["kimi"]["band"], "unknown")
 
     def test_non_provider_keys_are_ignored(self):
-        self.assertEqual(set(self.rows), {"claude", "codex", "cursor", "kimi"})
+        self.assertEqual(set(self.rows), {"claude", "codex", "cursor", "kimi", "opencode-go"})
 
     def test_no_identity_leaks(self):
         out = json.dumps(snapshot.summarize(FIXTURE))
         self.assertNotIn("secret-id", out)
         self.assertNotIn("@", out)
+        self.assertNotIn("No OpenCode Go subscription exists for this account", out)
 
     def test_order_ready_first(self):
         self.assertEqual(snapshot.summarize(FIXTURE)[0]["provider"], "claude")
+
+    def test_opencode_go_subscription_error_is_separate_from_usage_limit(self):
+        row = self.rows["opencode-go"]
+        self.assertEqual(row["status"], "error")
+        self.assertIsNone(row["headroom"])
+        self.assertEqual(row["band"], "unknown")
+        self.assertEqual(row["error_class"], "no_go_subscription")
+        self.assertNotEqual(row["error_class"], "usage_limit")
+
+    def test_model_catalog_states(self):
+        model = "opencode/hy4-flash-free"
+        self.assertEqual(snapshot.model_availability(f"{model}\n")[model]["state"], "available")
+        self.assertEqual(snapshot.model_availability("opencode/other-model\n")[model]["state"], "unavailable")
+        unknown = snapshot.model_availability(None, "timeout")[model]
+        self.assertEqual(unknown["state"], "unknown")
+        self.assertEqual(unknown["error"], "timeout")
+        self.assertEqual(snapshot.model_availability("\n")[model]["state"], "unknown")
+
+    def test_agent_launch_availability_states(self):
+        self.assertEqual(snapshot.agent_availability({"opencode"})["opencode"]["state"], "available")
+        self.assertEqual(snapshot.agent_availability(set())["opencode"]["state"], "unavailable")
+        self.assertEqual(snapshot.agent_availability(set(), "timeout")["opencode"]["state"], "unknown")
+
+    def test_run_usage_limit_is_evidence_not_model_availability(self):
+        failure = snapshot.recent_usage_failure([{"sessionId": "secret-id", "title": "private"}])
+        self.assertEqual(failure["state"], "observed")
+        self.assertEqual(failure["matching_runs"], 1)
+        self.assertNotIn("secret-id", json.dumps(failure))
+        self.assertNotIn("private", json.dumps(failure))
+        self.assertEqual(snapshot.error_class("Free usage limit reached"), "usage_limit")
 
 
 if __name__ == "__main__":
