@@ -31,6 +31,7 @@ Layer 1 (assistant) routes; Layer 2 (Orca) owns live sessions; Layer 3 decides; 
 | Starting the day, planning a horizon, closing the day, or hunting blockers | [a-new-day](../a-new-day/SKILL.md), [plan-horizon](../plan-horizon/SKILL.md), [wrap-day](../wrap-day/SKILL.md), [blocker-radar](../blocker-radar/SKILL.md) |
 | The work belongs to a live Orca project or needs a director briefed | [relay-room](../relay-room/SKILL.md) |
 | Several agents need tasks, or their reports need checking | [coordinate-agents](../coordinate-agents/SKILL.md) |
+| Snapshot every reachable bot, resolve operational item gates, and verify live session closeout | [orca-bot-roster](../orca-bot-roster/SKILL.md) |
 | Check subscription quotas and choose a model for the next work across projects | [token-balancer](../token-balancer/SKILL.md) |
 | "Continue where you left off" | [resume-work](../resume-work/SKILL.md) |
 | Check every Orca project, resume interrupted work, and move it to an equally capable model | [resume-all](../resume-all/SKILL.md) |

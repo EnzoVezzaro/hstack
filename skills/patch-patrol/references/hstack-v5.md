@@ -158,6 +158,7 @@ The catalog separates commands by the layer that primarily runs them. Director c
 | [wrap-day](https://github.com/EnzoVezzaro/hstack/blob/main/skills/wrap-day/SKILL.md) | `/wrap-day` | 1 | Owner |
 | [blocker-radar](https://github.com/EnzoVezzaro/hstack/blob/main/skills/blocker-radar/SKILL.md) | `/any-blockers` | 1 with 2 | Owner |
 | [coordinate-agents](https://github.com/EnzoVezzaro/hstack/blob/main/skills/coordinate-agents/SKILL.md) | `/coordinate-agents` | 2 Orca | Layer 3 |
+| [orca-bot-roster](https://github.com/EnzoVezzaro/hstack/blob/main/skills/orca-bot-roster/SKILL.md) | `/orca-bot-roster` | 2 Orca | One dated row per reachable bot, with live item/session evidence |
 | [relay-room](https://github.com/EnzoVezzaro/hstack/blob/main/skills/relay-room/SKILL.md) | `/relay-room` | 2 | Layer 3 |
 | [resume-work](https://github.com/EnzoVezzaro/hstack/blob/main/skills/resume-work/SKILL.md) | `/resume-work` | 2 | Layer 3 |
 | [handoff](https://github.com/EnzoVezzaro/hstack/blob/main/skills/handoff/SKILL.md) | `/handoff` | 2 | Layer 3 |
