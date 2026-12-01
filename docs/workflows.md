@@ -75,6 +75,7 @@ Twelve core workflows from the activity analysis of Claude Code, Codex, OpenCode
 | `take-one-dude` | `/take-one-dude <project>` | Fast task ownership with a measured finish and concrete probes |
 | `benchmark` | `/benchmark` | Skill quality, harness loading and routing checks; see [benchmark.md](benchmark.md) |
 | `resume-all` | `/resume-all` | Portfolio-wide Orca resume with same-capability model mapping |
+| `orca-bot-roster` | `/orca-bot-roster` | Bot-by-bot roster, live assignment classification and verified next action |
 
 ## Routing: canonical procedures and small overrides
 
