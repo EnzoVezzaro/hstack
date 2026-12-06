@@ -1,26 +1,38 @@
 #!/usr/bin/env python3
-"""Read-only subscription headroom snapshot for the /token-balancer skill.
+"""Read-only provider headroom and OpenCode availability snapshot.
 
-Reads `orca account list --json` (result.rateLimits) and prints how much of
-each provider's allowance is left. It keeps only usage fields: no emails,
-account ids, credential sources or home paths leave this script. It never
-selects an account, launches an agent or changes a setting.
-
-Usage:
-  snapshot.py              # live Orca data, table
-  snapshot.py --json       # live Orca data, JSON
-  snapshot.py --input f    # a saved `orca account list --json` payload
+Reads Orca's structured account and installed-agent reports, OpenCode's model
+catalog, and a narrowly filtered Orca session search. No agents are launched.
+Only allowlisted fields and sanitized error classes leave this script.
 """
 
 import argparse
 import datetime as dt
 import json
+import re
 import subprocess
 import sys
 
-READY = 40  # headroom % at or above: fine for any bounded task
-TIGHT = 15  # headroom % at or above: small T0/T1 tasks only; below: hold
-SKIP_KEYS = {"usageMetadata"}
+READY = 40
+TIGHT = 15
+TARGET_MODELS = ("opencode/hy4-flash-free",)
+USAGE_LIMIT_TEXT = "Free usage limit reached"
+
+
+def run_json(command, timeout=20):
+    """Return parsed JSON, or a safe error class without raw stderr/stdout."""
+    try:
+        process = subprocess.run(command, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return None, "timeout"
+    except OSError:
+        return None, "command_unavailable"
+    if process.returncode:
+        return None, "command_failed"
+    try:
+        return json.loads(process.stdout), None
+    except (json.JSONDecodeError, TypeError):
+        return None, "invalid_json"
 
 
 def load(path=None):
@@ -28,20 +40,14 @@ def load(path=None):
         with open(path, encoding="utf-8") as fh:
             data = json.load(fh)
     else:
-        try:
-            p = subprocess.run(["orca", "account", "list", "--json"],
-                               capture_output=True, text=True, timeout=60)
-        except (OSError, subprocess.TimeoutExpired) as exc:
-            sys.exit(f"orca account list failed: {exc}")
-        try:
-            data = json.loads(p.stdout)
-        except json.JSONDecodeError:
-            sys.exit("orca account list did not return JSON; check `orca --help`.")
+        data, error = run_json(["orca", "account", "list", "--json"], timeout=60)
+        if error:
+            sys.exit(f"orca account list unavailable ({error}); subscription headroom is unknown.")
     if not data.get("ok", True):
-        sys.exit("orca account list returned ok=false.")
+        sys.exit("orca account list returned ok=false; subscription headroom is unknown.")
     limits = data.get("result", data).get("rateLimits")
     if not isinstance(limits, dict):
-        sys.exit("This Orca version reports no rateLimits; quota is unknown.")
+        sys.exit("This Orca version reports no rateLimits; subscription headroom is unknown.")
     return limits
 
 
@@ -49,19 +55,22 @@ def windows(entry):
     """Every usage window the provider reported, as (name, used%, reset)."""
     out = []
     for key in ("session", "weekly", "fableWeekly", "monthly"):
-        w = entry.get(key)
-        if isinstance(w, dict) and isinstance(w.get("usedPercent"), (int, float)):
-            out.append((key, w["usedPercent"], reset_of(w)))
-    for b in entry.get("buckets") or []:
-        if isinstance(b, dict) and isinstance(b.get("usedPercent"), (int, float)):
-            out.append((b.get("name", "bucket"), b["usedPercent"], reset_of(b)))
+        window = entry.get(key)
+        if isinstance(window, dict) and isinstance(window.get("usedPercent"), (int, float)):
+            out.append((key, window["usedPercent"], reset_of(window)))
+    for index, bucket in enumerate(entry.get("buckets") or [], start=1):
+        if isinstance(bucket, dict) and isinstance(bucket.get("usedPercent"), (int, float)):
+            out.append((f"bucket-{index}", bucket["usedPercent"], reset_of(bucket)))
     return out
 
 
-def reset_of(w):
-    if w.get("resetsAt"):
-        return dt.datetime.fromtimestamp(w["resetsAt"] / 1000).isoformat(timespec="minutes")
-    return w.get("resetDescription")
+def reset_of(window):
+    if window.get("resetsAt"):
+        return dt.datetime.fromtimestamp(window["resetsAt"] / 1000).isoformat(timespec="minutes")
+    description = window.get("resetDescription")
+    if isinstance(description, str) and re.fullmatch(r"\d{1,2}:\d{2}(?:\s?[AP]M)?", description):
+        return description
+    return None
 
 
 def band(headroom, wins):
@@ -72,46 +81,166 @@ def band(headroom, wins):
     return "ready" if headroom >= READY else "tight"
 
 
+def error_class(error):
+    """Classify provider text without returning any potentially identifying text."""
+    lowered = str(error or "").lower()
+    if "no opencode go subscription" in lowered or "no opencodego subscription" in lowered:
+        return "no_go_subscription"
+    if "free usage limit reached" in lowered or "usage limit" in lowered:
+        return "usage_limit"
+    if "not signed in" in lowered or "not configured" in lowered:
+        return "provider_not_configured"
+    return "provider_error" if error else None
+
+
 def summarize(limits):
     rows = []
     for name, entry in limits.items():
         if not isinstance(entry, dict) or "status" not in entry:
             continue
+        provider = entry.get("provider", name)
+        if provider == "opencodeGo" or name == "opencodeGo":
+            provider = "opencode-go"
         wins = windows(entry) if entry.get("status") == "ok" else []
-        headroom = 100 - max(u for _, u, _ in wins) if wins else None
-        binding = max(wins, key=lambda w: w[1]) if wins else None
+        headroom = 100 - max(used for _, used, _ in wins) if wins else None
+        binding = max(wins, key=lambda window: window[1]) if wins else None
+        err = error_class(entry.get("error"))
+        note = {
+            "no_go_subscription": "No OpenCode Go subscription reported by Orca.",
+            "usage_limit": "Provider reported a usage limit.",
+            "provider_not_configured": "Provider is not signed in or configured.",
+            "provider_error": "Provider status contains an error.",
+        }.get(err)
         rows.append({
-            "provider": entry.get("provider", name),
+            "provider": provider,
             "status": entry.get("status"),
             "plan": entry.get("planType"),
-            "windows": {w: u for w, u, _ in wins},
+            "windows": {window: used for window, used, _ in wins},
             "headroom": headroom,
             "binding_window": binding[0] if binding else None,
             "resets": binding[2] if binding else None,
             "band": band(headroom, wins),
-            "note": entry.get("error") if entry.get("status") != "ok" else None,
+            "error_class": err,
+            "note": note,
             "observed": reset_of({"resetsAt": entry["updatedAt"]}) if entry.get("updatedAt") else None,
         })
     order = {"ready": 0, "tight": 1, "hold": 2, "unknown": 3}
-    return sorted(rows, key=lambda r: (order[r["band"]], -(r["headroom"] or 0)))
+    return sorted(rows, key=lambda row: (order[row["band"]], -(row["headroom"] or 0)))
 
 
-def table(rows):
+def _agent_names(data):
+    agents = data.get("result", data).get("agents", [])
+    return {item.get("id") for item in agents if isinstance(item, dict) and isinstance(item.get("id"), str)}
+
+
+def agent_availability(agent_names, error=None):
+    output = {}
+    for agent in ("opencode", "opencode2"):
+        state = "unknown" if error else ("available" if agent in agent_names else "unavailable")
+        output[agent] = {"state": state, "source": "orca agent installed --json"}
+        if error:
+            output[agent]["error"] = error
+    return output
+
+
+def model_availability(catalog_text=None, error=None):
+    """Catalog presence is model availability evidence, not proof of quota/run success."""
+    catalog = set()
+    if catalog_text is not None:
+        for line in catalog_text.splitlines():
+            match = re.search(r"(?<![\w.-])([\w.-]+/[\w./+-]+)(?![\w./+-])", line)
+            if match:
+                catalog.add(match.group(1))
+    if catalog_text is not None and not catalog_text.strip() and not error:
+        error = "invalid_response"
+    output = {}
+    for model in TARGET_MODELS:
+        state = "unknown" if error or catalog_text is None else (
+            "available" if model in catalog else "unavailable"
+        )
+        output[model] = {"state": state, "source": "opencode models"}
+        if error:
+            output[model]["error"] = error
+    return output
+
+
+def recent_usage_failure(hits=None, error=None):
+    """Expose the existence of matching runs only; never return session metadata."""
+    if error or hits is None:
+        return {
+            "state": "unknown",
+            "source": 'orca search "Free usage limit reached" --agent opencode2 --sort newest --json',
+            "error": error or "no_search_result",
+        }
+    matching = [hit for hit in hits if isinstance(hit, dict)]
+    return {
+        "state": "observed" if matching else "not_observed",
+        "source": 'orca search "Free usage limit reached" --agent opencode2 --sort newest --json',
+        "matching_runs": len(matching),
+        "evidence": "Search matched the usage-limit phrase in OpenCode2 run history." if matching else None,
+    }
+
+
+def live_availability():
+    installed, agent_error = run_json(["orca", "agent", "installed", "--json"])
+    valid_agent_response = isinstance(installed, dict) and isinstance(installed.get("result", installed), dict)
+    agent_names = _agent_names(installed) if valid_agent_response and installed.get("ok", True) else set()
+    if installed and not installed.get("ok", True):
+        agent_error = "command_failed"
+    elif installed and not valid_agent_response:
+        agent_error = "invalid_json"
+
+    try:
+        process = subprocess.run(["opencode", "models"], capture_output=True, text=True, timeout=20)
+        catalog, model_error = (process.stdout, None) if process.returncode == 0 else (None, "command_failed")
+    except subprocess.TimeoutExpired:
+        catalog, model_error = None, "timeout"
+    except OSError:
+        catalog, model_error = None, "command_unavailable"
+
+    result, search_error = run_json([
+        "orca", "search", USAGE_LIMIT_TEXT, "--agent", "opencode2", "--sort", "newest", "--limit", "10", "--json"
+    ])
+    hits = result.get("result", {}).get("hits") if result and result.get("ok", True) else None
+    if result and not result.get("ok", True):
+        search_error = "command_failed"
+
+    return {
+        "agents": agent_availability(agent_names, agent_error),
+        "models": model_availability(catalog, model_error),
+        "recent_run_failure": recent_usage_failure(hits, search_error),
+    }
+
+
+def snapshot(limits, availability=None):
+    return {"subscriptions": summarize(limits), "opencode": availability or live_availability()}
+
+
+def table(data):
+    rows = data["subscriptions"]
     lines = [f"{'provider':<13}{'band':<9}{'left':>5}  {'binding window':<22}{'resets':<18}note"]
-    for r in rows:
-        left = f"{r['headroom']}%" if r["headroom"] is not None else "?"
-        lines.append(f"{r['provider']:<13}{r['band']:<9}{left:>5}  {(r['binding_window'] or '-'):<22}"
-                     f"{(r['resets'] or '-'):<18}{r['note'] or ''}")
+    for row in rows:
+        left = f"{row['headroom']}%" if row["headroom"] is not None else "?"
+        lines.append(f"{row['provider']:<13}{row['band']:<9}{left:>5}  {(row['binding_window'] or '-'):<22}"
+                     f"{(row['resets'] or '-'):<18}{row['note'] or ''}")
+    lines.append("\nOpenCode agents:")
+    for agent, item in data["opencode"]["agents"].items():
+        lines.append(f"  {agent}: {item['state']} ({item['source']}{', ' + item['error'] if item.get('error') else ''})")
+    lines.append("OpenCode models:")
+    for model, item in data["opencode"]["models"].items():
+        lines.append(f"  {model}: {item['state']} ({item['source']}{', ' + item['error'] if item.get('error') else ''})")
+    failure = data["opencode"]["recent_run_failure"]
+    lines.append(f"Recent OpenCode2 run failure: {failure['state']} ({failure.get('evidence') or failure.get('error') or failure['source']})")
     return "\n".join(lines)
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--input", help="saved `orca account list --json` payload")
-    ap.add_argument("--json", action="store_true", help="print JSON instead of a table")
-    args = ap.parse_args()
-    rows = summarize(load(args.input))
-    print(json.dumps(rows, indent=2) if args.json else table(rows))
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--input", help="saved `orca account list --json` payload")
+    parser.add_argument("--json", action="store_true", help="print JSON instead of a table")
+    args = parser.parse_args()
+    data = snapshot(load(args.input))
+    print(json.dumps(data, indent=2) if args.json else table(data))
 
 
 if __name__ == "__main__":
