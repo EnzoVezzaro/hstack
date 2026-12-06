@@ -28,4 +28,7 @@ git diff --check
 echo "V6 Git integration pilot fixtures"
 python3 docs/proposals/v6-git-pilot/validate.py
 
+echo "V6 design pilot fixtures"
+python3 docs/proposals/v6-design/validate.py
+
 echo "All repository checks passed."

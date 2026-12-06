@@ -27,7 +27,7 @@ class Policy(unittest.TestCase):
     def test_normal_handoff_records_orca_disposition(self):
         text = (ROOT / "skills/handoff/SKILL.md").read_text()
         closeout = next(line for line in text.splitlines() if "Record dedicated-workspace closeout" in line)
-        for phrase in ("Orca workspace ID", "Git head", "removed", "ready for authorized removal",
+        for phrase in ("only to the explicitly opted-in HSTACK v6 Git pilot", "Orca workspace ID", "Git head", "removed", "ready for authorized removal",
                        "retained", "named owner, next action and review date",
                        "manual content review", "never grants permission to delete"):
             self.assertIn(phrase, closeout)
