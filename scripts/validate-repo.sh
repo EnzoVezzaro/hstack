@@ -31,4 +31,7 @@ python3 docs/proposals/v6-git-pilot/validate.py
 echo "V6 design pilot fixtures"
 python3 docs/proposals/v6-design/validate.py
 
+echo "V6 Orca escalation preflight regressions"
+python3 scripts/orca-escalation/test_check.py
+
 echo "All repository checks passed."

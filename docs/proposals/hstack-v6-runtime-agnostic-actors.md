@@ -194,7 +194,7 @@ Chain: **worker -> supervisor -> director -> chief -> CEO Agent**.
 Rules:
 
 - Never disable auth, copy credentials, bypass a safety gate or fake an owner approval to clear a block.
-- A block that genuinely needs the owner gets exactly one Needs you item with a crisp question and scoped options; all other work continues in parallel.
+- Only an unapproved monetary commitment uses Needs you for a discretionary approval. An independently verified platform-required personal step gets a minimal handoff instead. Authorized operating decisions and QA stay in progress; unresolved ordinary dependencies or access wait with an owner and a next check. Follow the [V6 Orca escalation preflight](v6-orca-escalations.md) to deduplicate owner requests and keep unblocked work moving; it does not replace runtime permissions.
 - V5 "Escalating and downgrading" governs model cost tiers and is separate from this responsibility chain. V6 carries both, without conflating them.
 
 Acceptance: an HStack V6 implementation must be able to show, for any BLOCKED deliverable, the chain position, the named next hop, the concrete action and the decision boundary that was reached.
