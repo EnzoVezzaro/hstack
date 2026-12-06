@@ -23,4 +23,7 @@ python3 scripts/quality/test_handoff_lifecycle.py
 echo "[9/9] whitespace / diff hygiene"
 git diff --check
 
+echo "V6 Git integration pilot fixtures"
+python3 docs/proposals/v6-git-pilot/validate.py
+
 echo "All repository checks passed."

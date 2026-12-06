@@ -25,6 +25,8 @@ Layer 2 (Orca) routes the brief; Layer 3 defines the definition of done. See [hs
 6. **Deliver only when handoff was requested.** Use the supported Orca message/dispatch mechanism to send the brief to that verified receiver and record the delivery receipt. A saved brief with no receipt is **prepared / NOT SENT**, never "sent to <session>". If Orca is unavailable, output the brief as **NOT SENT** with the destination requirements and stop.
 7. **Close the ownership loop.** On a confirmed delivery, hand over ownership of the named task and stop working it yourself; on `accepted`, the receiver owns it; on `completed`, attach the receiver's evidence. A delivery receipt alone is not acceptance or completion.
 
+8. **Record dedicated-workspace closeout before marking a handoff completed.** Attach the exact repository, Orca workspace ID and Git head, and one disposition: **removed** (absence verified in Orca and Git); **ready for authorized removal** (reviewed remote integration, clean worktree, no active session or open PR); or **retained** (named owner, next action and review date). A squash or rebase needs the merged PR receipt tied to the original head plus manual content review; patch similarity is not enough. Primary/shared checkouts don't require a dedicated-workspace receipt. Handoff never grants permission to delete.
+
 ## Handover states
 
 Use exactly these labels in the report: **prepared** (brief saved, no delivery attempted), **NOT SENT** (delivery unavailable or blocked), **delivered** (receipt observed), **accepted** (receiver confirmed the task), **completed** (receiver reported evidence you can inspect). Never skip from prepared to accepted.
