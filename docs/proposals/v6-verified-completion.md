@@ -2,7 +2,7 @@
 
 ## Reverse-engineering 100x Engineer Skill
 
-Analyzed upstream read-only at [6559c269571de8a783a8bab9d4f27cc786a958d6](https://github.com/DeadInternetStudios/100x-engineer-skill/tree/6559c269571de8a783a8bab9d4f27cc786a958d6). The available REA skill is for video, so this is a source-level software analysis, not output from an REA executable. No upstream commands or hooks were executed.
+Analyzed upstream read-only at [6559c269571de8a783a8bab9d4f27cc786a958d6](https://github.com/DeadInternetStudios/100x-engineer-skill/tree/6559c269571de8a783a8bab9d4f27cc786a958d6). The pinned [REA software skill guidance](https://github.com/morluto/rea/blob/6c1d39e96edf788184ae26f87624171bb5dd09f5/.agents/skills/reverse-engineer-anything/SKILL.md) routes complete source repositories to normal source inspection unless the claim depends on shipped artifacts or runtime evidence. This report follows that route: it reconstructs entry points, state transitions, evidence checks and limitations. No REA executable, upstream commands or hooks were run.
 
 | Upstream entry point | Input and transition observed in source | HSTACK adaptation |
 | --- | --- | --- |
