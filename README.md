@@ -410,6 +410,7 @@ Where it lands is a choice, not a built-in: GitHub releases, Vercel, AWS, Google
 | [`/docs-content`](skills/docs-content/SKILL.md) | Docs, product data, or links have drifted away from reality. |
 | [`/write-readme-opensource`](skills/write-readme-opensource/SKILL.md) | A project is going public and needs a README and CONTRIBUTING written from the real code. |
 | [`/seo-audit`](skills/seo-audit/SKILL.md) | Search can't find you, and you'd like to know why, ranked by how much it hurts. |
+| [`/seo`](skills/seo/SKILL.md) | One front door for search and AI-answer visibility: audit read-only, fix only what you approve, then benchmark and measure. |
 | [`/security-backend`](skills/security-backend/SKILL.md) | Auth, endpoints, migrations, infra, or a key that ended up somewhere it shouldn't. Starts on a top-tier model. |
 | [`/skill-workbench`](skills/skill-workbench/SKILL.md) | You keep asking for the same thing. Turns it into a skill so you can stop asking. |
 

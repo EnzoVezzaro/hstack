@@ -41,6 +41,12 @@ Layer 2 (Orca) is the source of truth for workspaces and agents; Layer 4 does th
 6. Run `orca workspace cleanup run --json` only when the owner asks to apply their saved cleanup rules.
 7. Leave alive and unclear workspaces alone, and list them with the reason.
 
+## Prevent leftovers
+
+For every finished task with its own workspace, record one closeout disposition in the existing handoff: **removed**, **ready for authorized removal**, or **retained** with a named owner, next action and review date. A merged PR alone does not close the workspace. Wait for the remote default branch to contain the exact tip (or document separate squash-equivalence proof). Recheck the active agents, open PRs, uncommitted files, ignored assets, nested repositories and locks immediately before any removal. Preserve local-only evidence privately rather than adding it to a public repo. Use non-forced removal and verify both Orca and Git no longer list the workspace; treat branch deletion as a separate result.
+
+In a full H Stack checkout, run the non-destructive preflight: `python3 scripts/orca-closeout/check.py <worktree-path>` (use `--remote` and `--branch` for a different canonical base). A ready result still needs an open-PR check and explicit scope to remove. A retained result is not permission to change job status or bypass a check.
+
 ## Report
 
 Counts before and after, then: merged (with SHAs), removed, terminals closed, handoffs written, kept with reasons, and anything waiting on the owner. Include where the snapshot was saved.

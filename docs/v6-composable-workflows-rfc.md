@@ -76,6 +76,8 @@ Acceptance fixtures: mixed active and completed workspaces; dirty or unique unme
 
 The primary `/screens` workflow MAY gain a design mode and direct specialist alias `/design <project> <brief>` in a future implementation PR. This RFC is documentation only: it adds no 63rd skill, registers no route and changes no V5 behavior. Use [Awesome AI Tools for UI](https://github.com/maxbogo/awesome-ai-tools-for-ui) as the default discovery source for design jobs, with current source verification, selective tool use, original visual direction, and independent screenshot-based verification. The catalog is not an install bundle. Preserve all 62 legacy skills; the new design skill adds one specialist capability (63 total proposed), not another primary entry. Registry tests must cover both the original 62 and the new skill, including direct alias routing. Use this workflow for HSTACK's own v6 UI/UX as well as other projects.
 
+The [v6 design pilot](proposals/v6-design/README.md) supplies the specialist entry plus three internal stage skills. It does not register the route or increase the primary-command count. The Short's repositories are optional references; missing tools do not block an otherwise verifiable workflow. Audit-only remains read-only and a missing required visual check remains partial.
+
 ## Acceptance gates
 
 - [ ] At most 15 primary entries including /hstack; no hidden extra primary entries.

@@ -26,6 +26,8 @@ V6 is a staged proposal, not a released version or an implementation commitment.
 
 No V6 runtime is declared supported until its own acceptance evidence is attached. All exact command names, schema versions, provider models, availability, and migration choices remain proposals until reviewed and tested.
 
+The [v6 design pilot](v6-design/README.md) is a scoped example of composing specialist skills under the existing proposed `/screens` workflow, without installing third-party capabilities or changing the v5 baseline.
+
 ## Two distinct needs
 
 Agentix Bot Library provides versioned, ready-made role profiles, including executive roles, specialists and project directors. HSTACK Agent Factory composes and creates agents on demand from a task specification or an imported external profile, attaches compatible skills, selects an allowed execution backend and manages the lifecycle. The factory supports both ephemeral task agents and persistent actors; no Agentix installation is required. Neither project has a mandatory dependency on the other. Do not embed the Agentix organizational chart or copy its profiles into HSTACK.
