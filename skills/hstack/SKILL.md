@@ -63,6 +63,7 @@ Layer 1 (assistant) routes; Layer 2 (Orca) owns live sessions; Layer 3 decides; 
 | Make text sound like a person wrote it | [humanize](../humanize/SKILL.md) |
 | Prepare a project for open source | [write-readme-opensource](../write-readme-opensource/SKILL.md) |
 | SEO audit | [seo-audit](../seo-audit/SKILL.md) |
+| SEO or LLM search: audit, implement approved fixes, benchmark, or measure | [seo](../seo/SKILL.md) |
 | Auth, endpoints, migrations, infra, or exposed keys | [security-backend](../security-backend/SKILL.md) |
 | A repeated task deserves its own skill | [skill-workbench](../skill-workbench/SKILL.md) |
 | Hands-off mode: check every repo's PRs, work the queue until it's empty, repeat | [stoner](../stoner/SKILL.md) |
