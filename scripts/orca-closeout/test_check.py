@@ -58,9 +58,11 @@ class CloseoutTests(unittest.TestCase):
         self.assertIn("workspace HEAD is not an ancestor of the remote base", self.probe())
 
     def test_remote_change_without_fetch_blocks_closeout(self):
+        cached = self.git(self.primary, "rev-parse", "refs/remotes/origin/main").strip()
         self.git(self.primary, "commit", "--allow-empty", "-m", "new upstream")
-        # Push over a direct URL so the configured origin tracking ref stays stale.
-        self.git(self.primary, "push", str(self.remote), "main")
+        self.git(self.primary, "push", "origin", "main")
+        # Force a stale tracking-ref fixture independently of Git push behavior.
+        self.git(self.primary, "update-ref", "refs/remotes/origin/main", cached)
         self.assertIn("cached base does not match live remote; fetch and recheck", self.probe())
 
     def test_active_and_unfinished_workspace_block(self):
