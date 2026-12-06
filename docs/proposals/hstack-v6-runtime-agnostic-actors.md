@@ -199,6 +199,8 @@ Rules:
 
 Acceptance: an HStack V6 implementation must be able to show, for any BLOCKED deliverable, the chain position, the named next hop, the concrete action and the decision boundary that was reached.
 
+Before closing or restarting an interrupted Git task in the V6 pilot, use the [verified-completion and bounded recovery preflight](v6-verified-completion.md). Current independent evidence can permit manual closeout; missing evidence requires one bounded next step or a documented hold, never false completion. This does not grant runtime permissions.
+
 ## Open design questions
 
 1. Should HStack own a minimal on-disk actor registry, or expose an interface with multiple backends from day one?

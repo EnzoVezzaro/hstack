@@ -34,4 +34,7 @@ python3 docs/proposals/v6-design/validate.py
 echo "V6 Orca escalation preflight regressions"
 python3 scripts/orca-escalation/test_check.py
 
+echo "V6 verified completion and recovery regressions"
+python3 scripts/orca-completion/test_check.py
+
 echo "All repository checks passed."
