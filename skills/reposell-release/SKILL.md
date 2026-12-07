@@ -8,13 +8,13 @@ metadata:
 
 # Sell a repo with reposell
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 Uses [reposell](https://github.com/EnzoVezzaro/reposell), the repository-to-repository listing protocol: signed releases, a `/sell` storefront, and Stripe Payment Links. No server, no database.
 
-## HStack V5 role
+## HStack V6 role
 
 Layer 4 runs the CLI and the checks at T0 or T1; Layer 3 reviews the audit at T2; the owner approves anything involving money or a public listing.
 

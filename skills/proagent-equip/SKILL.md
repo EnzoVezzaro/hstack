@@ -8,13 +8,13 @@ metadata:
 
 # Equip a worker with ProAgents
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 Uses [ProAgents](https://github.com/EnzoVezzaro/proagents), which gives an existing coding agent a profession: expertise, methods, rules, tools, and verification practices.
 
-## HStack V5 role
+## HStack V6 role
 
 Layer 3 picks the profile; Layer 4 runs equipped at T0 or T1. A good profile is often cheaper than escalating to a bigger model; try it before moving up a tier.
 

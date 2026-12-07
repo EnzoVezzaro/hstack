@@ -1,6 +1,6 @@
 # Workflows
 
-For the V5 roles and the economics behind these skills, see [hstack-v5.md](hstack-v5.md).
+For the active operating model, see [HSTACK v6](hstack-v6.md).
 
 Twelve core workflows from the activity analysis of Claude Code, Codex, OpenCode, and Freebuff prompts, plus the commands added for work the analysis did not cover. Counts and flows are approximate; they come from keyword classification. The W1–W12 labels are historical taxonomy, not active instructions inside skills.
 
@@ -10,6 +10,8 @@ Twelve core workflows from the activity analysis of Claude Code, Codex, OpenCode
 |---|---|---|
 | `implement-feature` | `/implement-feature` | W1 Implementar funcionalidad |
 | `verify-and-fix` | `/verify-and-fix` | W2 Verificar y arreglar |
+| `orca-bot-roster` | `/orca-bot-roster` | Live ownership, work status and next action |
+| `hstack-v6` | `/hstack-v6` | Parallel CEO work waves and verified closeout |
 | `coordinate-agents` | `/coordinate-agents` | W3 Coordinar agentes |
 | `research-explain` | `/research-explain` | W4 Investigar y explicar |
 | `publish-git` | `/publish-git` | W5 Publicar y git |

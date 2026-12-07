@@ -8,7 +8,7 @@ metadata:
 
 # Token balancer
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill. Resolve the actual projects, check live state, preserve unrelated work, and keep observed numbers separate from assumptions.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill. Resolve the actual projects, check live state, preserve unrelated work, and keep observed numbers separate from assumptions.
 
 ## Purpose
 
@@ -17,9 +17,9 @@ Keep work moving across the owner's Orca projects. Read how much of each subscri
 **Example:** `/token-balancer <project-a> <project-b>`: what can each project's next task run on right now?
 **Example:** `/token-balancer every 2h until Friday, <project>`: the same check on a schedule.
 
-## HStack V5 role
+## HStack V6 role
 
-Layer 2 (Orca) supplies live usage, accounts, worktrees, and agent state. Layer 1 turns it into a recommendation for the owner or the project's director to apply. See [hstack-v5.md](references/hstack-v5.md).
+Layer 2 (Orca) supplies live usage, accounts, worktrees, and agent state. Layer 1 turns it into a recommendation for the owner or the project's director to apply. See [hstack-v6.md](references/hstack-v6.md).
 
 **Model tier:** T0 collects and formats the snapshot; use T1 when evidence conflicts or several projects compete for the same allowance. See [model-routing.md](references/model-routing.md).
 

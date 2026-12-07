@@ -8,12 +8,12 @@
 </p>
 
 <p align="center">
-  <img alt="62 skills" src="https://img.shields.io/badge/skills-62-3b5336?style=for-the-badge">
+  <img alt="65 skills" src="https://img.shields.io/badge/skills-65-3b5336?style=for-the-badge">
   <img alt="$50 a month with optional OpenCode Go" src="https://img.shields.io/badge/whole%20crew-%2450%2Fmo-ffc44a?style=for-the-badge&labelColor=0e1413">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-0e1413?style=for-the-badge"></a>
 </p>
 
-# HSTACK
+# HSTACK v6
 
 <p align="center">
   <img src="assets/brand/hstack-avatar.png" alt="My avatar: a screaming cartoon baby with clenched fists on a red disc" width="112"><br>
@@ -22,7 +22,7 @@
 
 I run a small crew of AI agents for $40 a month, or $50 with optional OpenCode Go for director work. One of them listens to me, two of them make the decisions, and a handful of free ones do the typing. It took five versions to get here. Somewhere around the third one, I stopped babysitting terminals and started finishing my coffee while it was still warm. Now I just enjoy it with some green while I talk to Codex / ChatGPT.
 
-HSTACK (read "high stack") is my setup, written down as 62 agent skills for coordinating work across multiple repositories. It runs on one rule: expensive models make decisions and cheap models do the work. The paid models plan and review; the free ones write the code. Nothing gets merged, deployed, or deleted until I say yes.
+HSTACK (read "high stack") is my setup, written down as 65 agent skills for coordinating work across multiple repositories. It runs on one rule: expensive models make decisions and cheap models do the work. The paid models plan and review; the free ones write the code. Nothing gets merged, deployed, or deleted until I say yes.
 
 The skills are plain [Agent Skills](https://agentskills.io), a folder of `skills/<name>/SKILL.md` files, so they work in Claude Code, Codex, OpenCode, Cursor, and most agents that read the format.
 
@@ -57,7 +57,7 @@ cp -R hstack/skills/* ~/.claude/skills/   # Claude Code
 cp -R hstack/skills/* ~/.codex/skills/    # Codex
 ```
 
-Restart your agent so it notices the new skills. Every skill folder carries its required contract, V5 roles and model-routing references in `references/`, generated from this repository's docs and drift-checked, so a plain copy works without any adjacent docs folder.
+Restart your agent so it notices the new skills. Every skill folder carries its required contract, V6 roles and model-routing references in `references/`, generated from this repository's docs and drift-checked, so a plain copy works without any adjacent docs folder.
 
 For a checked payload, including a single skill, use the installer from a clone:
 
@@ -79,22 +79,16 @@ Installing a skill does **not** install the other skills it mentions, or any ext
   </picture>
 </p>
 
-## What's new in v5.3.0
+## What's new in v6.0.1
 
-- H Stack is explicitly multi-repo: name `<project>` in each request, and name every repo when work spans projects.
-- `/take-one-dude` drives a request to completion, choosing focused or repeated execution when useful and proving the result with concrete probes.
-- `/token-balancer` periodically reviews Orca subscription limits and recommends a model using remaining capacity and observed performance.
-- Browser and desktop visual passes now share `/visual-test`, replacing `/visual-test-ego-lite` and `/visual-test-computer-use`.
-- OpenCode Go is an optional Director model for an additional $10/month, bringing the crew from $40 to $50/month.
-- An animated V1-to-V5 history shows the toolchain, the shift from single-project to mixed to multi-repo scope, and why the final system combines free execution with paid decision models.
-- `/benchmark` checks skills and the stack in fresh environments; the first keyless results are in [docs/benchmark-results.md](docs/benchmark-results.md).
-- The catalog audit records proposed future consolidation separately from shipped changes.
-
-Release notes: [v5.3.0](https://github.com/EnzoVezzaro/hstack/releases/tag/v5.3.0).
+- [Orca bot roster](skills/orca-bot-roster/SKILL.md) reports who owns each task, who is actually running, and why any work is waiting.
+- [HSTACK v6](skills/hstack-v6/SKILL.md) plans disjoint work in parallel and leaves real dependencies with an owner and a wake. Orca, not the planner or a Dot, dispatches and records the runs.
+- The checkout includes verification, recovery and escalation guards. The [cutover guide](docs/hstack-v6-cutover.md) covers the pinned CEO install, the read-only canary and rollback.
+- The supported live backend is Orca. Runtime-neutral actors and the v5/v6 performance comparison are not release claims. [V5 history and economics](docs/hstack-v5.md) are preserved for context.
 
 ## The skill execution contract
 
-All 62 skills follow the same [HStack execution contract](docs/skill-contract.md): resolve the real project and worktree, use live Orca state only after confirming the runtime, keep one owner per bounded task, verify on the reported revision, and require explicit approval for outward-facing changes. Source-skill names do not mean those tools are installed. If Orca is unavailable, a director brief remains **unsent**, never a fabricated handoff.
+All 65 skills follow the same [HStack execution contract](docs/skill-contract.md): resolve the real project and worktree, use live Orca state only after confirming the runtime, keep one owner per bounded task, verify on the reported revision, and require explicit approval for outward-facing changes. Source-skill names do not mean those tools are installed. If Orca is unavailable, a director brief remains **unsent**, never a fabricated handoff.
 
 See the [60-skill audit from November 22, 2026](docs/skill-audit-2026-11-22.md); `/benchmark` and `/resume-all` were added after it. The current slash commands are preserved; the [consolidation proposal](docs/consolidation-proposal.md) is not a migration.
 
@@ -172,7 +166,7 @@ Prices and model availability change; the figures here describe my setup, not a 
 ## The whole map
 
 <details open>
-<summary><b>Every layer, every model, and all 62 skills, top to bottom</b></summary>
+<summary><b>Historical V5 architecture artwork and skill map</b></summary>
 
 <p align="center">
   <picture>

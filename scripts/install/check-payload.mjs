@@ -11,7 +11,7 @@ if (!skillRoot || names.length === 0) {
   console.error('usage: check-payload.mjs <skills-dir> <skill>...');
   process.exit(2);
 }
-const REQUIRED = ['skill-contract.md', 'hstack-v5.md', 'model-routing.md'];
+const REQUIRED = ['skill-contract.md', 'hstack-v6.md', 'model-routing.md'];
 const errors = [];
 let links = 0;
 

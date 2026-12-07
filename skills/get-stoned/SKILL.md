@@ -8,13 +8,13 @@ metadata:
 
 # Get stoned: divergent thinking
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 Structured idea generation. Go wide first, judge later, and keep the strange ideas long enough to see whether one of them is the good one.
 
-## HStack V5 role
+## HStack V6 role
 
 Layer 4 workers generate ideas in parallel; Layer 3 judges them and picks what to prototype.
 

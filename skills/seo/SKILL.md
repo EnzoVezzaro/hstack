@@ -10,11 +10,11 @@ metadata:
 
 One front door for search work. It picks the route, keeps the default read-only, and hands specialist work to the right skill. It works the same in Codex, Claude Code and OpenCode.
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills and the specialist skills below are **optional companions**, not installed with this skill. Nothing here installs them for you.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills and the specialist skills below are **optional companions**, not installed with this skill. Nothing here installs them for you.
 
-## HStack V5 role
+## HStack V6 role
 
-Layer 3 ranks the issues and decides which fixes are worth doing; Layer 4 applies only the fixes the owner agreed to. See [hstack-v5.md](references/hstack-v5.md).
+Layer 3 ranks the issues and decides which fixes are worth doing; Layer 4 applies only the fixes the owner agreed to. See [hstack-v6.md](references/hstack-v6.md).
 
 **Model tier:** T0 collects page data, crawl results and measurements; T2 ranks issues and decides the plan. See [model-routing.md](references/model-routing.md).
 

@@ -8,7 +8,7 @@ metadata:
 
 # Relay room — brief the live Orca project
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill. Layer 1 receives the request; Layer 2 discovers and routes through Orca; Layer 3 decides and accepts; Layer 4 executes. A T0 agent can collect status, a T2 director owns substantive decisions, and workers use the cheapest capable tier.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill. Layer 1 receives the request; Layer 2 discovers and routes through Orca; Layer 3 decides and accepts; Layer 4 executes. A T0 agent can collect status, a T2 director owns substantive decisions, and workers use the cheapest capable tier.
 
 Route a concrete `<project>` task to its **existing** Orca director, or prepare a handoff ready for that director when there is no accessible live session. This is project coordination, not a game, simulated room, new agent persona, or replacement for Orca.
 

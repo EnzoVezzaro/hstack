@@ -8,13 +8,13 @@ metadata:
 
 # Let me watch
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 Put the running project in front of the user and leave it running.
 
-## HStack V5 role
+## HStack V6 role
 
 Layer 4 starts what is needed; Layer 5 (Ego Lite, or the app window itself) shows it.
 

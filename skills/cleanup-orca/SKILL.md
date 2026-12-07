@@ -8,13 +8,13 @@ metadata:
 
 # Clean up Orca
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 "Let's clean up, merge what you can, and close as much as possible." The goal is an Orca sidebar that only shows work that is still alive.
 
-## HStack V5 role
+## HStack V6 role
 
 Layer 2 (Orca) is the source of truth for workspaces and agents; Layer 4 does the sweep; Layer 3 decides merges; the owner approves one batch of merges and removals.
 

@@ -8,9 +8,9 @@ metadata:
 
 # Horizon loop: repeat until the goal
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
-## HStack V5 role
+## HStack V6 role
 
 Layer 4 workers run the iterations; Layer 3 sets the goal and steps in on a stall.
 

@@ -37,4 +37,7 @@ python3 scripts/orca-escalation/test_check.py
 echo "V6 verified completion and recovery regressions"
 python3 scripts/orca-completion/test_check.py
 
+echo "V6 Orca independent-wave planner regressions"
+python3 scripts/orca-parallel/test_plan.py
+
 echo "All repository checks passed."

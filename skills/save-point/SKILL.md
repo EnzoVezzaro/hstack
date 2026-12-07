@@ -8,15 +8,15 @@ metadata:
 
 # Save point — restore verified behavior
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 Regression diagnosis using a verified known-good baseline.
 
-## HStack V5 role
+## HStack V6 role
 
-Layer 4 compares with the last good version; Layer 3 decides the repair. See [hstack-v5.md](references/hstack-v5.md).
+Layer 4 compares with the last good version; Layer 3 decides the repair. See [hstack-v6.md](references/hstack-v6.md).
 
 **Model tier:** T1. Escalate to T2 when the cause spans several releases. See [model-routing.md](references/model-routing.md).
 

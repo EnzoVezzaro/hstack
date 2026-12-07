@@ -8,13 +8,13 @@ metadata:
 
 # HAF: hunt for weird UI inspiration
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 Goes looking for interfaces that are stranger and better than the usual, and comes back with references you can actually use.
 
-## HStack V5 role
+## HStack V6 role
 
 Layer 5 (Ego Lite) browses and takes screenshots; Layer 4 collects and annotates; Layer 3 turns the references into design directions.
 

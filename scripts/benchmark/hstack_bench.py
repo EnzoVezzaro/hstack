@@ -68,7 +68,7 @@ def fresh_env(root, label, skills_dir, install):
         shutil.copytree(skills_dir, dest, dirs_exist_ok=True)
         installed = len(discover(dest))
         # The distributed payload must be self-contained; no adjacent root docs.
-        required = ("skill-contract.md", "hstack-v5.md", "model-routing.md")
+        required = ("skill-contract.md", "hstack-v6.md", "model-routing.md")
         for skill in discover(dest):
             for name in required:
                 if not (skill / "references" / name).is_file():

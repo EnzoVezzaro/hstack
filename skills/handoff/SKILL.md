@@ -8,11 +8,11 @@ metadata:
 
 # Hand off to another agent
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
-## HStack V5 role
+## HStack V6 role
 
-Layer 2 (Orca) routes the brief; Layer 3 defines the definition of done. See [hstack-v5.md](references/hstack-v5.md).
+Layer 2 (Orca) routes the brief; Layer 3 defines the definition of done. See [hstack-v6.md](references/hstack-v6.md).
 
 **Model tier:** T0 writes the brief from the record; T2 reviews it when the next agent works on something risky. See [model-routing.md](references/model-routing.md).
 

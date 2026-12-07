@@ -8,13 +8,13 @@ metadata:
 
 # Check GitHub
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 A focused search on GitHub. For a broader question that needs the web and an explanation, use `research-explain`.
 
-## HStack V5 role
+## HStack V6 role
 
 Layer 4 searches; Layer 3 makes the recommendation when one is asked for.
 

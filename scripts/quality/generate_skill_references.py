@@ -22,7 +22,7 @@ DOCS = ROOT / "docs"
 SKILLS = ROOT / "skills"
 REPO = "https://github.com/EnzoVezzaro/hstack/blob/main"
 RAW = "https://raw.githubusercontent.com/EnzoVezzaro/hstack/main"
-REQUIRED = ("skill-contract.md", "hstack-v5.md", "model-routing.md")
+REQUIRED = ("skill-contract.md", "hstack-v6.md", "model-routing.md")
 HEADER = "<!-- Generated from docs/{name} by scripts/quality/generate_skill_references.py; do not edit. -->\n\n"
 
 

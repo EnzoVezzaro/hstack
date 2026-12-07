@@ -8,15 +8,15 @@ metadata:
 
 # Interface check — observed interface defects
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 Real runtime inspection for user-facing interfaces.
 
-## HStack V5 role
+## HStack V6 role
 
-Layer 5 (Ego Lite or computer use) inspects the real screen; Layer 3 decides the fixes. See [hstack-v5.md](references/hstack-v5.md).
+Layer 5 (Ego Lite or computer use) inspects the real screen; Layer 3 decides the fixes. See [hstack-v6.md](references/hstack-v6.md).
 
 **Model tier:** T1 inspects; T2 decides design fixes. See [model-routing.md](references/model-routing.md).
 

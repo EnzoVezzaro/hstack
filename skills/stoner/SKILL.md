@@ -8,13 +8,13 @@ metadata:
 
 # Stoner mode
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 Set it and walk away. One cycle: **scan Orca repos → check PRs on each → prioritize → work the queue until it's empty → check PRs again.** The loop keeps going until you stop it, the budget runs out, or there is nothing left to do.
 
-## HStack V5 role
+## HStack V6 role
 
 Layer 2 (Orca) supplies repos, workspaces, and agents; Layer 3 ranks the queue and accepts results; Layer 4 workers do the tasks; the owner approves merges and anything else that can't be undone.
 

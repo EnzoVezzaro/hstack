@@ -8,11 +8,11 @@ metadata:
 
 # Clean up disk space
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
-## HStack V5 role
+## HStack V6 role
 
-Layer 4 measures; the owner confirms every deletion. See [hstack-v5.md](references/hstack-v5.md).
+Layer 4 measures; the owner confirms every deletion. See [hstack-v6.md](references/hstack-v6.md).
 
 **Model tier:** T0. See [model-routing.md](references/model-routing.md).
 
