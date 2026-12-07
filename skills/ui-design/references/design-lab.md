@@ -1,0 +1,8 @@
+# Design lab: one experiment at a time
+
+Use this only when the user wants to explore a design idea or compare interactions. It does not add a new role, scheduler or release path.
+
+1. With `haf` if available, pick one relevant reference. Describe the technique in one sentence and why it could help someone. For example, [Meng To's interactive map review](https://github.com/MengTo/Skills/blob/ce62413effcfca620acaa36b983bb97732c562b8/agent-skills/3d/interactive-topography/SKILL.md) keeps selection usable with the animation turned off, and tests touch-sized layouts and keyboard selection. Read the reference rather than installing the pack or following its tool setup. Use original or authorized assets.
+2. Before building, write down the baseline, one improvement you can check, and the failure conditions. Keep both versions in an isolated preview or fixture with the same content and task. If the baseline is a deliberately simple mock, say so: it is not the current product.
+3. With the existing `visual-test` workflow, run the same task on both versions. On an interactive web prototype, cover pointer, keyboard (including visible focus), and a phone-width touch path. With reduced motion on, repeat the task without the effect. Capture the end state and any failure. Name the device or emulation; do not infer mobile hardware or native desktop behavior from browser emulation.
+4. Recommend keeping the design only if the intended benefit was observed and the main flow did not regress. Record revision, input modes, results for each version, screenshots, what was not measured, and whether to keep or discard. Recheck in the actual product before proposing rollout. Existing owners and closeout rules still apply; a prototype pass is not release approval.
