@@ -40,4 +40,10 @@ python3 scripts/orca-completion/test_check.py
 echo "V6 Orca independent-wave planner regressions"
 python3 scripts/orca-parallel/test_plan.py
 
+echo "V6 read-only package canary"
+python3 -B scripts/orca-parallel/canary.py
+
+echo "V6 scoped CEO installation and rollback regressions"
+python3 scripts/install/test_ceo_v6_install.py
+
 echo "All repository checks passed."

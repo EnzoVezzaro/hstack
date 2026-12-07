@@ -25,6 +25,20 @@ For a continued workflow, wait on Orca's existing wake mechanism where possible.
 4. To prove actual parallel execution, record native start receipts for independently authorized disjoint work and keep the actual startup stage distinct from mere dispatch acceptance. A simulation or read-only canary is not evidence that the installed runtime automatically enforces cross-PR arbitration.
 5. Roll back just the managed CEO skill to its previous revision if the canary fails or fails to start; do not reverse existing work.
 
+For an authorized existing CEO bot, from a clean checkout at the published revision:
+
+```bash
+revision=$(git rev-parse HEAD)
+ceo_home=/absolute/path/to/existing/ceo-agent
+scripts/install/install-ceo-v6.sh stage --ceo-home "$ceo_home" --revision "$revision"
+scripts/install/install-ceo-v6.sh activate --ceo-home "$ceo_home" --revision "$revision" --tag v6.0.1
+scripts/install/install-ceo-v6.sh status --ceo-home "$ceo_home"
+# Roll back the managed skill only if the post-activation verification fails:
+# scripts/install/install-ceo-v6.sh rollback --ceo-home "$ceo_home"
+```
+
+The visible bot skill must be a real directory (see [the installed Orca release's scanner](https://github.com/stablyai/orca/blob/v1.4.294/src/main/bots/bot-own-skills.ts#L111-L126)). Do not copy past the managed installation boundary or modify an already running turn. In a fresh CEO turn, use `python3 -B runtime/orca-parallel/canary.py` from the installed skill. This canary is synthetic: two candidates, two holds, zero dispatches. Verify live runtime state separately.
+
 ## Primary sources and limits
 
 - [Orca orchestration CLI](https://orca.dev/docs/cli/orchestration) and [Orca's maintained orchestration guide](https://github.com/stablyai/orca/blob/main/skill-guides/orchestration.md): lifecycle, per-task dispatches, native evidence and version-matched CLI capabilities.
