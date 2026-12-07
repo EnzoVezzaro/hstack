@@ -8,13 +8,13 @@ metadata:
 
 # Horizon loop for tests
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 A `horizon-loop` where the metric is the test suite.
 
-## HStack V5 role
+## HStack V6 role
 
 Layer 4 workers fix failures; Layer 3 decides when a failing test is wrong rather than the code.
 

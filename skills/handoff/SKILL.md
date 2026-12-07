@@ -8,11 +8,11 @@ metadata:
 
 # Hand off to another agent
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
-## HStack V5 role
+## HStack V6 role
 
-Layer 2 (Orca) routes the brief; Layer 3 defines the definition of done. See [hstack-v5.md](references/hstack-v5.md).
+Layer 2 (Orca) routes the brief; Layer 3 defines the definition of done. See [hstack-v6.md](references/hstack-v6.md).
 
 **Model tier:** T0 writes the brief from the record; T2 reviews it when the next agent works on something risky. See [model-routing.md](references/model-routing.md).
 
@@ -24,6 +24,8 @@ Layer 2 (Orca) routes the brief; Layer 3 defines the definition of done. See [hs
 5. **Discover the receiver.** If Orca is in scope, confirm its connection and inspect the actual commands (`orca agent list --json`, `orca worktree ps --json`, and the help of the message/dispatch command). Pick one existing, verified receiving session or worker. Never name a session from a document or old title, and never open a duplicate when the same task is already assigned.
 6. **Deliver only when handoff was requested.** Use the supported Orca message/dispatch mechanism to send the brief to that verified receiver and record the delivery receipt. A saved brief with no receipt is **prepared / NOT SENT**, never "sent to <session>". If Orca is unavailable, output the brief as **NOT SENT** with the destination requirements and stop.
 7. **Close the ownership loop.** On a confirmed delivery, hand over ownership of the named task and stop working it yourself; on `accepted`, the receiver owns it; on `completed`, attach the receiver's evidence. A delivery receipt alone is not acceptance or completion.
+
+8. **Record dedicated-workspace closeout before marking a handoff completed.** This additional step applies only to the explicitly opted-in HSTACK v6 Git pilot; other handoffs keep their existing behavior. Attach the exact repository, Orca workspace ID and Git head, and one disposition: **removed** (absence verified in Orca and Git); **ready for authorized removal** (reviewed remote integration, clean worktree, no active session or open PR); or **retained** (named owner, next action and review date). A squash or rebase needs the merged PR receipt tied to the original head plus manual content review; patch similarity is not enough. Primary/shared checkouts don't require a dedicated-workspace receipt. Handoff never grants permission to delete.
 
 ## Handover states
 

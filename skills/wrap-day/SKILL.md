@@ -8,15 +8,15 @@ metadata:
 
 # Wrap day — verified progress and handoff
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 End-of-day reconciliation of active work.
 
-## HStack V5 role
+## HStack V6 role
 
-Layer 1 (assistant) closes the day with verified progress and the next step. See [hstack-v5.md](references/hstack-v5.md).
+Layer 1 (assistant) closes the day with verified progress and the next step. See [hstack-v6.md](references/hstack-v6.md).
 
 **Model tier:** T0. See [model-routing.md](references/model-routing.md).
 

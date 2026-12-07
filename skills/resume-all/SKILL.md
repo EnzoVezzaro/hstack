@@ -8,15 +8,15 @@ metadata:
 
 # Resume all Orca work
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 A portfolio pass, not a blanket restart. Snapshot every Orca project, keep only the work that is genuinely interrupted, and move each to a model of equal capability when the original is exhausted, then continue with a handoff and a probe.
 
-## HStack V5 role
+## HStack V6 role
 
-Layer 2 (Orca) is the source of truth for projects, worktrees, agents and sessions. Layer 3 approves the model mapping and the batch; the owner approves anything that starts agents or spends quota. See [hstack-v5.md](references/hstack-v5.md).
+Layer 2 (Orca) is the source of truth for projects, worktrees, agents and sessions. Layer 3 approves the model mapping and the batch; the owner approves anything that starts agents or spends quota. See [hstack-v6.md](references/hstack-v6.md).
 
 **Model tier:** T1 for the inventory; T2 for decisions. Resume at the tier the task was on. See [model-routing.md](references/model-routing.md).
 

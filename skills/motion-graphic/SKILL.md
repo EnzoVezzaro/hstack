@@ -8,11 +8,11 @@ metadata:
 
 # Motion graphics
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
-## HStack V5 role
+## HStack V6 role
 
-Layer 4 builds the composition; Layer 1 confirms the message and format with the owner. See [hstack-v5.md](references/hstack-v5.md).
+Layer 4 builds the composition; Layer 1 confirms the message and format with the owner. See [hstack-v6.md](references/hstack-v6.md).
 
 **Model tier:** T1 builds; T2 checks the message. See [model-routing.md](references/model-routing.md).
 

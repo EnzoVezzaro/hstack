@@ -8,13 +8,13 @@ metadata:
 
 # Pineapple Express: close it all and go home
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 The end-of-day sweep. Finish what is nearly finished, park what is not, and leave nothing running that should not be.
 
-## HStack V5 role
+## HStack V6 role
 
 Layer 2 (Orca) lists sessions, agents, and worktrees; Layer 4 workers close tasks; the owner approves one batch of outward-facing actions.
 

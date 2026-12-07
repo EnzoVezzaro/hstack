@@ -1,5 +1,7 @@
 # HStack V5
 
+> Historical V5 reference, retained for rollback and context. For current instructions use [HSTACK v6](hstack-v6.md).
+
 HStack is the multi-agent setup described in the V5 post ("My AI Degen Stack V5"). This document is the reference for that setup: the roles, the economics, the principles, and which skill does what in it. [role-model.md](role-model.md) holds the short operating model; this file adds the detail.
 
 ![The whole HSTACK V5 map: you, five layers with their tools, models, and skills, and what ships](../assets/animations/architecture.gif)

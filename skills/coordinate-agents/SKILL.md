@@ -8,11 +8,11 @@ metadata:
 
 # Coordinate agents
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
-## HStack V5 role
+## HStack V6 role
 
-Layer 2 (Orca) routes the tasks; Layer 3 decides what to dispatch and accepts results. See [hstack-v5.md](references/hstack-v5.md).
+Layer 2 (Orca) routes the tasks; Layer 3 decides what to dispatch and accepts results. See [hstack-v6.md](references/hstack-v6.md).
 
 **Model tier:** T2 dispatches and accepts; workers start at T0 and move up only by the escalation rules. See [model-routing.md](references/model-routing.md).
 
@@ -22,7 +22,7 @@ Layer 2 (Orca) routes the tasks; Layer 3 decides what to dispatch and accepts re
 4. Pick each worker's tier with [model-routing.md](references/model-routing.md): start at T0, move up one tier after two failed verifications or for architecture, security, money, or deletion, and hand execution back down once a higher tier has written the plan. Note every escalation in the report.
 5. For specialist work, equip the worker with `proagent-equip` before moving it up a tier. For a new multi-project crew, set up the workspace with `ace-workspace`.
 6. Accept an agent's report only when there is evidence: a diff, a passing check, or a visible result. Send unverified reports to `verify-and-fix`.
-7. Send the next task to each agent when its current one is verified.
+7. In Orca, use the [v6 CEO workflow](../hstack-v6/SKILL.md) to plan a batch of disjoint work. Start eligible lanes together through their existing authorized owner; a waiting lane never blocks independent work. Keep at most four concurrent starts by default. Read back actual startup, then verify the deliverable before closing.
 
 ## Report
 

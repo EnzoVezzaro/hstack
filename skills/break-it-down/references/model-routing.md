@@ -2,7 +2,7 @@
 
 # Model routing: escalate and downgrade
 
-HStack runs on one rule from V5: **expensive intelligence makes decisions, cheap intelligence does the work.** This page turns that rule into something every skill follows: which tier starts a task, when it moves up, and when it moves back down.
+HStack runs on one rule retained in V6: **expensive intelligence makes decisions, cheap intelligence does the work.** This page turns that rule into something every skill follows: which tier starts a task, when it moves up, and when it moves back down.
 
 Your own map lives in your `AGENTS.md` (or `CLAUDE.md`) under a `## hstack models` heading. Run [`/setup-hstack`](https://github.com/EnzoVezzaro/hstack/blob/main/skills/setup-hstack/SKILL.md) to detect your agents and write it. Without that block, skills use the defaults below.
 
@@ -52,7 +52,7 @@ Freebuff's model names follow its README, and versions move fast (this machine a
 
 ## Start low
 
-Start every task at the lowest tier that can do it. Most HStack skills start with the workers (T0) or supervisors (T1); each skill states its starting tier in its **HStack V5 role** section.
+Start every task at the lowest tier that can do it. Most HStack skills start with the workers (T0) or supervisors (T1); each skill states its starting tier in its **HStack V6 role** section.
 
 ## Escalate one tier when
 

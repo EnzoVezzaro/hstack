@@ -8,13 +8,13 @@ metadata:
 
 # 420: new sesh
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 Music on, ChatGPT open, Oreja listening, project up, first task picked. Then get out of the way.
 
-## HStack V5 role
+## HStack V6 role
 
 Layer 1 (assistant) sets up the session; Layer 2 (Orca) opens the workspace.
 

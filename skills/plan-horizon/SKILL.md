@@ -8,15 +8,15 @@ metadata:
 
 # Plan horizon — evidence-based project plan
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 Time-horizon planning from verified state.
 
-## HStack V5 role
+## HStack V6 role
 
-Layer 1 (assistant) turns priorities into a feasible plan; the owner approves it. See [hstack-v5.md](references/hstack-v5.md).
+Layer 1 (assistant) turns priorities into a feasible plan; the owner approves it. See [hstack-v6.md](references/hstack-v6.md).
 
 **Model tier:** T2 drafts the plan; T0 gathers the facts first. See [model-routing.md](references/model-routing.md).
 

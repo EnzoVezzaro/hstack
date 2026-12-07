@@ -8,13 +8,13 @@ metadata:
 
 # ACC context
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 Uses [ACC](https://github.com/EnzoVezzaro/agents-code-context), the convention that makes a repo explain itself to agents through `AGENTS.md` and `.acc/`.
 
-## HStack V5 role
+## HStack V6 role
 
 Layer 4 runs the CLI at T0; Layer 3 decides what goes into durable memory. ACC context keeps briefs small, so cheaper workers can handle the task.
 

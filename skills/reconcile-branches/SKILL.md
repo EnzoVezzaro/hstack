@@ -8,13 +8,13 @@ metadata:
 
 # Reconcile branches
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 Get every branch and worktree to a known state, then land the ones that are ready in an order that works. This is the engine behind `cleanup-orca` and `cleanup-worktrees-branches`.
 
-## HStack V5 role
+## HStack V6 role
 
 Layer 4 inventories and rehearses; Layer 3 decides conflicts and the merge order; the owner approves the merge into main.
 

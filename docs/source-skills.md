@@ -8,7 +8,7 @@ Nothing here claims that a capability is installed, enabled, or was used histori
 
 ## Install and payload
 
-Each published skill is self-contained: its required contract, V5 roles and model-routing references are generated into `references/` from this repository's `docs/` source. `npx skills add EnzoVezzaro/hstack`, a raw `cp`, and [`scripts/install/install.sh`](../scripts/install/install.sh) all produce that shape; no adjacent root `docs/` folder is needed.
+Each published skill is self-contained: its required contract, V6 roles and model-routing references are generated into `references/` from this repository's `docs/` source. `npx skills add EnzoVezzaro/hstack`, a raw `cp`, and [`scripts/install/install.sh`](../scripts/install/install.sh) all produce that shape; no adjacent root `docs/` folder is needed.
 
 ```bash
 git clone https://github.com/EnzoVezzaro/hstack.git
@@ -19,6 +19,8 @@ npx skills add EnzoVezzaro/hstack
 ```
 
 Installing a skill does **not** install the other skills it mentions, or any external tool. Companion-skill links are optional. Helper scripts (`benchmark`, `token-balancer`, `resume-all`, `validate-repo`) require this repository checkout; they are not copied by an installer and no standalone helper payload is claimed.
+
+The CEO orchestrator uses pinned repository helpers for planning, escalation and completion; standalone skill copies do not include those scripts.
 
 ## Full catalog
 
@@ -49,6 +51,8 @@ Installing a skill does **not** install the other skills it mentions, or any ext
 | `horizon-loop` | — | none | n/a |
 | `horizon-loop-ego-lite` | horizon-loop, verify-and-fix | `ego-browser` / Ego Lite (tool); browser access | install the `ego-browser` skill or use an existing browser; Ego Lite is a separate tool |
 | `horizon-loop-test` | horizon-loop, verify-and-fix | none | n/a |
+| `orca-bot-roster` | coordinate-agents | live Orca CLI | read-only by default |
+| `hstack-v6` | orca-bot-roster | live Orca CLI, pinned v6 scripts | verified CEO install |
 | `hstack` | all routes it names | none | n/a |
 | `humanize` | — | `humanizer` source skill plus copywriting sources (not bundled; provenance not verified here) | not bundled; locally discoverable, provenance unverified unless documented upstream |
 | `implement-feature` | verify-and-fix | ACC when a repo has `.acc/` | user install / host tool; see the skill prerequisites |

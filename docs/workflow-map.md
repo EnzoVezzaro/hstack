@@ -12,6 +12,8 @@ H Stack groups the recurring work into three shelves. The map separates behavior
 
 ## Routing rules
 
+- **Orca Bot Roster** reconciles ownership and live evidence. **HSTACK v6** plans independent CEO lanes and verifies closeout through the Orca adapter. Neither turns on a scheduler by installation.
+
 - H Stack serves work across multiple repositories. Identify the `<project>` or explicitly list all projects before routing; never assume the currently open repo is the target.
 - For a code change, start at **HSTACK (`/hstack`)**. It routes to project coordination, interface work, regression recovery, independent review, or skill authoring.
 - **Take One Dude** is a new composition for a single agent to own one named project outcome, choose a bounded execution path, and report concrete probe evidence; it is not a historic skill invocation.

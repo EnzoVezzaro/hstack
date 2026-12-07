@@ -8,13 +8,13 @@ metadata:
 
 # Set analytics (PostHog by default)
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 Add analytics to the product so the numbers are real, private where they should be, and verified end to end.
 
-## HStack V5 role
+## HStack V6 role
 
 Layer 4 installs and wires the SDK; Layer 3 decides the event plan and the privacy settings; the owner provides the project key and approves anything that goes public.
 
