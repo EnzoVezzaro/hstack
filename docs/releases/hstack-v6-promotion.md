@@ -30,7 +30,7 @@ The flow documents the current Orca implementation. It does not claim a runtime-
 
 ## Source evidence and scope
 
-- `VERSION` and tag `v6.0.1` point to commit `fcd13c5` (`Release HSTACK v6.0.1 with verified Orca CEO cutover`); the tag is also the current `origin/main` baseline inspected for this promotion.
+- `VERSION` is `6.0.1`. Tag `v6.0.1` is a lightweight tag (no annotated tag object) that resolves directly to commit `fcd13c5` (`Release HSTACK v6.0.1 with verified Orca CEO cutover`), which is also the `origin/main` commit inspected for this promotion.
 - `docs/hstack-v6.md` describes HSTACK policy, Orca execution, the five operating layers, and dispatch/completion rules.
 - `docs/hstack-v6-cutover.md` documents the pinned CEO install, live runtime checks, canary limits, and rollback.
 - The implementation is present in `skills/hstack-v6/SKILL.md`, `scripts/orca-parallel/`, `scripts/orca-completion/`, `scripts/orca-escalation/`, and `scripts/install/install-ceo-v6.sh`.
