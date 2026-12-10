@@ -4,15 +4,15 @@ These are review drafts for the existing v6.0.1 implementation. They do not anno
 
 ## LinkedIn
 
-**Image:** `../releases/hstack-v6-system-linkedin.png` (1200 × 627, static). Review the image and public repository visibility before any post.
+**Images:** the three-image carousel below, exported at 2400 × 1254 each. The older single-image exports in `docs/releases/` are retired. Review the images and public repository visibility before any post.
 
 **Existing post context:** second LinkedIn post — https://www.linkedin.com/feed/update/urn:li:activity:7530986617851920384/
 
 **Draft-only image set:** three landscape images for owner review, each authored on a 1200 × 627 SVG canvas (LinkedIn's 1.91:1 link-image ratio) and exported to PNG at 2× (2400 × 1254). SVG sources and PNG exports are in [`assets`](assets/). They use a dark technical layout: near-black grid, white and gray hierarchy, restrained red accents, panels and compact diagrams. These visuals explain only the implemented v5-to-v6 transition documented in the repository. The linked post's dated token, request, cost, and profile metrics are not current evidence and are not repeated or attributed to HSTACK. No account access or posting is part of this draft.
 
-- `assets/hstack-v6-linkedin-01.svg` / `.png` — "The V6 Shift": V5 skills playbook to V6 Orca-backed CEO workflow, the four implemented anchors (Orca as system of record, HSTACK policy, a default cap of four concurrent starts, a pinned single-CEO install with rollback) and the five operating layers from `docs/hstack-v6.md`.
-- `assets/hstack-v6-linkedin-02.svg` / `.png` — "Bounded Parallel": the `scripts/orca-parallel/plan.py` wave planner, its input gates (snapshot age, identity match, coverage, cap, unknown workers holding capacity), which lanes start or are held, and its read-only output fields.
-- `assets/hstack-v6-linkedin-03.svg` / `.png` — "Done Means Evidence": the completion lifecycle and actions from `scripts/orca-completion/check.py`, escalation routes from `scripts/orca-escalation/check.py`, installer actions from `scripts/install/install-ceo-v6.sh`, and what v6.0.1 does not claim.
+- [`assets/hstack-v6-linkedin-01.png`](assets/hstack-v6-linkedin-01.png) (source: [SVG](assets/hstack-v6-linkedin-01.svg)) — "The V6 Shift": V5 skills playbook to V6 Orca-backed CEO workflow, the four implemented anchors (Orca as system of record, HSTACK policy, a default cap of four concurrent starts, a pinned single-CEO install with rollback) and the five operating layers from `docs/hstack-v6.md`.
+- [`assets/hstack-v6-linkedin-02.png`](assets/hstack-v6-linkedin-02.png) (source: [SVG](assets/hstack-v6-linkedin-02.svg)) — "Bounded Parallel": the `scripts/orca-parallel/plan.py` wave planner, its input gates (snapshot age, identity match, coverage, cap, unknown workers holding capacity), which lanes start or are held, and its read-only output fields.
+- [`assets/hstack-v6-linkedin-03.png`](assets/hstack-v6-linkedin-03.png) (source: [SVG](assets/hstack-v6-linkedin-03.svg)) — "Done Means Evidence": the completion lifecycle and actions from `scripts/orca-completion/check.py`, escalation routes from `scripts/orca-escalation/check.py`, installer actions from `scripts/install/install-ceo-v6.sh`, and what v6.0.1 does not claim.
 
 Every image embeds the repository's exact `assets/brand/hstack-avatar.png` (448 × 448) as the mascot, drawn at 112 × 112 on the canvas so the 2× export shows it at an exact 2:1 scale. The embedded base64 bytes decode to a file identical to the source (SHA-256 `eb88c46c26b9dd08a318343f054b24385669ae49fc77205e95b001b85f72b0ae`). The PNGs were rendered with headless Chrome. Fonts fall back from Avenir Next and Menlo when the SVGs are opened elsewhere, so use the PNGs for posting.
 
