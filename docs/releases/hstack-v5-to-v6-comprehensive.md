@@ -1,5 +1,12 @@
 # HSTACK v5 to v6: what changed
 
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/h-stack-banner.png">
+    <img src="../../assets/h-stack-loop.gif" alt="H Stack banner: camo blocks with code, notes, a brain, and game panels connected by a pulsing gold path" width="90%">
+  </picture>
+</p>
+
 > This is a reference for the change from the HSTACK v5 line to the already published **v6.0.1** implementation. It is documentation only. It does not create a release, tag, or version. Every claim below points to a tracked repository path; the [source-to-claim map](#source-to-claim-map) lists them together.
 
 ## Provenance and scope

@@ -1,5 +1,12 @@
 # HSTACK v5 to v6: implemented transition
 
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/h-stack-banner.png">
+    <img src="../../assets/h-stack-loop.gif" alt="H Stack banner: camo blocks with code, notes, a brain, and game panels connected by a pulsing gold path" width="90%">
+  </picture>
+</p>
+
 > Promotion notes for the already tagged v6.0.1 implementation. This document does not create a new release, tag, or version. For the complete change reference with a source-to-claim map, see [HSTACK v5 to v6: what changed](hstack-v5-to-v6-comprehensive.md).
 
 HSTACK v6 changes the active operating model from a general multi-repo skills playbook to a bounded CEO workflow for the supported live Orca backend. It treats Orca as the system of record and executor, and HSTACK as policy for planning, ownership, evidence, and closeout. V5 remains a historical and rollback reference.

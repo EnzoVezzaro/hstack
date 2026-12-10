@@ -88,6 +88,13 @@ Installing a skill does **not** install the other skills it mentions, or any ext
 
 For the full [v5-to-v6 change reference](docs/releases/hstack-v5-to-v6-comprehensive.md) (operating model, lifecycle, planning, verification, escalation, install, limits, and a source-to-claim map), read that first. The shorter [implementation summary](docs/releases/hstack-v6-promotion.md), system diagram, and unposted [channel drafts](docs/social/v6-launch-drafts.md) are the promotion materials. These materials describe the existing v6.0.1 tag and do not announce a new release.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/social/assets/hstack-v6-linkedin-01.png">
+    <img src="docs/social/assets/hstack-v6-linkedin-animated.gif" alt="Animated HSTACK v6 infographic: reusable skills become an Orca workflow, independent tasks move in bounded waves, and closeout follows revision-linked evidence" width="90%">
+  </picture>
+</p>
+
 ### How my v6 crew is wired
 
 GiPiTi, the main agent coordinator I talk to (Codex today), hands scoped requests to the CEO Agent in Orca. Orca is where every bot lives and where work is recorded. The CEO Agent runs the `hstack-v6` skill and routes work to leadership, the growth specialists, Bot Marley, and each project's Director. Only the Director creates supervisors and workers, one set per task. Who does what, and who hands work to whom, is in [docs/hstack-v6-bots.md](docs/hstack-v6-bots.md).

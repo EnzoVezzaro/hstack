@@ -1,32 +1,51 @@
 # HSTACK v6 promotion drafts — not posted
 
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/h-stack-banner.png">
+    <img src="../../assets/h-stack-loop.gif" alt="H Stack banner: camo blocks with code, notes, a brain, and game panels connected by a pulsing gold path" width="90%">
+  </picture>
+</p>
+
 These are review drafts for the existing v6.0.1 implementation. They do not announce a new release or imply that a launch has occurred. Dates, audience size, adoption, performance, endorsements, pricing, and channel eligibility are intentionally omitted.
 
 ## LinkedIn
 
-**Images:** the three-image carousel below, exported at 2400 × 1254 each. The older single-image exports in `docs/releases/` are retired. Review the images and public repository visibility before any post.
+**Images:** the three-image carousel below, exported at 2400 × 1254 each. An animated GIF preview cycles through all three slides at 1200 × 627. The older single-image exports in `docs/releases/` are retired. Review the images and public repository visibility before any post.
 
 **Existing post context:** second LinkedIn post — https://www.linkedin.com/feed/update/urn:li:activity:7530986617851920384/
 
-**Draft-only image set:** three landscape images for owner review, each authored on a 1200 × 627 SVG canvas (LinkedIn's 1.91:1 link-image ratio) and exported to PNG at 2× (2400 × 1254). SVG sources and PNG exports are in [`assets`](assets/). They use a dark technical layout: near-black grid, white and gray hierarchy, restrained red accents, panels and compact diagrams. These visuals explain only the implemented v5-to-v6 transition documented in the repository. The linked post's dated token, request, cost, and profile metrics are not current evidence and are not repeated or attributed to HSTACK. No account access or posting is part of this draft.
+**Draft-only image set:** three landscape images for owner review, each authored on a 1200 × 627 SVG canvas and exported to PNG at 2× (2400 × 1254). SVG sources, PNG exports, and the animated overview are in [`assets`](assets/). The individual PNGs are the carousel slides; the GIF is a looping preview of the sequence. The dark technical layout uses a near-black grid, white and gray hierarchy, restrained red accents, panels, and compact diagrams. The copy explains only the implemented v5-to-v6 transition documented in the repository. The slides use plain language for ownership, bounded parallel work, and evidence-based closeout. The linked post's dated token, request, cost, and profile metrics are not current evidence and are not repeated or attributed to HSTACK. No account access or posting is part of this draft.
 
-- [`assets/hstack-v6-linkedin-01.png`](assets/hstack-v6-linkedin-01.png) (source: [SVG](assets/hstack-v6-linkedin-01.svg)) — "The V6 Shift": V5 skills playbook to V6 Orca-backed CEO workflow, the four implemented anchors (Orca as system of record, HSTACK policy, a default cap of four concurrent starts, a pinned single-CEO install with rollback) and the five operating layers from `docs/hstack-v6.md`.
-- [`assets/hstack-v6-linkedin-02.png`](assets/hstack-v6-linkedin-02.png) (source: [SVG](assets/hstack-v6-linkedin-02.svg)) — "Bounded Parallel": the `scripts/orca-parallel/plan.py` wave planner, its input gates (snapshot age, identity match, coverage, cap, unknown workers holding capacity), which lanes start or are held, and its read-only output fields.
-- [`assets/hstack-v6-linkedin-03.png`](assets/hstack-v6-linkedin-03.png) (source: [SVG](assets/hstack-v6-linkedin-03.svg)) — "Done Means Evidence": the completion lifecycle and actions from `scripts/orca-completion/check.py`, escalation routes from `scripts/orca-escalation/check.py`, installer actions from `scripts/install/install-ceo-v6.sh`, and what v6.0.1 does not claim.
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/hstack-v6-linkedin-01.png">
+    <img src="assets/hstack-v6-linkedin-animated.gif" alt="Animated three-slide HSTACK v6 overview, from reusable skills to bounded work and evidence-based closeout" width="100%">
+  </picture>
+</p>
 
-Every image embeds the repository's exact `assets/brand/hstack-avatar.png` (448 × 448) as the mascot, drawn at 112 × 112 on the canvas so the 2× export shows it at an exact 2:1 scale. The embedded base64 bytes decode to a file identical to the source (SHA-256 `eb88c46c26b9dd08a318343f054b24385669ae49fc77205e95b001b85f72b0ae`). The PNGs were rendered with headless Chrome. Fonts fall back from Avenir Next and Menlo when the SVGs are opened elsewhere, so use the PNGs for posting.
+- [`assets/hstack-v6-linkedin-01.png`](assets/hstack-v6-linkedin-01.png) (source: [SVG](assets/hstack-v6-linkedin-01.svg)) — "From skills to a working system": V5's reusable skills and the v6 workflow for planning, ownership, and closeout.
+- [`assets/hstack-v6-linkedin-02.png`](assets/hstack-v6-linkedin-02.png) (source: [SVG](assets/hstack-v6-linkedin-02.svg)) — "Run independent tasks in parallel": what the planner starts, what it holds, and why the owning coordinator dispatches the work.
+- [`assets/hstack-v6-linkedin-03.png`](assets/hstack-v6-linkedin-03.png) (source: [SVG](assets/hstack-v6-linkedin-03.svg)) — "Check the work before closeout": acceptance criteria, exact-revision checks, next actions, and escalation routes.
+- [`assets/hstack-v6-linkedin-animated.gif`](assets/hstack-v6-linkedin-animated.gif) — an animated, looping overview of all three slides; use the individual PNGs for the carousel.
 
-**Status:** unposted follow-up comment draft for owner review. It is not a standalone launch post and has not been posted.
+Every image embeds the repository's exact `assets/brand/hstack-avatar.png` (448 × 448) as the mascot, drawn at 112 × 112 on the canvas so the 2× export shows it at an exact 2:1 scale. The embedded base64 bytes decode to a file identical to the source (SHA-256 `eb88c46c26b9dd08a318343f054b24385669ae49fc77205e95b001b85f72b0ae`). The PNGs were rendered from the SVG sources with `rsvg-convert`. Fonts fall back from Avenir Next and Menlo when the SVGs are opened elsewhere, so use the PNGs for posting.
+
+**Status:** unposted follow-up comment for owner review. It continues the existing post and has not been posted.
 
 **Continues:** https://www.linkedin.com/feed/update/urn:li:activity:7530442991052685313/
 
-Follow-up comment text:
+LinkedIn follow-up comment:
 
-Multi-agent coding has a funny habit of working beautifully right up until five agents all decide they own the same file. That is roughly where this project started: after five versions and 62 Agent Skills, the question was no longer whether agents could write code, but who owns each piece of work and what proves it is finished.
+The hard part of parallel agent work is deciding what can safely start together.
 
-The v5-to-v6 change is about that question. HSTACK v6 runs on Orca, which keeps a live task and worktree record. HSTACK plans bounded, independent lanes, so shared dependencies stay with an owner and wait rather than being counted as parallel progress. Completion is checked against revision-linked evidence, so a claim of done has to point at the reported revision.
+HSTACK v6 adds an Orca-backed workflow around that decision. Orca records live tasks, workers, and worktrees. The planner proposes which independent tasks can share a wave; the owning coordinator dispatches them.
 
-This is a description of the implemented workflow, not a new release announcement or a benchmark. Source and limits: https://github.com/EnzoVezzaro/hstack
+When tasks share paths or depend on unfinished work, the planner holds them with an owner and a next check. Before closeout, the coordinator checks acceptance evidence against the exact revision.
+
+This carousel describes the implemented v6.0.1 workflow. It is not a benchmark, and the planner does not dispatch work automatically.
+
+Source and implementation details: https://github.com/EnzoVezzaro/hstack
 
 #AgenticCoding #DeveloperTools #OpenSource
 

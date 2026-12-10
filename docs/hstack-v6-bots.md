@@ -1,5 +1,12 @@
 # HSTACK v6 bot architecture
 
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../assets/h-stack-banner.png">
+    <img src="../assets/h-stack-loop.gif" alt="H Stack banner: camo blocks with code, notes, a brain, and game panels connected by a pulsing gold path" width="90%">
+  </picture>
+</p>
+
 This is my crew as it runs today: from GiPiTi, the main agent coordinator I talk to, down to the bots that live in Orca. It describes my own setup, not something HSTACK installs. Bot names and runtimes come from `orca bot list --json` (11 bots, read 2026-12-10); each bot's routing comes from its own instructions. Live state is always in Orca, not in this page.
 
 ```mermaid
