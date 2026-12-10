@@ -83,7 +83,7 @@ Installing a skill does **not** install the other skills it mentions, or any ext
 
 - [Orca bot roster](skills/orca-bot-roster/SKILL.md) reports who owns each task, who is actually running, and why any work is waiting.
 - [HSTACK v6](skills/hstack-v6/SKILL.md) plans disjoint work in parallel and leaves real dependencies with an owner and a wake. Orca, not the planner or a Dot, dispatches and records the runs.
-- The checkout includes verification, recovery and escalation guards. The [cutover guide](docs/hstack-v6-cutover.md) covers the pinned CEO install, the read-only canary and rollback.
+- The checkout includes verification, recovery and escalation guards, including [task closure and recovery](skills/hstack-v6/references/task-closure.md). The [cutover guide](docs/hstack-v6-cutover.md) covers the pinned CEO install, the read-only canary and rollback.
 - The supported live backend is Orca. Runtime-neutral actors and the v5/v6 performance comparison are not release claims. [V5 history and economics](docs/hstack-v5.md) are preserved for context.
 
 For the full [v5-to-v6 change reference](docs/releases/hstack-v5-to-v6-comprehensive.md) (operating model, lifecycle, planning, verification, escalation, install, limits, and a source-to-claim map), read that first. The shorter [implementation summary](docs/releases/hstack-v6-promotion.md), system diagram, and unposted [channel drafts](docs/social/v6-launch-drafts.md) are the promotion materials. These materials describe the existing v6.0.1 tag and do not announce a new release.
