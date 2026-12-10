@@ -8,13 +8,13 @@ metadata:
 
 # Crew workspace with ACE
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 Uses [ACE](https://github.com/EnzoVezzaro/ace-proagents), which writes a crew arrangement down as data: terminal spaces, one browser space per project, a governor over a worker budget, and one supervisor with workers per project.
 
-## HStack V5 role
+## HStack V6 role
 
 Layer 2 (Orca) hosts the sessions; Layer 3 sets the goal and the budget; Layer 4 workers run inside the workspace at T0 or T1.
 

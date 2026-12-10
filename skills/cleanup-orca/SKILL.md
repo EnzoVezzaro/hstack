@@ -8,13 +8,13 @@ metadata:
 
 # Clean up Orca
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 "Let's clean up, merge what you can, and close as much as possible." The goal is an Orca sidebar that only shows work that is still alive.
 
-## HStack V5 role
+## HStack V6 role
 
 Layer 2 (Orca) is the source of truth for workspaces and agents; Layer 4 does the sweep; Layer 3 decides merges; the owner approves one batch of merges and removals.
 
@@ -40,6 +40,12 @@ Layer 2 (Orca) is the source of truth for workspaces and agents; Layer 4 does th
    - mark the workspaces that stay with `orca worktree set --worktree <selector> --workspace-status <status> --json`, so the sidebar tells the truth.
 6. Run `orca workspace cleanup run --json` only when the owner asks to apply their saved cleanup rules.
 7. Leave alive and unclear workspaces alone, and list them with the reason.
+
+## Prevent leftovers
+
+For every finished task with its own workspace, record one closeout disposition in the existing handoff: **removed**, **ready for authorized removal**, or **retained** with a named owner, next action and review date. A merged PR alone does not close the workspace. Wait for the remote default branch to contain the exact tip (or document separate squash-equivalence proof). Recheck the active agents, open PRs, uncommitted files, ignored assets, nested repositories and locks immediately before any removal. Preserve local-only evidence privately rather than adding it to a public repo. Use non-forced removal and verify both Orca and Git no longer list the workspace; treat branch deletion as a separate result.
+
+In a full H Stack checkout, run the non-destructive preflight: `python3 scripts/orca-closeout/check.py <worktree-path>` (use `--remote` and `--branch` for a different canonical base). A ready result still needs an open-PR check and explicit scope to remove. A retained result is not permission to change job status or bypass a check.
 
 ## Report
 

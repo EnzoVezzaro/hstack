@@ -8,11 +8,11 @@ metadata:
 
 # Horizon: long tasks on a schedule
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 For work that outlives one session: a monitor, a crew review, a weekly report, a slow migration. Different from `plan-horizon`, which only writes a plan.
 
-## HStack V5 role
+## HStack V6 role
 
 Layer 1 (assistant) designs the schedule with the owner; Layer 2 (Orca) or Codex runs it; each run does one bounded step on a worker.
 

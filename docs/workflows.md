@@ -1,6 +1,8 @@
 # Workflows
 
-For the V5 roles and the economics behind these skills, see [hstack-v5.md](hstack-v5.md).
+For the active operating model, see [HSTACK v6](hstack-v6.md).
+
+For the existing v6.0.1 implementation summary and unposted promotion drafts, see [v5-to-v6 promotion materials](releases/hstack-v6-promotion.md); for the full change reference, see [HSTACK v5 to v6: what changed](releases/hstack-v5-to-v6-comprehensive.md).
 
 Twelve core workflows from the activity analysis of Claude Code, Codex, OpenCode, and Freebuff prompts, plus the commands added for work the analysis did not cover. Counts and flows are approximate; they come from keyword classification. The W1–W12 labels are historical taxonomy, not active instructions inside skills.
 
@@ -10,6 +12,8 @@ Twelve core workflows from the activity analysis of Claude Code, Codex, OpenCode
 |---|---|---|
 | `implement-feature` | `/implement-feature` | W1 Implementar funcionalidad |
 | `verify-and-fix` | `/verify-and-fix` | W2 Verificar y arreglar |
+| `orca-bot-roster` | `/orca-bot-roster` | Live ownership, work status and next action |
+| `hstack-v6` | `/hstack-v6` | Parallel CEO work waves and verified closeout |
 | `coordinate-agents` | `/coordinate-agents` | W3 Coordinar agentes |
 | `research-explain` | `/research-explain` | W4 Investigar y explicar |
 | `publish-git` | `/publish-git` | W5 Publicar y git |
@@ -42,6 +46,7 @@ Twelve core workflows from the activity analysis of Claude Code, Codex, OpenCode
 | `antislop-review` | `/antislop-review` | W10 Diseño UI / landing |
 | `motion-graphic` | `/motion-graphic` | W10 Diseño UI / landing |
 | `seo-audit` | `/seo-audit` | W7 Contenido, productos y docs |
+| `seo` | `/seo` | W7 Contenido, productos y docs |
 | `humanize` | `/humanize` | W7 Contenido, productos y docs |
 | `write-readme-opensource` | `/write-readme-opensource` | W7 Contenido, productos y docs |
 | `cleanup-worktrees-branches` | `/cleanup-worktrees-branches` | W5 Publicar y git |
@@ -86,7 +91,7 @@ The router [`/hstack`](../skills/hstack/SKILL.md) classifies work and names one 
 | Build a feature | `implement-feature`: acceptance check first, smallest change, then `verify-and-fix` | `take-one-dude` adds one owner and concrete finish probes but uses the same build/verify procedure. `puff-puff-pass` adds a tier rule: cheap builder, different stronger reviewer. Neither invents a second build method |
 | Something is broken | `verify-and-fix`: reproduce root cause, fix, rerun the exact path | `save-point` when the contract is "it worked in an older version"; `fix-ci` when the failing check is CI |
 | Review a change | `patch-patrol` for an independent diff review | `antislop-review` for generic writing/style patterns; `interface-check` for screen layout and accessibility; `visual-test` for real browser or desktop flows. These inspect different artifacts and do not replace each other |
-| Change or design UI | `ui-design` for design work; `interface-check` for a screen-level pass; `visual-test` for real interaction | `haf` is inspiration research only; it does not design, implement, or verify |
+| Change or design UI | `ui-design` for design work; `interface-check` for a screen-level pass; `visual-test` for real interaction | `haf` is inspiration research only. For a requested experiment, use the optional `ui-design` lab to compare a prototype against a baseline; `visual-test` verifies it |
 | Coordinate agents | `relay-room` for one live Orca project; `coordinate-agents` for several workers | `stoner` is a standing long-horizon loop over many repos, not a one-off coordination call |
 | Ship | `publish-git` prepares and commits; `deploy`, `release`, and `product-hunt-launch` handle their named targets | Authorization is scoped per action; see the shared [execution contract](skill-contract.md) |
 

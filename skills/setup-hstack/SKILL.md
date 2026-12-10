@@ -8,13 +8,13 @@ metadata:
 
 # Set up HStack models
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 This skill configures the tiers in [model-routing.md](references/model-routing.md).
 
-## HStack V5 role
+## HStack V6 role
 
 Layer 1 (assistant) detects and proposes; the owner approves the map. Runs at T0: it reads config files and does not need a paid model.
 

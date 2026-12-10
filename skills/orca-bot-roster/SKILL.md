@@ -8,7 +8,7 @@ metadata:
 
 # Orca Bot Roster
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 Use this when asked for a bot-by-bot operating snapshot, to clear operational `Needs you` items, or to verify that open work is active, blocked, interrupted, complete or obsolete. This composes `coordinate-agents`, `resume-all`, `blocker-radar` and `stoner`; none alone covers the full bot → item → live session → verified closeout loop.
 

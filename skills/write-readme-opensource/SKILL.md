@@ -8,11 +8,11 @@ metadata:
 
 # Write open-source README
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
-## HStack V5 role
+## HStack V6 role
 
-Layer 4 writes from the code; the owner chooses the license. See [hstack-v5.md](references/hstack-v5.md).
+Layer 4 writes from the code; the owner chooses the license. See [hstack-v6.md](references/hstack-v6.md).
 
 **Model tier:** T0 writes; T2 checks for leaks before it goes public. See [model-routing.md](references/model-routing.md).
 

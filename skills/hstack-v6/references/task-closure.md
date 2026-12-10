@@ -1,0 +1,7 @@
+# HSTACK v6 task closure and recovery
+
+- An agent turn ending, a handoff receipt, an automation finishing and a PR opening do not prove delivery. The owner closes an item only after comparing its acceptance criteria with evidence from the exact revision, artifact or external receipt. Seek independent verification; keep any unverified requirement open.
+- In progress means one accountable owner and the next observable checkpoint. Waiting means a specific unmet condition, evidence, an owner and a named event or time to recheck. Ask the human only for a necessary decision, permission or personal step; record the request once and continue independent work.
+- If a worker stops or a checkpoint is missed, inspect artifacts, receipts and live assignments first. Recover from the last verified checkpoint with one writer. After two failures for the same reason, change the method or route to an eligible owner; if no safe path remains, record the dependency and its next wake instead of repeating the attempt.
+- The coordinator reconciles open work in bounded recurring passes using a durable ledger. Record item, owner, desired outcome, latest evidence, remaining work and next wake. Leave historical work closed, keep existing automation owners, and never start a duplicate runner. Do not claim the watch is operating until a scheduled pass is observed.
+- Recovery never widens authority or overrides project gates, human verification, platform rules, spend limits, or approvals. It does not authorize new publication, outreach, release, merge or deployment.

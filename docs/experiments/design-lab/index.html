@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kitty cartridge experiment</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui;background:#141322;color:#f6efff}
+*{box-sizing:border-box}
+body{margin:0}
+main{width:min(100% - 2rem,36rem);margin:2rem auto}
+h1{font-size:clamp(1.75rem,6vw,3rem);line-height:1.12;margin:.3rem 0 1rem}
+.kicker{font:700 .8rem/1.1 ui-monospace,monospace;letter-spacing:.16em;color:#c8b8ff}
+.card{margin-top:1.4rem;background:#26243b;padding:1.2rem;border:2px solid #534877;border-radius:1rem}
+.voxel{width:110px;height:78px;margin:.25rem 12px 1.25rem;background:linear-gradient(#bcff7d 36%,#9066ef 36% 79%,#c5a5ff 79%);border:6px solid #c5a5ff;box-shadow:7px 7px #8155d5,14px 14px #4e337c;transform:perspective(300px) rotateX(0);transition:transform .16s;will-change:auto}
+button{min-height:44px;padding:.55rem .8rem;border:1px solid #b2a1fa;border-radius:.45rem;color:#f6efff;background:#353051;font:inherit}
+#toggle{margin-bottom:.6rem}
+
+button:focus-visible{outline:3px solid #bcff7d;outline-offset:3px}
+.controls{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.controls[hidden],button[hidden]{display:none}
+html[data-mode="hover-only"] .card:not(:hover) .controls{visibility:hidden}
+html[data-mode="lab"] .card[data-expanded="true"] .voxel{transform:perspective(300px) rotateX(13deg) rotateZ(-4deg)}
+@media (hover:hover) and (pointer:fine){html[data-mode="lab"] .card:hover .voxel{transform:perspective(300px) rotateX(13deg) rotateZ(-4deg)}}
+@media (prefers-reduced-motion:reduce){html[data-mode="lab"] .card .voxel,html[data-mode="lab"] .card[data-expanded="true"] .voxel,html[data-mode="lab"] .card:hover .voxel{transform:none;transition:none}}
+</style>
+<main>
+<p class="kicker">KITTY · INTERACTION LAB</p>
+<h1>Your game shelf</h1>
+<p>An experimental cartridge card. No ROM or emulator is loaded.</p>
+<article class="card" aria-labelledby="game">
+<div class="voxel" aria-hidden="true"></div>
+<h2 id="game">Moon Relay</h2>
+<button type="button" id="toggle" aria-expanded="false" aria-controls="controls" hidden>Show controls</button>
+<div class="controls" id="controls"><button type="button" id="play">Preview launch</button><button type="button" id="details">Details</button></div>
+<p role="status" id="result"></p>
+</article>
+</main>
+<script>
+const mode = new URLSearchParams(location.search).get('mode') === 'hover-only' ? 'hover-only' : 'lab';
+document.documentElement.dataset.mode = mode;
+const toggle = document.querySelector('#toggle');
+const controls = document.querySelector('#controls');
+const card = document.querySelector('.card');
+if (mode === 'lab') {
+  toggle.hidden = false;
+  controls.hidden = true;
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Hide controls' : 'Show controls';
+    card.dataset.expanded = String(open);
+    controls.hidden = !open;
+  });
+}
+document.querySelector('#play').onclick = () => { document.querySelector('#result').textContent = 'Preview launch received'; };
+document.querySelector('#details').onclick = () => { document.querySelector('#result').textContent = 'Demo details opened'; };
+</script>
+</html>

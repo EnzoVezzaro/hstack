@@ -8,7 +8,7 @@ metadata:
 
 # HSTACK
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
@@ -18,9 +18,9 @@ The front door to a **multi-repo** agent setup. Read the request, identify the e
 
 H Stack coordinates work across many repositories. Every task that reads or changes code, configuration, docs, or releases must name its target as `<project>` (prefer the Orca project/repo name; resolve it to the exact repo and worktree before acting). Examples use `/hstack <project> <task>`. If the user has not identified a project and the current context does not make it unambiguous, ask which project before inspecting or changing files. For work spanning repositories, list every `<project>` and give each one a separate owner, scope, and acceptance check. Never let a multi-repo request silently collapse into whichever repo happens to be open.
 
-## HStack V5 role
+## HStack V6 role
 
-Layer 1 (assistant) routes; Layer 2 (Orca) owns live sessions; Layer 3 decides; Layer 4 executes on free models where it can; Layer 5 (Ego Lite or computer use) touches real screens. See [hstack-v5.md](references/hstack-v5.md).
+Layer 1 (assistant) routes; Layer 2 (Orca) owns live sessions; Layer 3 decides; Layer 4 executes on free models where it can; Layer 5 (Ego Lite or computer use) touches real screens. See [hstack-v6.md](references/hstack-v6.md).
 
 **Model tier:** Routes at T0; hands each step to the tier its skill names. See [model-routing.md](references/model-routing.md).
 
@@ -31,7 +31,8 @@ Layer 1 (assistant) routes; Layer 2 (Orca) owns live sessions; Layer 3 decides; 
 | Starting the day, planning a horizon, closing the day, or hunting blockers | [a-new-day](../a-new-day/SKILL.md), [plan-horizon](../plan-horizon/SKILL.md), [wrap-day](../wrap-day/SKILL.md), [blocker-radar](../blocker-radar/SKILL.md) |
 | The work belongs to a live Orca project or needs a director briefed | [relay-room](../relay-room/SKILL.md) |
 | Several agents need tasks, or their reports need checking | [coordinate-agents](../coordinate-agents/SKILL.md) |
-| Snapshot every reachable bot, resolve operational item gates, and verify live session closeout | [orca-bot-roster](../orca-bot-roster/SKILL.md) |
+| Review all Orca bots, their work, and real blockers | [orca-bot-roster](../orca-bot-roster/SKILL.md) |
+| Run the v6 CEO queue with bounded parallel dispatch | [hstack-v6](../hstack-v6/SKILL.md) |
 | Check subscription quotas and choose a model for the next work across projects | [token-balancer](../token-balancer/SKILL.md) |
 | "Continue where you left off" | [resume-work](../resume-work/SKILL.md) |
 | Check every Orca project, resume interrupted work, and move it to an equally capable model | [resume-all](../resume-all/SKILL.md) |
@@ -64,6 +65,7 @@ Layer 1 (assistant) routes; Layer 2 (Orca) owns live sessions; Layer 3 decides; 
 | Make text sound like a person wrote it | [humanize](../humanize/SKILL.md) |
 | Prepare a project for open source | [write-readme-opensource](../write-readme-opensource/SKILL.md) |
 | SEO audit | [seo-audit](../seo-audit/SKILL.md) |
+| SEO or LLM search: audit, implement approved fixes, benchmark, or measure | [seo](../seo/SKILL.md) |
 | Auth, endpoints, migrations, infra, or exposed keys | [security-backend](../security-backend/SKILL.md) |
 | A repeated task deserves its own skill | [skill-workbench](../skill-workbench/SKILL.md) |
 | Hands-off mode: check every repo's PRs, work the queue until it's empty, repeat | [stoner](../stoner/SKILL.md) |

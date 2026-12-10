@@ -8,7 +8,7 @@ metadata:
 
 # Take One Dude
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
@@ -18,9 +18,9 @@ This is a thin ownership and evidence wrapper, not a second build method: for im
 
 The skill is portable across agents. “Superpowers” means focused routing, appropriate effort, and evidence; it does not grant extra tools, permissions, or access.
 
-## HStack V5 role
+## HStack V6 role
 
-Layer 1 chooses the execution path; the agent uses the relevant H Stack skills and model-routing rules. Keep work scoped to the named project or explicitly listed projects. See [hstack-v5.md](references/hstack-v5.md) and [model-routing.md](references/model-routing.md).
+Layer 1 chooses the execution path; the agent uses the relevant H Stack skills and model-routing rules. Keep work scoped to the named project or explicitly listed projects. See [hstack-v6.md](references/hstack-v6.md) and [model-routing.md](references/model-routing.md).
 
 **Model tier:** Start at the lowest tier that can complete and verify the task. Increase effort or escalate one tier when uncertainty, risk, scope, or a failed probe warrants it. Hand routine execution back down after the hard decision is made.
 

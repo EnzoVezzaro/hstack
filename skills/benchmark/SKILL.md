@@ -8,15 +8,15 @@ metadata:
 
 # Benchmark the stack
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 Measure before claiming improvement. This skill separates **skill checks** (does a skill work?) from **stack benchmarks** (does the whole setup perform better?), and keeps the two reports apart.
 
-## HStack V5 role
+## HStack V6 role
 
-Layer 4 runs the checks; Layer 3 interprets the result and the owner approves anything that costs money or publishes results. See [hstack-v5.md](references/hstack-v5.md).
+Layer 4 runs the checks; Layer 3 interprets the result and the owner approves anything that costs money or publishes results. See [hstack-v6.md](references/hstack-v6.md).
 
 **Model tier:** T1 runs deterministic checks; T3 reviews conclusions before publishing. See [model-routing.md](references/model-routing.md).
 

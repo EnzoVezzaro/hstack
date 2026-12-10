@@ -15,7 +15,7 @@ for (const folder of readdirSync(skillsDir).sort()) {
   if (!existsSync(path)) { errors.push(`Missing SKILL.md: ${folder}`); continue; }
   paths.push(path);
 }
-const EXPECTED = 63;
+const EXPECTED = 65;
 if (paths.length !== EXPECTED) errors.push(`Expected ${EXPECTED} published skills; found ${paths.length}.`);
 
 // Real YAML frontmatter validation (PyYAML), not a regex approximation.
@@ -34,7 +34,7 @@ try {
 } catch (e) {
   errors.push(`generated reference drift: ${(e.stdout || e.stderr || e.message || '').toString().slice(0, 300)}`);
 }
-const REQUIRED_REFS = ['skill-contract.md', 'hstack-v5.md', 'model-routing.md'];
+const REQUIRED_REFS = ['skill-contract.md', 'hstack-v6.md', 'model-routing.md'];
 for (const file of paths) {
   const name = basename(dirname(file));
   for (const ref of REQUIRED_REFS) {

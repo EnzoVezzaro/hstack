@@ -8,15 +8,15 @@ metadata:
 
 # A new day — evidence-based morning brief
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 Morning briefing workflow.
 
-## HStack V5 role
+## HStack V6 role
 
-Layer 1 (assistant) opens the day from live state; the owner decides the priorities. See [hstack-v5.md](references/hstack-v5.md).
+Layer 1 (assistant) opens the day from live state; the owner decides the priorities. See [hstack-v6.md](references/hstack-v6.md).
 
 **Model tier:** T0. Escalate to T2 only for a priority conflict the owner must decide. See [model-routing.md](references/model-routing.md).
 

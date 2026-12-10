@@ -8,15 +8,15 @@ metadata:
 
 # Puff, puff, pass: build cheap, review strong
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
-The V5 rule in one command: a cheap model writes the change, an expensive model only reads it.
+The review rule in one command: a cheap model writes the change, an expensive model only reads it.
 
 This is a model-tier override on [implement-feature](../implement-feature/SKILL.md) plus an independent [patch-patrol](../patch-patrol/SKILL.md) review; it does not replace either procedure.
 
-## HStack V5 role
+## HStack V6 role
 
 Layer 4 worker implements; Layer 3 director reviews; the worker fixes; the director signs off.
 

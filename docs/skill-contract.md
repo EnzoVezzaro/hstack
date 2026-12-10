@@ -65,4 +65,4 @@ Keep it short but auditable: **project / revision**, **outcome and changed files
 
 ## Naming and scope
 
-Route descriptions name a concrete trigger and outcome, not a theme or a gaming metaphor. Preserve public slash commands unless a documented migration is requested. Optional creative skill names are not license to reinterpret engineering tasks as gameplay. See [HStack V5](hstack-v5.md), [role model](role-model.md), [workflow map](workflow-map.md), and [contributing](../CONTRIBUTING.md).
+Route descriptions name a concrete trigger and outcome, not a theme or a gaming metaphor. Preserve public slash commands unless a documented migration is requested. Optional creative skill names are not license to reinterpret engineering tasks as gameplay. See [HStack V6](hstack-v6.md), [role model](role-model.md), [workflow map](workflow-map.md), and [contributing](../CONTRIBUTING.md).

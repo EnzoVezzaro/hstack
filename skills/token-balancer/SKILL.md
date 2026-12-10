@@ -8,7 +8,7 @@ metadata:
 
 # Token balancer
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill. Resolve the actual projects, check live state, preserve unrelated work, and keep observed numbers separate from assumptions.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill. Resolve the actual projects, check live state, preserve unrelated work, and keep observed numbers separate from assumptions.
 
 ## Purpose
 
@@ -17,9 +17,9 @@ Keep work moving across the owner's Orca projects. Read how much of each subscri
 **Example:** `/token-balancer <project-a> <project-b>`: what can each project's next task run on right now?
 **Example:** `/token-balancer every 2h until Friday, <project>`: the same check on a schedule.
 
-## HStack V5 role
+## HStack V6 role
 
-Layer 2 (Orca) supplies live usage, accounts, worktrees, and agent state. Layer 1 turns it into a recommendation for the owner or the project's director to apply. See [hstack-v5.md](references/hstack-v5.md).
+Layer 2 (Orca) supplies live usage, accounts, worktrees, and agent state. Layer 1 turns it into a recommendation for the owner or the project's director to apply. See [hstack-v6.md](references/hstack-v6.md).
 
 **Model tier:** T0 collects and formats the snapshot; use T1 when evidence conflicts or several projects compete for the same allowance. See [model-routing.md](references/model-routing.md).
 
@@ -38,12 +38,17 @@ python3 scripts/token-balancer/snapshot.py          # table
 python3 scripts/token-balancer/snapshot.py --json   # for a report
 ```
 
-Run it from an H Stack checkout. Without the script, run `orca account list --json` and read `result.rateLimits`. Each provider (claude, codex, opencode-go, cursor, antigravity, gemini, kimi, minimax, zcode, grok, …) reports `status`, `planType`, and the windows it has: `session` (about 5 h), `weekly`, `monthly`, or `buckets`, each with `usedPercent` and a reset time.
+Run it from an H Stack checkout. The snapshot reads `result.rateLimits` from `orca account list --json`. Each reported provider (claude, codex, opencode-go, cursor, antigravity, gemini, kimi, minimax, zcode, grok, …) can include `status`, `planType`, and windows such as `session`, `weekly`, `monthly`, or `buckets`, each with `usedPercent` and a reset time.
 
 - **Headroom** is 100 minus the highest `usedPercent` across that provider's windows. The tightest window is the one that stops you.
 - **Bands:** `ready` (40% or more left), `tight` (15–39% left: small T0/T1 tasks only), `hold` (any window at 100% or under 15% left: wait for the reset), `unknown` (status is not `ok`).
 - Treat `unknown` as unknown. Never estimate a quota from a plan name, a model label, or token counts in chat.
-- Do not copy emails, account ids, credential sources, or home paths into a report. The script already strips them.
+- **OpenCode Go is subscription headroom.** Its `status`, `headroom`, `band`, and `error_class` describe only the `opencode-go` rate-limit entry. A missing Go subscription is `status: error`, `headroom: null`, `band: unknown`, `error_class: no_go_subscription`; it does not mean free OpenCode models are unavailable.
+- **OpenCode worker/model availability is a separate section.** The JSON snapshot has `opencode.agents` and `opencode.models`. Agent state comes from `orca agent installed --json`: `available` means Orca currently detects that agent CLI as launchable on the selected host; `unavailable` means it is absent from that successful list; `unknown` means the command failed or returned unusable data. This does not launch an agent or verify a task run.
+- Model state comes from the read-only `opencode models` catalog. `available` means the exact model ID is listed, `unavailable` means it is absent from a successful nonempty catalog response, and `unknown` means the catalog command failed, timed out, or returned no model entries. In particular, check `opencode/hy4-flash-free`. Catalog presence is not quota, remaining usage, successful authentication, or proof that a run will complete.
+- `opencode.recent_run_failure` is based on `orca search "Free usage limit reached" --agent opencode2 --sort newest --json`. It exposes only a match count and a sanitized evidence label, never session identifiers, titles, or message text. `observed` proves that a specific indexed run matched the phrase; it does not establish current model availability or a numeric quota. `not_observed` means the bounded search returned no match, not that no failure exists. `unknown` means search evidence was unavailable.
+- Never turn plan names, model labels, missing subscriptions, or error strings into quota percentages. In particular, a “Free usage limit reached” response is a run-level failure signal, not proof that all OpenCode models are unavailable.
+- Do not copy emails, account ids, credential sources, auth sources, or home paths into a report. The snapshot emits only allowlisted fields and sanitized error classes.
 
 ## 2. Gather performance evidence
 
@@ -85,6 +90,7 @@ One line of snapshot per provider: band, headroom, binding window, reset, and ob
 
 ## Troubleshooting
 
-- **No `rateLimits` in the output:** this Orca version doesn't report usage. Say quota is unknown and recommend on performance and cost alone, marked provisional.
-- **A provider's `error` says not signed in or not configured:** report the message as given. Fixing credentials is an owner action.
+- **No `rateLimits` in the output:** this Orca version doesn't report usage. Say subscription headroom is unknown and recommend on performance and cost alone, marked provisional.
+- **A provider error:** report the sanitized error class. Do not reproduce raw provider error strings, which may include account or authentication details. Fixing account configuration is an owner action.
+- **OpenCode catalog or agent probe is unknown:** report the source and safe error class (`timeout`, `command_failed`, `command_unavailable`, `invalid_json`, or `invalid_response`). Do not substitute old chat history for current model availability.
 - **The numbers look wrong:** check `updatedAt`, re-run after a minute, and report both readings rather than picking one.

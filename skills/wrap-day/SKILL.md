@@ -8,15 +8,15 @@ metadata:
 
 # Wrap day — verified progress and handoff
 
-Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V5 roles](references/hstack-v5.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
+Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Links to other H Stack skills are **optional companions**, not installed with this skill.
 
 ## Purpose
 
 End-of-day reconciliation of active work.
 
-## HStack V5 role
+## HStack V6 role
 
-Layer 1 (assistant) closes the day with verified progress and the next step. See [hstack-v5.md](references/hstack-v5.md).
+Layer 1 (assistant) closes the day with verified progress and the next step. See [hstack-v6.md](references/hstack-v6.md).
 
 **Model tier:** T0. See [model-routing.md](references/model-routing.md).
 
@@ -29,6 +29,8 @@ Codex is the personal assistant. Check Orca and the local worktree; a planned ta
 3. For each project, separate verified completion, agent-reported completion, active work, waiting work, and explicit blockers.
 4. Confirm source changes or acceptance checks when available. If a project has not reported, label its state unknown rather than complete.
 5. Capture the next stated step and its live owner. Note decisions the owner needs to make without turning them into new assignments.
+
+6. For each finished task with a dedicated workspace, record whether cleanup is verified; otherwise retain it with an owner, next action and review date. For workspace preflight use the cleanup-orca workflow. A daily review is read-only and never grants deletion authority.
 
 ## Report
 
