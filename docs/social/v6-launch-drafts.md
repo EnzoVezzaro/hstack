@@ -6,13 +6,17 @@ These are review drafts for the existing v6.0.1 implementation. They do not anno
 
 **Image:** `../releases/hstack-v6-system-linkedin.png` (1200 × 627, static). Review the image and public repository visibility before any post.
 
-HSTACK v6 is the Orca-backed operating model behind a set of reusable workflows for multi-repository agent work.
+**Status:** unposted follow-up comment draft for owner review. It is not a standalone launch post and has not been posted.
 
-The implementation makes ownership and evidence part of the workflow: Orca keeps the live task and dispatch record, HSTACK plans bounded independent work, and completion checks require revision-linked evidence. Shared dependencies stay owned and waiting instead of being treated as parallel progress.
+**Continues:** https://www.linkedin.com/feed/update/urn:li:activity:7530442991052685313/
 
-The already tagged v6.0.1 tree contains the implementation. This is a promotion draft for that existing work, not a new release announcement.
+Follow-up comment text:
 
-Explore the source: https://github.com/EnzoVezzaro/hstack
+Multi-agent coding has a funny habit of working beautifully right up until five agents all decide they own the same file. That is roughly where this project started: after five versions and 62 Agent Skills, the question was no longer whether agents could write code, but who owns each piece of work and what proves it is finished.
+
+The v5-to-v6 change is about that question. HSTACK v6 runs on Orca, which keeps a live task and worktree record. HSTACK plans bounded, independent lanes, so shared dependencies stay with an owner and wait rather than being counted as parallel progress. Completion is checked against revision-linked evidence, so a claim of done has to point at the reported revision.
+
+This is a description of the implemented workflow, not a new release announcement or a benchmark. Source and limits: https://github.com/EnzoVezzaro/hstack
 
 #AgenticCoding #DeveloperTools #OpenSource
 
