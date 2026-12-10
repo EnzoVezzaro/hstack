@@ -31,6 +31,9 @@ python3 docs/proposals/v6-git-pilot/validate.py
 echo "V6 design pilot fixtures"
 python3 docs/proposals/v6-design/validate.py
 
+echo "V6 native Codex paired benchmark admission regressions"
+python3 scripts/benchmark/test_codex_pairs.py
+
 echo "V6 Orca escalation preflight regressions"
 python3 scripts/orca-escalation/test_check.py
 
