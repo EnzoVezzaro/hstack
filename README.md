@@ -397,7 +397,7 @@ Where it lands is a choice, not a built-in: GitHub releases, Vercel, AWS, Google
 
 | Skill | Use it when |
 |---|---|
-| [`/ui-design`](skills/ui-design/SKILL.md) | You want a UI, a landing page, or a logo designed or fixed. |
+| [`/ui-design`](skills/ui-design/SKILL.md) | You want a UI, a landing page, or a logo designed or fixed. For exploratory work, try the [optional design-lab pilot](docs/experiments/design-lab/README.md). |
 | [`/antislop-review`](skills/antislop-review/SKILL.md) | It looks like every other AI-generated landing page, gradient included. |
 | [`/motion-graphic`](skills/motion-graphic/SKILL.md) | You want an animated explainer or a short video, built with HyperFrames. |
 | [`/humanize`](skills/humanize/SKILL.md) | The text reads like a chatbot on its third espresso. Rewrites it and keeps every fact. |

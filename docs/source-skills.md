@@ -85,7 +85,7 @@ The CEO orchestrator uses pinned repository helpers for planning, escalation and
 | `stoner` | coordinate-agents, fix-ci, verify-and-fix, puff-puff-pass, reconcile-branches, break-it-down, handoff, horizon | live Orca CLI (tool) and GitHub CLI `gh` (tool) | install Orca (<https://github.com/stablyai/orca>); verify with `orca --help` |
 | `take-one-dude` | implement-feature, verify-and-fix | none | n/a |
 | `token-balancer` | — | live Orca CLI quota surfaces (tool, not a source skill) | install Orca (<https://github.com/stablyai/orca>); verify with `orca --help` |
-| `ui-design` | interface-check | `antislop-ui` source skill (not bundled) | not bundled; locally discoverable, provenance unverified unless documented upstream |
+| `ui-design` | interface-check | `antislop-ui` (not bundled); optional [Meng To interaction review](https://github.com/MengTo/Skills/blob/ce62413effcfca620acaa36b983bb97732c562b8/agent-skills/3d/interactive-topography/SKILL.md) (reference only) | No upstream installation needed for the lab; open the source only if relevant |
 | `verify-and-fix` | patch-patrol, save-point | none | n/a |
 | `visual-test` | run-local, verify-and-fix | `ego-browser` (tool) for browser mode; computer use (tool) for native mode | install the `ego-browser` skill or use an existing browser; Ego Lite is a separate tool |
 | `wrap-day` | — | live Orca CLI (tool, not a source skill) | install Orca (<https://github.com/stablyai/orca>); verify with `orca --help` |
