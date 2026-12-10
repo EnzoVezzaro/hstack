@@ -359,6 +359,7 @@ It pushes fixes to each PR's own branch without asking, because that's the job y
 |---|---|
 | [`/relay-room`](skills/relay-room/SKILL.md) | The work belongs to a live Orca project and a director needs a short, clear brief. |
 | [`/coordinate-agents`](skills/coordinate-agents/SKILL.md) | Several agents need work, and every "all done!" they send back needs checking. |
+| [`/orca-bot-roster`](skills/orca-bot-roster/SKILL.md) | You need one live, evidence-backed status row for each reachable Orca bot and its work. |
 | [`/resume-all`](skills/resume-all/SKILL.md) | Checks every Orca project, resumes only genuinely interrupted sessions on an equally capable model, and continues with a handoff and a probe; [latest scan](docs/orca-resume-scan.md). |
 | [`/resume-work`](skills/resume-work/SKILL.md) | You typed "continue". It checks what actually got done before it believes anyone. |
 | [`/handoff`](skills/handoff/SKILL.md) | Another agent should take over. Writes a brief they can pick up cold, with no backstory required. |

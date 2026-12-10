@@ -73,6 +73,7 @@ The CEO orchestrator uses pinned repository helpers for planning, escalation and
 | `reposell-release` | protect-repo | `reposell` CLI (tool) | user install / host tool; see the skill prerequisites |
 | `research-explain` | — | GitHub CLI `gh` (tool) | install <https://cli.github.com> and authenticate |
 | `resume-all` | resume-work, token-balancer | live Orca CLI (tool, not a source skill); optional `orca-cli` source skill | install Orca (<https://github.com/stablyai/orca>); verify with `orca --help` |
+| `orca-bot-roster` | coordinate-agents, resume-all, blocker-radar, stoner | live Orca CLI (tool, not a source skill) | install Orca (<https://github.com/stablyai/orca>); verify with `orca --help` |
 | `resume-work` | acc-context | live Orca CLI (tool, not a source skill) | install Orca (<https://github.com/stablyai/orca>); verify with `orca --help` |
 | `run-local` | — | `ego-browser` or built-in browser (tool) | install the `ego-browser` skill or use an existing browser; Ego Lite is a separate tool |
 | `save-point` | — | none | n/a |

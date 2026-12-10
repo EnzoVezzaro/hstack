@@ -158,6 +158,7 @@ The catalog separates commands by the layer that primarily runs them. Director c
 | [wrap-day](../skills/wrap-day/SKILL.md) | `/wrap-day` | 1 | Owner |
 | [blocker-radar](../skills/blocker-radar/SKILL.md) | `/any-blockers` | 1 with 2 | Owner |
 | [coordinate-agents](../skills/coordinate-agents/SKILL.md) | `/coordinate-agents` | 2 Orca | Layer 3 |
+| [orca-bot-roster](../skills/orca-bot-roster/SKILL.md) | `/orca-bot-roster` | 2 Orca | One dated row per reachable bot, with live item/session evidence |
 | [relay-room](../skills/relay-room/SKILL.md) | `/relay-room` | 2 | Layer 3 |
 | [resume-work](../skills/resume-work/SKILL.md) | `/resume-work` | 2 | Layer 3 |
 | [handoff](../skills/handoff/SKILL.md) | `/handoff` | 2 | Layer 3 |
