@@ -7,7 +7,7 @@
   </picture>
 </p>
 
-These are review drafts for the existing v6.0.1 implementation. They do not announce a new release or imply that a launch has occurred. Dates, audience size, adoption, performance, endorsements, pricing, and channel eligibility are intentionally omitted.
+These are v6.0.1-era review drafts, not the announcement for v6.1.0. They do not imply that a launch has occurred. Dates, audience size, adoption, performance, endorsements, pricing, and channel eligibility are intentionally omitted.
 
 ## LinkedIn
 

@@ -2,7 +2,7 @@
 
 For the active operating model, see [HSTACK v6](hstack-v6.md).
 
-For the existing v6.0.1 implementation summary and unposted promotion drafts, see [v5-to-v6 promotion materials](releases/hstack-v6-promotion.md); for the full change reference, see [HSTACK v5 to v6: what changed](releases/hstack-v5-to-v6-comprehensive.md).
+For the current [v6.1.0 release notes](releases/hstack-v6.1.0.md), see the release file. The [v5-to-v6 change reference](releases/hstack-v5-to-v6-comprehensive.md) records the original v6.0.1 transition; its [promotion summary](releases/hstack-v6-promotion.md) and [unposted channel drafts](social/v6-launch-drafts.md) are historical review materials.
 
 Twelve core workflows from the activity analysis of Claude Code, Codex, OpenCode, and Freebuff prompts, plus the commands added for work the analysis did not cover. Counts and flows are approximate; they come from keyword classification. The W1–W12 labels are historical taxonomy, not active instructions inside skills.
 
