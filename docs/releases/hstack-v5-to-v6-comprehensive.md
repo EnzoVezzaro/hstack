@@ -13,7 +13,7 @@
 
 | Item | Value | How it was checked |
 | --- | --- | --- |
-| Implemented v6 release | `v6.0.1`, the lightweight tag on merge commit `fcd13c5` (`Release HSTACK v6.0.1 with verified Orca CEO cutover`, 2026-12-07; parents `98f1395` on main and `f678a55`) | `git rev-list -n1 v6.0.1`, `git cat-file -t v6.0.1` returns `commit`; GitHub release "HSTACK v6.0.1" is marked Latest |
+| Implemented v6 release | `v6.0.1`, the lightweight tag on merge commit `fcd13c5` (`Release HSTACK v6.0.1 with verified Orca CEO cutover`, 2026-12-07; parents `98f1395` on main and `f678a55`) | `git rev-list -n1 v6.0.1`, `git cat-file -t v6.0.1` returns `commit`; GitHub marked release "HSTACK v6.0.1" Latest when this historical record was prepared |
 | `VERSION` file | `6.0.1` (added in `886cb91`, released by `fcd13c5`) | `VERSION`, `git log --diff-filter=A` |
 | Main implementation commits | `886cb91` (v6 as the default Orca operating model), `f678a55` (scoped CEO install and cutover), plus merged guards `8d56852` (escalation, #22) and `8d2fad0` (verified completion and recovery, #25) | `git log v5.3.0..fcd13c5` |
 | Last v5 release | `v5.3.0` (annotated tag on `a3f2992`, GitHub release 2026-11-22) | `git for-each-ref refs/tags/v5.3.0`, `gh release list` |

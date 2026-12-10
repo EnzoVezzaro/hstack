@@ -79,14 +79,15 @@ Installing a skill does **not** install the other skills it mentions, or any ext
   </picture>
 </p>
 
-## What's new in v6.0.1
+## What's new in v6.1.0
 
-- [Orca bot roster](skills/orca-bot-roster/SKILL.md) reports who owns each task, who is actually running, and why any work is waiting.
-- [HSTACK v6](skills/hstack-v6/SKILL.md) plans disjoint work in parallel and leaves real dependencies with an owner and a wake. Orca, not the planner or a Dot, dispatches and records the runs.
-- The checkout includes verification, recovery and escalation guards, including [task closure and recovery](skills/hstack-v6/references/task-closure.md). The [cutover guide](docs/hstack-v6-cutover.md) covers the pinned CEO install, the read-only canary and rollback.
-- The supported live backend is Orca. Runtime-neutral actors and the v5/v6 performance comparison are not release claims. [V5 history and economics](docs/hstack-v5.md) are preserved for context.
+- The [task-closure installer](scripts/install/install-task-closure.py) installs the managed closure and recovery policy into explicitly named, existing bot profiles. The [cutover guide](docs/hstack-v6-cutover.md) covers staging, activation, verification, and rollback.
+- The core [`hstack-v6` workflow](skills/hstack-v6/SKILL.md) plans disjoint work and leaves dispatch and execution records with Orca.
+- The expanded [Orca bot roster](skills/orca-bot-roster/SKILL.md) snapshots live ownership and work evidence, classifies each bot's state, and guards against duplicate work.
+- The [UI design lab](docs/experiments/design-lab/README.md) is an opt-in visual comparison workflow with a frozen baseline and fixture.
+- The supported live backend remains Orca. This release makes no benchmark-improvement, automatic-dispatch, or runtime-neutral actor claim.
 
-For the full [v5-to-v6 change reference](docs/releases/hstack-v5-to-v6-comprehensive.md) (operating model, lifecycle, planning, verification, escalation, install, limits, and a source-to-claim map), read that first. The shorter [implementation summary](docs/releases/hstack-v6-promotion.md), system diagram, and unposted [channel drafts](docs/social/v6-launch-drafts.md) are the promotion materials. These materials describe the existing v6.0.1 tag and do not announce a new release.
+See the [v6.1.0 release notes](docs/releases/hstack-v6.1.0.md). The [v5-to-v6 change reference](docs/releases/hstack-v5-to-v6-comprehensive.md) records the original v6.0.1 transition; the earlier [promotion summary](docs/releases/hstack-v6-promotion.md) and [LinkedIn drafts](docs/social/v6-launch-drafts.md) remain v6.0.1-era review materials.
 
 <p align="center">
   <picture>
@@ -595,6 +596,7 @@ It needs Google Chrome (or `CHROME=/path/to/chrome`), ffmpeg, Python 3 with nump
 
 ## Docs
 
+- [docs/releases/hstack-v6.1.0.md](docs/releases/hstack-v6.1.0.md): what this release adds and its explicit limits.
 - [docs/hstack-v6.md](docs/hstack-v6.md): the active v6 operating model, layers, and dispatch and completion rules.
 - [docs/hstack-v6-cutover.md](docs/hstack-v6-cutover.md): what v6 supports, the pinned CEO install, the canary, and rollback.
 - [docs/hstack-v6-bots.md](docs/hstack-v6-bots.md): my bot architecture, from GiPiTi to every Orca bot.

@@ -31,7 +31,7 @@ For an authorized existing CEO bot, from a clean checkout at the published revis
 revision=$(git rev-parse HEAD)
 ceo_home=/absolute/path/to/existing/ceo-agent
 scripts/install/install-ceo-v6.sh stage --ceo-home "$ceo_home" --revision "$revision"
-scripts/install/install-ceo-v6.sh activate --ceo-home "$ceo_home" --revision "$revision" --tag v6.0.1
+scripts/install/install-ceo-v6.sh activate --ceo-home "$ceo_home" --revision "$revision" --tag v6.1.0
 scripts/install/install-ceo-v6.sh status --ceo-home "$ceo_home"
 # Roll back the managed skill only if the post-activation verification fails:
 # scripts/install/install-ceo-v6.sh rollback --ceo-home "$ceo_home"
