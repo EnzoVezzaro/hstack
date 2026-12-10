@@ -86,7 +86,7 @@ Installing a skill does **not** install the other skills it mentions, or any ext
 - The checkout includes verification, recovery and escalation guards. The [cutover guide](docs/hstack-v6-cutover.md) covers the pinned CEO install, the read-only canary and rollback.
 - The supported live backend is Orca. Runtime-neutral actors and the v5/v6 performance comparison are not release claims. [V5 history and economics](docs/hstack-v5.md) are preserved for context.
 
-For the evidence-backed [v5-to-v6 implementation summary](docs/releases/hstack-v6-promotion.md), system diagram, and unposted [channel drafts](docs/social/v6-launch-drafts.md), see the promotion materials. These materials describe the existing v6.0.1 tag and do not announce a new release.
+For the full [v5-to-v6 change reference](docs/releases/hstack-v5-to-v6-comprehensive.md) (operating model, lifecycle, planning, verification, escalation, install, limits, and a source-to-claim map), read that first. The shorter [implementation summary](docs/releases/hstack-v6-promotion.md), system diagram, and unposted [channel drafts](docs/social/v6-launch-drafts.md) are the promotion materials. These materials describe the existing v6.0.1 tag and do not announce a new release.
 
 ## The skill execution contract
 
@@ -542,10 +542,13 @@ It needs Google Chrome (or `CHROME=/path/to/chrome`), ffmpeg, Python 3 with nump
 
 ## Docs
 
-- [docs/hstack-v5.md](docs/hstack-v5.md): roles, economics, my own tools, and which layer runs each skill.
+- [docs/hstack-v6.md](docs/hstack-v6.md): the active v6 operating model, layers, and dispatch and completion rules.
+- [docs/hstack-v6-cutover.md](docs/hstack-v6-cutover.md): what v6 supports, the pinned CEO install, the canary, and rollback.
+- [docs/releases/hstack-v5-to-v6-comprehensive.md](docs/releases/hstack-v5-to-v6-comprehensive.md): everything that changed from v5 to v6.0.1, with sources.
+- [docs/hstack-v5.md](docs/hstack-v5.md): the historical V5 reference: roles, economics, my own tools, and which layer runs each skill.
 - [docs/model-routing.md](docs/model-routing.md): the tiers and when a job moves up or down.
 - [docs/workflows.md](docs/workflows.md): the workflows these skills came from.
-- [docs/role-model.md](docs/role-model.md): the short version of the roles.
+- [docs/role-model.md](docs/role-model.md): the short version of the V5 roles, kept as legacy context.
 - [docs/workflow-map.md](docs/workflow-map.md) and [docs/skill-usage.md](docs/skill-usage.md): the evidence behind all of it.
 
 ## Sponsor
