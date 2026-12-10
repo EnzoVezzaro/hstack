@@ -1,5 +1,7 @@
 # LinkedIn post: HSTACK
 
+> Historical V5-era draft, kept as written. Its figures (62 skills) and the private-repository note below describe the repository before v6.0.1; the repository is now public and v6.0.1 has 65 skills. For current v6 copy see [v6-launch-drafts.md](v6-launch-drafts.md) and [HSTACK v5 to v6: what changed](../releases/hstack-v5-to-v6-comprehensive.md).
+
 Image: [linkedin-hstack.gif](linkedin-hstack.gif) (1600 × 1600 animated GIF, the top of the repo README with the banner loop). Static fallback: [linkedin-hstack.png](linkedin-hstack.png).
 
 Caveat: LinkedIn does not reliably play GIFs in feed posts; it may show only the first frame. If the animation must be seen on LinkedIn, post it as a short MP4 video instead.

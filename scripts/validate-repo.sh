@@ -45,5 +45,6 @@ python3 -B scripts/orca-parallel/canary.py
 
 echo "V6 scoped CEO installation and rollback regressions"
 python3 scripts/install/test_ceo_v6_install.py
+python3 -B scripts/install/test_task_closure_install.py
 
 echo "All repository checks passed."

@@ -45,3 +45,22 @@ The visible bot skill must be a real directory (see [the installed Orca release'
 - [Orca bots](https://orca.dev/docs/bots), [skills](https://orca.dev/docs/cli/skills), and [automations](https://orca.dev/docs/cli/automations): owning chat, native skills, scopes, and scheduled vs. manual behavior.
 - OpenAI [Meet dots](https://learn.chatgpt.com/docs/dots), [Tasks and memory](https://learn.chatgpt.com/docs/dots/tasks-and-memory), and [Controls](https://learn.chatgpt.com/docs/dots/controls): user-facing coordination, scoped wakes, distinct execution location, permission review and result delivery. These sources describe documented behavior, not a Dot-to-Orca API or private implementation.
 - OpenAI [Agents API architecture](https://developers.openai.com/api/docs/guides/agents-api/architecture) and [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents): separate coordinator, harness and workspace; bounded collaboration and inherited permissions. Neither is claimed as a new HSTACK runtime adapter.
+
+## Install task-closure policy in existing bot profiles
+
+The stable release installer verifies and owns the pinned CEO skill directory.
+Keep that immutable. To apply a reviewed closure-policy overlay before a stable
+pack includes it, select existing bot folders from the live Orca roster, then
+run the dedicated profile installer. It updates only its marked block in
+`SOUL.md`, keeps other instructions and file permissions, and does not create
+bots, change models, run workers, or enable automations.
+
+```bash
+python3 -B scripts/install/install-task-closure.py --bots-root "$HOME/.orca/bots" --bot ceo-agent --bot director
+python3 -B scripts/install/install-task-closure.py --bots-root "$HOME/.orca/bots" --bot ceo-agent --bot director --check
+```
+
+In a fresh turn, confirm the owning bot can state the closure rule. Verify the
+native watch separately through scheduled-run evidence. Remove just the marked
+block to roll back this overlay; do not roll back the pinned skill or unrelated
+profile content.

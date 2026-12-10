@@ -12,7 +12,7 @@ H Stack groups the recurring work into three shelves. The map separates behavior
 
 ## Routing rules
 
-- **Orca Bot Roster** reconciles ownership and live evidence. **HSTACK v6** plans independent CEO lanes and verifies closeout through the Orca adapter. Neither turns on a scheduler by installation.
+- **Orca Bot Roster** reconciles ownership and live evidence. **HSTACK v6** plans independent CEO lanes and verifies closeout through the Orca adapter. The [task closure contract](../skills/hstack-v6/references/task-closure.md) governs inactive or stalled work. Installation alone does not turn on a scheduler.
 
 - H Stack serves work across multiple repositories. Identify the `<project>` or explicitly list all projects before routing; never assume the currently open repo is the target.
 - For a code change, start at **HSTACK (`/hstack`)**. It routes to project coordination, interface work, regression recovery, independent review, or skill authoring.
