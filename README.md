@@ -88,6 +88,51 @@ Installing a skill does **not** install the other skills it mentions, or any ext
 
 For the full [v5-to-v6 change reference](docs/releases/hstack-v5-to-v6-comprehensive.md) (operating model, lifecycle, planning, verification, escalation, install, limits, and a source-to-claim map), read that first. The shorter [implementation summary](docs/releases/hstack-v6-promotion.md), system diagram, and unposted [channel drafts](docs/social/v6-launch-drafts.md) are the promotion materials. These materials describe the existing v6.0.1 tag and do not announce a new release.
 
+### How my v6 crew is wired
+
+GiPiTi, the main agent coordinator I talk to (Codex today), hands scoped requests to the CEO Agent in Orca. Orca is where every bot lives and where work is recorded. The CEO Agent runs the `hstack-v6` skill and routes work to leadership, the growth specialists, Bot Marley, and each project's Director. Only the Director creates supervisors and workers, one set per task. Who does what, and who hands work to whom, is in [docs/hstack-v6-bots.md](docs/hstack-v6-bots.md).
+
+```mermaid
+flowchart TD
+  Owner(["Owner<br/>approves spend, posts, merges, releases"])
+  GiPiTi["GiPiTi<br/>main agent coordinator<br/>Codex today"]
+  Owner <--> GiPiTi
+
+  subgraph Orca["Orca · system of record and executor"]
+    CEO["CEO Agent · Codex<br/>runs the hstack-v6 skill<br/>priorities, dispatch, closeout"]
+
+    subgraph Leads["Leadership"]
+      CTO["CTO<br/>engineering, security"]
+      CFO["CFO<br/>revenue, costs"]
+    end
+
+    subgraph Growth["Growth specialists"]
+      SEO["SEO<br/>Especialist"]
+      Tin["Marketing<br/>Tin"]
+      Dist["Distribution"]
+      Social["Social Media<br/>Specialist"]
+      Jobs["Job Hunting &amp;<br/>Income Specialist"]
+    end
+
+    subgraph Side["Independent bots"]
+      Marley["Bot Marley · Codex<br/>bounded experiments"]
+      Watcher["Subscription Balance Watcher<br/>alerts every bot on low quota"]
+    end
+
+    Director["Director<br/>one chat per project<br/>scope, acceptance, verification"]
+    Crew["Supervisors T1 and workers T0<br/>created per task, removed after"]
+  end
+
+  GiPiTi <-- "scoped requests in, verified results out" --> CEO
+  CEO --> Leads
+  CEO --> Growth
+  CEO --> Side
+  CEO --> Director
+  Leads -- "bounded briefs" --> Director
+  Growth -- "site and tracking briefs" --> Director
+  Director <-- "task brief, evidence on the revision" --> Crew
+```
+
 ## The skill execution contract
 
 All 65 skills follow the same [HStack execution contract](docs/skill-contract.md): resolve the real project and worktree, use live Orca state only after confirming the runtime, keep one owner per bounded task, verify on the reported revision, and require explicit approval for outward-facing changes. Source-skill names do not mean those tools are installed. If Orca is unavailable, a director brief remains **unsent**, never a fabricated handoff.
@@ -544,6 +589,7 @@ It needs Google Chrome (or `CHROME=/path/to/chrome`), ffmpeg, Python 3 with nump
 
 - [docs/hstack-v6.md](docs/hstack-v6.md): the active v6 operating model, layers, and dispatch and completion rules.
 - [docs/hstack-v6-cutover.md](docs/hstack-v6-cutover.md): what v6 supports, the pinned CEO install, the canary, and rollback.
+- [docs/hstack-v6-bots.md](docs/hstack-v6-bots.md): my bot architecture, from GiPiTi to every Orca bot.
 - [docs/releases/hstack-v5-to-v6-comprehensive.md](docs/releases/hstack-v5-to-v6-comprehensive.md): everything that changed from v5 to v6.0.1, with sources.
 - [docs/hstack-v5.md](docs/hstack-v5.md): the historical V5 reference: roles, economics, my own tools, and which layer runs each skill.
 - [docs/model-routing.md](docs/model-routing.md): the tiers and when a job moves up or down.

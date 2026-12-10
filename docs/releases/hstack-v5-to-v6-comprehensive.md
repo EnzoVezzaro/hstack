@@ -167,5 +167,6 @@ On the PR #28 branch, `bash scripts/validate-repo.sh` exited 0 locally on 2026-1
 ## Related
 
 - [HSTACK v6 operating model](../hstack-v6.md) and [architecture and cutover runbook](../hstack-v6-cutover.md)
+- [HSTACK v6 bot architecture](../hstack-v6-bots.md): the owner's own crew, from GiPiTi to the Orca bots (a description of one setup, not part of v6.0.1)
 - [Historical V5 reference](../hstack-v5.md)
 - [v5-to-v6 promotion notes](hstack-v6-promotion.md) and unposted [channel drafts](../social/v6-launch-drafts.md)
