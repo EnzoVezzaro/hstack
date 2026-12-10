@@ -6,6 +6,16 @@ These are review drafts for the existing v6.0.1 implementation. They do not anno
 
 **Image:** `../releases/hstack-v6-system-linkedin.png` (1200 × 627, static). Review the image and public repository visibility before any post.
 
+**Existing post context:** second LinkedIn post — https://www.linkedin.com/feed/update/urn:li:activity:7530986617851920384/
+
+**Draft-only carousel assets:** three versioned 1080 × 1350 slides for owner review; SVG sources and PNG exports are in [`assets`](assets/). These visuals explain only the implemented v5-to-v6 transition documented in the repository. The linked post’s dated token metrics are not current evidence and are not repeated or attributed to HSTACK. No account access or posting is part of this draft.
+
+- `assets/hstack-v6-linkedin-01.svg` / `.png` — the operating-model shift; V5 remains historical context.
+- `assets/hstack-v6-linkedin-02.svg` / `.png` — Orca live state and HSTACK’s bounded, dependency-aware planning.
+- `assets/hstack-v6-linkedin-03.svg` / `.png` — revision-linked verification and guarded closeout.
+
+The slides use the repository’s exact `assets/brand/hstack-avatar.png` logo.
+
 **Status:** unposted follow-up comment draft for owner review. It is not a standalone launch post and has not been posted.
 
 **Continues:** https://www.linkedin.com/feed/update/urn:li:activity:7530442991052685313/
