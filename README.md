@@ -86,6 +86,8 @@ Installing a skill does **not** install the other skills it mentions, or any ext
 - The checkout includes verification, recovery and escalation guards. The [cutover guide](docs/hstack-v6-cutover.md) covers the pinned CEO install, the read-only canary and rollback.
 - The supported live backend is Orca. Runtime-neutral actors and the v5/v6 performance comparison are not release claims. [V5 history and economics](docs/hstack-v5.md) are preserved for context.
 
+For the evidence-backed [v5-to-v6 implementation summary](docs/releases/hstack-v6-promotion.md), system diagram, and unposted [channel drafts](docs/social/v6-launch-drafts.md), see the promotion materials. These materials describe the existing v6.0.1 tag and do not announce a new release.
+
 ## The skill execution contract
 
 All 65 skills follow the same [HStack execution contract](docs/skill-contract.md): resolve the real project and worktree, use live Orca state only after confirming the runtime, keep one owner per bounded task, verify on the reported revision, and require explicit approval for outward-facing changes. Source-skill names do not mean those tools are installed. If Orca is unavailable, a director brief remains **unsent**, never a fabricated handoff.
