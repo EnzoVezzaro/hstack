@@ -17,10 +17,10 @@ Layer 2 (Orca) routes the tasks; Layer 3 decides what to dispatch and accepts re
 **Model tier:** T2 dispatches and accepts; workers start at T0 and move up only by the escalation rules. See [model-routing.md](references/model-routing.md).
 
 1. Find the live Orca projects, owners, and agents with `relay-room`.
-2. For each task, give one owner, a bounded scope, and a definition of done.
+2. Keep one owner for a single lane. Give each genuinely independent or specialized task a bounded scope, context, and acceptance check.
 3. Do not assign the same work twice. Check the queue before dispatching.
 4. Pick each worker's tier with [model-routing.md](references/model-routing.md): start at T0, move up one tier after two failed verifications or for architecture, security, money, or deletion, and hand execution back down once a higher tier has written the plan. Note every escalation in the report.
-5. For specialist work, equip the worker with `proagent-equip` before moving it up a tier. For a new multi-project crew, set up the workspace with `ace-workspace`.
+5. Use `proagent-equip` if it fills a specific specialist context gap; do not require it before a model change. Use `ace-workspace` only for a new requested crew.
 6. Accept an agent's report only when there is evidence: a diff, a passing check, or a visible result. Send unverified reports to `verify-and-fix`.
 7. In Orca, use the [v6 CEO workflow](../hstack-v6/SKILL.md) to plan a batch of disjoint work. Start eligible lanes together through their existing authorized owner; a waiting lane never blocks independent work. Keep at most four concurrent starts by default. Read back actual startup, then verify the deliverable before closing.
 

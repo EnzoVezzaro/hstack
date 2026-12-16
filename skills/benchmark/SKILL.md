@@ -18,7 +18,7 @@ Measure before claiming improvement. This skill separates **skill checks** (does
 
 Layer 4 runs the checks; Layer 3 interprets the result and the owner approves anything that costs money or publishes results. See [hstack-v6.md](references/hstack-v6.md).
 
-**Model tier:** T1 runs deterministic checks; T3 reviews conclusions before publishing. See [model-routing.md](references/model-routing.md).
+**Model tier:** T1 runs deterministic checks; T3 reviews consequential or public performance claims. See [model-routing.md](references/model-routing.md).
 
 ## Two different questions
 
@@ -60,6 +60,10 @@ Run the same cases in fresh environments, changing one layer at a time. Keep mod
 | D — Full stack | On | On | On |
 
 Record success rate, real cost, tokens, latency, reliability over repeated trials, and the marginal gain of each layer. A layer that adds complexity without a measured gain does not belong in the default route.
+
+## Audit one harness rule
+
+When a prompt, skill, or coordinator rule looks wasteful, use the [harness friction audit](references/harness-friction-audit.md). Compare the installed rule against one narrower variant. Keep approved permissions, single ownership, and final acceptance evidence identical in both arms. This audit does not authorize changes to the running configuration.
 
 ## Stop conditions
 

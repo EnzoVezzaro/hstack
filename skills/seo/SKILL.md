@@ -38,10 +38,10 @@ Resolve `<site>` first: the live URL, the repository that builds it (name it as 
 
 ## `audit <site>` (default, read-only)
 
-Delegate the technical portion to [seo-audit](../seo-audit/SKILL.md), then add the LLM-search checks. Do not edit files or settings.
+Run the relevant [seo-audit](../seo-audit/SKILL.md) checks directly or reuse a separately owned technical audit if it covers the same pages and revision. Do not edit files or settings.
 
-1. Crawl or read the pages in scope: titles, meta descriptions, canonical tags, headings and internal links.
-2. Check robots.txt, the sitemap, structured data validity and indexability (noindex, status codes, redirect chains, canonical conflicts).
+1. Record the technical observations and identify gaps before repeating a crawl.
+2. Cover robots.txt, sitemap, and affected indexability and structured data if the underlying audit did not.
 3. Check which AI crawlers robots.txt allows or blocks (for example GPTBot, ClaudeBot, PerplexityBot, Google-Extended) and whether `/llms.txt` exists and is well-formed.
 4. Check Core Web Vitals only when a real measurement is available (Lighthouse run, field data, PageSpeed). Otherwise list it as not measured.
 5. Rank every issue by impact × effort.

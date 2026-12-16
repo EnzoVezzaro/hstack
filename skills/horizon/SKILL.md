@@ -16,13 +16,13 @@ For work that outlives one session: a monitor, a crew review, a weekly report, a
 
 Layer 1 (assistant) designs the schedule with the owner; Layer 2 (Orca) or Codex runs it; each run does one bounded step on a worker.
 
-**Model tier:** runs at T0 or T1; a T2 review every few runs, or when a run reports something material. See [model-routing.md](references/model-routing.md).
+**Model tier:** runs at T0 or T1; use T2 for material findings, persistent stalls, or a configured review gate. See [model-routing.md](references/model-routing.md).
 
 1. Agree four things with the user: the goal, the done condition, the cadence, and the end date. No end date, no schedule.
 2. Break the goal into run-sized steps with `break-it-down` if it is not already one repeatable step.
 3. Write the run prompt so a fresh agent with no memory can act on it:
    - the one project or repo it works on, and what it must not touch or mix in;
-   - where the progress log lives (for example `.hstack/horizon/<id>.md` in the repo) and that each run reads it first and appends to it last;
+   - where to find the current checkpoint (for example `.hstack/horizon/<id>.md`); reuse it and append new evidence, owner and next action when they change;
    - one bounded step per run;
    - "stay quiet when nothing material changed";
    - no pushing, merging, publishing, deploying, buying, or deleting without the owner;

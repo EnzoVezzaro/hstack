@@ -20,9 +20,9 @@ Layer 4 writes from the code; the owner chooses the license. See [hstack-v6.md](
 2. Write the README: what it is, who it is for, install and run steps tested on a clean checkout, and a short usage example.
 3. Add LICENSE only with the owner's chosen license. Ask if it is not set.
 4. Add CONTRIBUTING with how to run tests and open a PR.
-5. Check for secrets, personal paths, and internal names before anything is public. Use `security-backend` for that check.
+5. Check for secrets, personal paths, and internal names before anything is public. Route to a defensive specialist if the evidence, risk, or policy warrants it.
 6. Offer `protect-repo` so the repo goes public with a license and an AI-training notice.
-7. Run each install and run command exactly as written in the README.
+7. Record a clean-checkout result for the documented install and run commands. Reuse that run if the checked revision and commands match.
 
 ## Report
 

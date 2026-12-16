@@ -42,10 +42,10 @@ Read an optional `## analytics` block in `AGENTS.md`. Defaults in brackets:
    - **Backend:** `posthog-node` or the Python `posthog` package for server-side events; flush or shut down the client on exit.
 4. **Identify users.** Call `posthog.identify(<user id>)` after sign-in and `posthog.reset()` on sign-out. Send only the traits the privacy policy allows; no passwords, tokens, or payment data in any property.
 5. **Plan the events,** five to ten to start: the activation path and the actions that matter (for example `user_signed_up`, `project_created`, `checkout_completed`). Pick one naming convention and keep it. Add `posthog.capture(...)` calls only for those; let autocapture handle clicks and page views.
-6. **Add a reverse proxy** so ad blockers don't drop events. For Next.js, add `rewrites()` and `skipTrailingSlashRedirect` in `next.config.js`: `/<path>/static/*` goes to `us-assets.i.posthog.com` (or `eu-assets`), everything else to `us.i.posthog.com` (or `eu.i.posthog.com`). Point `api_host` at the proxy path and set `ui_host` to `https://us.posthog.com` (or `https://eu.posthog.com`). Use a path that doesn't say "analytics" or "posthog". Other hosts have their own proxy guides in PostHog's docs.
+6. **Add a reverse proxy only if approved requirements need one.** Use the provider’s official guide for the host and region. Preserve consent controls and do not hide tracking to defeat user choices.
 7. **Respect consent and privacy.** When consent is required, start with `opt_out_capturing_by_default: true` (or memory persistence) and call `posthog.opt_in_capturing()` from the consent banner. Keep session replay input masking on. Add PostHog to the privacy policy.
-8. **Verify with real events.** Run the app (`run-local`), sign in, and trigger each planned event. Confirm they arrive in PostHog's live events view, or in the browser's network tab as successful requests through the proxy. A 401 in production usually means a region mismatch between the key and the host. If the PostHog MCP is connected, use it to confirm the events instead of the dashboard.
-9. Commit on a branch and hand it to `publish-git`. Production keys go into the hosting provider's environment settings, set by the owner.
+8. **Verify with real events.** Trigger the planned events in the correct environment. Confirm receipt using one provider-side view or the connector. A browser request confirms transport, not ingestion; inspect it when diagnosing a failure.
+9. Commit only if authorized; use `publish-git` for the authorized scope. Production keys go into the hosting provider's environment settings, set by the owner.
 
 ## Report
 

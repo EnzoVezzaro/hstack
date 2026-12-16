@@ -21,7 +21,7 @@ Layer 5 (Ego Lite) runs the flows; Layer 4 fixes failures; Layer 3 judges unclea
 1. Agree the flows (for example signup, checkout, settings), the viewports, and the goal: each flow passing N times in a row.
 2. Make sure the app is running (`run-local`) and load the `ego-browser` skill.
 3. Each iteration: run every flow in Ego Lite as a person would, take a screenshot at each failure, and log pass or fail per flow.
-4. Hand each failure to `verify-and-fix` with the exact steps and screenshot. Rerun only the fixed flow, then all flows.
+4. Pass the exact failing steps and screenshot to the responsible owner. A targeted diagnostic rerun is useful if needed; count only comparable scheduled runs toward the agreed streak.
 5. Reset the pass streak of a flow whenever it fails.
 6. Stop when every flow reaches the streak, on the iteration limit, or after three iterations with no progress.
 

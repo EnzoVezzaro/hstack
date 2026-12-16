@@ -25,7 +25,7 @@ OpenCode Go can be assigned at any tier: director, supervisor or worker. Pick th
 
 ### Any provider fits the same shape
 
-The tiers describe jobs, not brands. GLM (Z.ai), DeepSeek, Kimi, or any other provider works the same way: the provider's strongest model goes in high mode, its flagship in directors, a mid-size model in supervisors, and its fast or flash model in workers. Mixing providers is fine, as long as the model that checks a change is not the one that wrote it.
+The tiers describe jobs, not brands. GLM (Z.ai), DeepSeek, Kimi, or any other provider works the same way: the provider's strongest model goes in high mode, its flagship in directors, a mid-size model in supervisors, and its fast or flash model in workers. Mixing providers is fine. When independent review is required, use a separate reviewer; a different model can add useful diversity but does not substitute for independence.
 
 ### The zero-dollar version
 
@@ -71,7 +71,7 @@ Escalate one tier at a time. Say in the report why you escalated.
 
 ## Always
 
-- The agent that verifies is not the agent that wrote the change. Prefer a different model.
+- The worker can run routine acceptance checks. For required independent review, use someone other than the author; use a different model when the task or workflow calls for it. Orca closeout still requires its native independent evidence.
 - Paid tiers (T2, T3) are spent on decisions and reviews, not on typing.
-- Respect any budget written in your `AGENTS.md`. If a task would exceed it, stop and ask.
+- Show the worker the real limits it needs to plan around, when known. Never exceed an approved budget; stop at the boundary and retain the evidence and next step.
 - Escalating never skips the owner's approval for outward-facing actions.
