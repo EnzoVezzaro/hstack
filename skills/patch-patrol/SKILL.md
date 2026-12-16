@@ -29,7 +29,7 @@ Optional upstream references (use only when installed): `review`, `review-bugbot
 
 ## Walk the diff
 
-- Use the installed `review` skill to choose the review path. Use `review-security` for security-relevant changes; use `review-bugbot` only when that path is explicitly wanted and the reviewer is actually available.
+- Choose the review path by risk. Use the installed `review` skill if it adds coverage; route security-relevant changes through the authorized defensive review path. Use `review-bugbot` only when requested and available.
 - Look for behavioral defects, regressions, data loss, security issues, missing error handling, and tests that fail to protect user-visible behavior.
 - State severity, affected file or area, triggering condition, and why it matters. Separate confirmed findings from questions, style preferences, and risks that need runtime evidence.
 - Do not invent findings to fill a report. If none are demonstrated, say so and describe the scope examined.
@@ -38,7 +38,7 @@ Optional upstream references (use only when installed): `review`, `review-bugbot
 
 - Choose the smallest test, build, browser, or device check that proves the requested behavior.
 - Run it on the reviewed revision; report actual commands and results, or clearly mark reported results you could not reproduce.
-- For visual or interactive behavior, hand off to [interface-check](../interface-check/SKILL.md) for the post-integration pass.
+- For visual or interactive changes, use [interface-check](../interface-check/SKILL.md) if the exact integrated user flow still lacks review evidence.
 
 ## PR follow-through
 

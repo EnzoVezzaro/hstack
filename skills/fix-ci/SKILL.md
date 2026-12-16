@@ -20,7 +20,7 @@ Layer 4 reads the logs and fixes the cause; Layer 3 reviews if the fix is not ob
 2. Identify the first real error. Ignore cascading failures after it.
 3. Reproduce the failing step locally with the same command and versions when possible.
 4. Fix the cause. Do not disable the check or mark it optional to get green.
-5. Commit the fix. Push only when the user asks, then rerun the workflow with `gh run rerun` and watch it to the end.
+5. Verify the fix locally; commit and push only within the authorized scope. Prefer CI on the new revision. If the same revision needs a retry and the action is authorized, rerun the failed checks and verify the result.
 
 ## Report
 

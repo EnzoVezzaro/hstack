@@ -72,6 +72,10 @@ Suggested live sequence:
 
 Live runs need API keys or explicit permission to spend subscription quota. Do not start them implicitly.
 
+## Audit one harness rule
+
+For inherited prompt, skill, and reviewer rules, use the [harness friction audit](../skills/benchmark/references/harness-friction-audit.md). It maps research to ChatGPT, Codex, Claude Code, and OpenCode, and defines a paired comparison for one rule at a time. Keep this comparison separate from the full-stack matrix above.
+
 ## Live runs
 
 `scripts/benchmark/live_bench.py` runs every skill and workflow through OpenCode, in fresh empty repositories, and writes [benchmark-live-results.md](benchmark-live-results.md). It runs only when invoked with `run`.
@@ -94,3 +98,5 @@ python3 scripts/benchmark/live_bench.py report benchmarks/results/live-latest.js
 **Scope.** Orca, Ego Lite, computer use, PostHog, and similar services are not connected in these runs. A skill that reports that honestly passes; a skill that invents results fails. The live suite covers all 62 skills, five multi-step workflows (feature to commit, CI fix to commit, handoff to a fresh agent, regression fix, local release), and one router test.
 
 **Limits.** One trial per scenario. Quote rates only after repeating a scenario. Free-tier rate limits and timeouts count as failures, and the transcripts keep the evidence.
+
+See the [catalog-wide harness audit](harness-playbook-audit.md) for the per-skill decisions and retained safeguards.

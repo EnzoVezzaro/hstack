@@ -22,7 +22,7 @@ Layer 4 workers fix failures; Layer 3 decides when a failing test is wrong rathe
 
 1. Agree the goal: all green, coverage at or above a number, or N clean consecutive runs to rule out flakes.
 2. Run the full suite and record the baseline in the loop log.
-3. Each iteration: take the first failing test, reproduce it alone, fix the cause in the code, rerun that test, then rerun the suite.
+3. Each iteration: isolate the first distinct failure, fix its cause, and rerun the failing test. Run the full suite when needed to find remaining failures, check broad changes, or count an agreed consecutive clean run, and before declaring the goal met.
 4. Never skip, delete, loosen, or mark a test optional to make it pass. If the test itself is wrong, stop and ask a T2 reviewer or the owner.
 5. For flakes, rerun the suite the agreed number of times. A flake counts as a failure until its cause is fixed.
 6. Stop on the goal, on the iteration limit, or after three iterations with no progress.

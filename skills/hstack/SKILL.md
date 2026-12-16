@@ -12,7 +12,7 @@ Shared rules (bundled in `references/`): [execution contract](references/skill-c
 
 ## Purpose
 
-The front door to a **multi-repo** agent setup. Read the request, identify the exact project or projects, pick a skill from the table, then read only that skill and the source skills it names. If the work is mixed, split it into ordered steps and route each one.
+The front door to a **multi-repo** agent setup. Read the request, identify the exact project or projects, pick a skill from the table, then load that skill; follow a companion only when the task needs it. If the work is mixed, split it into ordered steps and route each one.
 
 ## Project-first routing
 
@@ -90,14 +90,14 @@ Layer 1 (assistant) routes; Layer 2 (Orca) owns live sessions; Layer 3 decides; 
 | A worker needs a specialist profile | [proagent-equip](../proagent-equip/SKILL.md) |
 | Set up a crew workspace across several projects | [ace-workspace](../ace-workspace/SKILL.md) |
 
-Nothing fits? Ask one question before doing anything.
+If no route fits, use the shared contract directly. Ask only if missing information blocks safe progress.
 
 ## Shared rules
 
 1. Resolve `<project>` to the real repository and active worktree. For multi-repo work, resolve every named project. Read project instructions and inspect existing changes before editing anything.
 2. Use Orca for Orca-owned sessions, directors, supervisors, workers, and worktrees. Never invent a live role from a document or an old session title.
 3. Preserve unrelated work. One owner per delegated task, with stated file boundaries.
-4. Keep implementation, review, and verification separate. Report only checks observed on the revision being handed back.
+4. One owner can implement and verify routine changes. Keep required independent review separate and report only evidence observed on the revision being handed back.
 5. Leave irreversible actions (merge, publish, deploy, release, purchase, deleting data) with the human.
 6. Pick the tier with [model-routing.md](references/model-routing.md): start low, escalate one tier on repeated failure or high stakes, hand execution back down once the decision is made.
 7. If evidence or a capability is missing, say so and finish the parts that can be done honestly.

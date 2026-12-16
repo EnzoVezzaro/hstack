@@ -2,7 +2,7 @@
 
 # HStack skill execution contract
 
-This file is normative for every `skills/*/SKILL.md`. A skill is a short, portable operating procedure; it is **not** proof that an agent, subscription, Orca session, source skill, or UI tool is available. Keep the workflow specific and inherit these invariants rather than copying them into sixty files.
+This file is normative for every `skills/*/SKILL.md`. A skill is a short, portable operating procedure; it is **not** proof that an agent, subscription, Orca session, source skill, or UI tool is available. Keep the workflow specific and inherit these invariants rather than copying them into each skill.
 
 ## 1. Resolve the work, not a theme
 
@@ -25,16 +25,16 @@ When Orca is in scope, first confirm its actual connection or CLI, discover the 
 
 ## 3. Choose the cheapest capable model
 
-Use the consumer project's confirmed `## hstack models` mapping and [model routing](./model-routing.md). T0 handles routine execution; T1 handles integration; T2/T3 handle decisions and risk. Escalate for repeated failed verification or consequential decisions, state the reason, then hand routine execution back down. Never assert a particular model is active based on a reference table or old report. Avoid delegating when doing so adds more overhead than the task.
+Use the consumer project's confirmed `## hstack models` mapping and [model routing](./model-routing.md). T0 handles routine execution; T1 handles integration; T2/T3 handle decisions and risk. Escalate for repeated failed verification or consequential decisions, state the reason, then hand routine execution back down. Never assert a particular model is active based on a reference table or old report. Use one accountable owner by default. Delegate when independent work, distinct context, specialist capability, or required independent review justifies it; reuse any authorized owner already working the lane.
 
 ## 4. Execute with evidence
 
-1. Identify input, desired outcome, scope, dependencies, acceptance check and stop condition.
+1. Give the goal, why it matters, scope, acceptance evidence, and stop condition. Load only context needed for the task. Prescribe step order only when correctness, reproducibility, or permissions depend on it. In long runs, surface real remaining time, budget, and limits when available; never invent or increase them.
 2. Inspect source and real runtime state before changing anything. Treat past chats, plans, reports and skill names as hints, not proof.
 3. Give every task one active owner and explicit file or resource boundaries; verify no duplicate assignment before dispatch.
-4. Use the actual available tool or installed source skill. A named upstream skill is not automatically installed; inspect it or continue with equivalent verified tools, noting the substitution.
-5. Capture evidence from the **revision being reported**: commands and results, diff, build, test, CI, real user path, screenshots or logs as appropriate. Independent review must be by someone other than the author when possible.
-6. Distinguish **observed**, **agent-reported**, **planned**, **not checked**, and **blocked**. Dispatch acknowledgement does not equal completion.
+4. Use the simplest available authorized tool that can prove the outcome. Keep tools that enforce permissions and other boundaries. Use companion skills only when they cover a real gap; name any substitution that changes coverage.
+5. Run the smallest decisive acceptance check on the **revision being reported**. Add checks where risk or changed behavior warrants them. Reuse fresh evidence for the same revision and conditions instead of checking it twice. When independent review is required by user, policy, or material risk, keep it separate from the author; never substitute self-review.
+6. Use concrete failures to choose bounded retries. Read back uncertain side effects before retrying; never duplicate them to obtain a receipt. Keep an owner and checkpoint if limits or external dependencies halt progress. Distinguish **observed**, **agent-reported**, **planned**, **not checked**, and **blocked**. Dispatch acknowledgement does not equal completion.
 
 ## 5. Authority and safety gates
 

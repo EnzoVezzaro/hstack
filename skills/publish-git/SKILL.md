@@ -14,11 +14,11 @@ Shared rules (bundled in `references/`): [execution contract](references/skill-c
 
 Layer 3 prepares the change; the owner approves every push and merge. See [hstack-v6.md](references/hstack-v6.md).
 
-**Model tier:** T0 prepares the commit; T2 checks it before the owner approves. See [model-routing.md](references/model-routing.md).
+**Model tier:** T0 prepares and checks routine commits. Use T2 when risk, ambiguity, or policy calls for independent review. See [model-routing.md](references/model-routing.md).
 
 1. **Resolve the scope** from the request or a standing rule in the consumer project's `AGENTS.md`. `commit` is `local` and ends at step 4. `push`, `pr`, `merge`, `deploy`, `release` and `delete` each need their own scope name; do not widen a grant because a later step is technically ready. A scope already authorized in this session is not asked for again.
 2. Check git status, the current branch, and what will be included. Make sure no secrets are staged.
-3. Run `verify-and-fix` first so the checks pass before anything is committed. Readiness is a technical gate, not permission to push or merge.
+3. Reuse current acceptance evidence for the exact staged diff, or run the relevant checks if it is missing or stale. Use `verify-and-fix` for failures. Readiness is a technical gate, not permission to push or merge.
 4. Commit with a conventional message: `type: description`. **Stop here for `local` scope.** Report the SHA and the unpushed state.
 5. Only with `push`, `pr`, or `merge` scope: push the exact named commits to the named remote and branch as preparation for that authorized action. Do not push unrelated commits or other branches. A `release` or `delete` grant does not authorize pushing unrelated work.
 6. Only with `pr` or `merge` scope: open or update the named PR. A ready PR does not authorize merging.
