@@ -60,14 +60,15 @@ Layer 1 (assistant) routes; Layer 2 (Orca) owns live sessions; Layer 3 decides; 
 | Free disk space | [cleanup-disk-space](../cleanup-disk-space/SKILL.md) |
 | Design or adjust UI, a landing page, or a logo | [ui-design](../ui-design/SKILL.md) |
 | Check UI, copy, or code for generic AI patterns | [antislop-review](../antislop-review/SKILL.md) |
-| Make a motion graphic or short video | [motion-graphic](../motion-graphic/SKILL.md) |
+| Learn from a video or tutorial, create a video-derived skill, break down a reference, make/edit or verify a video | [video-lab](../video-lab/SKILL.md) |
+| Make a focused coded motion graphic or animated explainer | [motion-graphic](../motion-graphic/SKILL.md) |
 | Update docs, product data, or links | [docs-content](../docs-content/SKILL.md) |
 | Make text sound like a person wrote it | [humanize](../humanize/SKILL.md) |
 | Prepare a project for open source | [write-readme-opensource](../write-readme-opensource/SKILL.md) |
 | SEO audit | [seo-audit](../seo-audit/SKILL.md) |
 | SEO or LLM search: audit, implement approved fixes, benchmark, or measure | [seo](../seo/SKILL.md) |
 | Auth, endpoints, migrations, infra, or exposed keys | [security-backend](../security-backend/SKILL.md) |
-| Learn from a tutorial, video, playlist or creator; turn observed work into a reusable skill or refine one | [skill-workbench](../skill-workbench/SKILL.md) |
+| Turn repeated non-video work into a reusable skill or refine one | [skill-workbench](../skill-workbench/SKILL.md) |
 | Hands-off mode: check every repo's PRs, work the queue until it's empty, repeat | [stoner](../stoner/SKILL.md) |
 | Too big for one agent or one session | [break-it-down](../break-it-down/SKILL.md) |
 | Work that must keep running for days or weeks on a schedule | [horizon](../horizon/SKILL.md) |

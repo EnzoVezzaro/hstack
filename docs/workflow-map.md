@@ -1,6 +1,6 @@
 # Workflow map
 
-H Stack groups the recurring work into three shelves. The map separates behavior visible in the local monthly activity analysis from new compositions, and names the evidence tier for each. It does not claim that an H Stack route name was historically invoked.
+H Stack groups the recurring work into four shelves. The map separates behavior visible in the local monthly activity analysis from new compositions, and names the evidence tier for each. It does not claim that an H Stack route name was historically invoked.
 
 ## Work shelves
 
@@ -9,6 +9,7 @@ H Stack groups the recurring work into three shelves. The map separates behavior
 | Build and coordinate | Existing Orca teams, bounded worker tasks, integration, review, and skill authoring | HSTACK (`/hstack`), Orca Bot Roster, Take One Dude, Relay Room, Patch Patrol, Skill Workbench | `orchestration` and `orca-cli` were invoked; coordination and review are inferred from that activity. Authoring is inferred from one observed authoring session. All H Stack route names are thread-only. |
 | Experience and recovery | Visual reviews, responsive and accessibility checks, regression recovery | Interface Check, Save Point | Visual-review sources (`impeccable`, `antislop-ui`, `orca-computer-use`) were invoked; Save Point is inferred from repeated user corrections. Both route names are thread-only. |
 | Daily operations | Morning briefings, day/week/month planning, end-of-day reports, blockers | A New Day, Plan Horizon, Wrap Day, Blocker Radar | User-specified routines over live Orca state; no historic invocation was found. |
+| Video Lab | Video-learning and production tasks requested by the owner | Video Lab, Motion Graphics | Proposed route composition from separately discovered skills and an observed tutorial transcript; no historical Video Lab invocation or render run claimed. |
 
 ## Routing rules
 
@@ -17,7 +18,8 @@ H Stack groups the recurring work into three shelves. The map separates behavior
 - H Stack serves work across multiple repositories. Identify the `<project>` or explicitly list all projects before routing; never assume the currently open repo is the target.
 - For a code change, start at **HSTACK (`/hstack`)**. It routes to project coordination, interface work, regression recovery, independent review, or skill authoring.
 - **Take One Dude** is a new composition for a single agent to own one named project outcome, choose a bounded execution path, and report concrete probe evidence; it is not a historic skill invocation.
-- For a repeated task or tutorial worth learning, use **Skill Workbench**. It builds a skill from recorded or timestamped source evidence rather than assumed preferences; [video learning](../skills/skill-workbench/references/video-learning.md) reuses the external Video Skill suite if available. Learning alone is not execution or permission to install.
+- For a repeated non-video task, use **Skill Workbench**. It builds a skill from recorded evidence rather than assumed preferences.
+- For video learning, video-to-skill, reference analysis, original video production and verification, use **[Video Lab](../skills/video-lab/SKILL.md)**. Select only the needed specialists from its [toolbox](../skills/video-lab/references/toolbox.md); learning alone is not execution or permission to install. Motion Graphics remains a focused companion.
 - **Benchmark** is a new composition for measuring skill quality, harness loading, and routing in fresh environments; it is not a historic skill invocation and does not claim live task success on its own.
 - **Resume All** is a new composition over Orca's portfolio state; it resumes only genuinely interrupted work and is not a historic skill invocation.
 - For personal daily operations, choose the smallest fit: **A New Day**, **Plan Horizon**, **Wrap Day**, or **Blocker Radar**.

@@ -1,6 +1,6 @@
 # Learning from videos and creators
 
-Use for a public tutorial URL, playlist, creator, or topic where the owner wants to learn a technique, turn it into a skill, or improve a project workflow. This is a branch of Skill Workbench, not a new bundled extraction engine. The consumer project's rules, action scope, budget, and source availability still govern every step.
+Use for a public tutorial URL, playlist, creator, or topic where the owner wants to learn a technique, turn it into a skill, or improve a project workflow. This is the Video Lab learning and video-to-skill workflow, not a new bundled extraction engine. The consumer project's rules, action scope, budget, and source availability still govern every step.
 
 ## 1. Interpret the request
 
