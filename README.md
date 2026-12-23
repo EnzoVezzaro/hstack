@@ -462,7 +462,7 @@ Where it lands is a choice, not a built-in: GitHub releases, Vercel, AWS, Google
 | [`/seo-audit`](skills/seo-audit/SKILL.md) | Search can't find you, and you'd like to know why, ranked by how much it hurts. |
 | [`/seo`](skills/seo/SKILL.md) | One front door for search and AI-answer visibility: audit read-only, fix only what you approve, then benchmark and measure. |
 | [`/security-backend`](skills/security-backend/SKILL.md) | Auth, endpoints, migrations, infra, or a key that ended up somewhere it shouldn't. Starts on a top-tier model. |
-| [`/skill-workbench`](skills/skill-workbench/SKILL.md) | You keep asking for the same thing. Turns it into a skill so you can stop asking. |
+| [`/skill-workbench`](skills/skill-workbench/SKILL.md) | Turn repeated work, a tutorial, or YouTube creator research into an evidence-backed, tested skill. See [video learning](skills/skill-workbench/references/video-learning.md). |
 
 </details>
 
@@ -565,7 +565,7 @@ A few skills lean on skills that live elsewhere. When one is missing, the skill 
 - The `antislop` family and `impeccable` for design and writing checks.
 - The `hyperframes` family and `media-use` for `motion-graphic`.
 - `humanizer` for `humanize`, plus `copywriting` and `copy-editing` from [marketingskills](https://github.com/coreyhaines31/marketingskills) for launch copy.
-- `skill-creator` for `skill-workbench`.
+- Optional `skill-creator` and the [Video Skill suite](https://github.com/EnzoVezzaro/ai-explainer-skill) for `skill-workbench`; the video-learning reference describes what to do without them. No automatic install or duplicated extractor.
 - The PostHog wizard (`npx @posthog/wizard@latest`), or the PostHog MCP when it's connected, for `set-analytics`.
 - The `acc`, `rs`, `reposell`, `proagent`, and `ace-proagents` CLIs for my own tools. Each skill installs its CLI from npm when it's missing.
 

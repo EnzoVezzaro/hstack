@@ -1,6 +1,6 @@
 ---
 name: skill-workbench
-description: "Skill design from observed repeatable work. Use when the owner says /skill-workbench, asks to create a skill, encode a repeated task."
+description: "Use when the owner says /skill-workbench, asks to learn from a video, tutorial, playlist or YouTube creator, turn evidence into an Agent Skill, or improve a repeatable workflow."
 metadata:
   author: Enzo Vezzaro
   tags: "hstack,layer1"
@@ -12,7 +12,7 @@ Shared rules (bundled in `references/`): [execution contract](references/skill-c
 
 ## Purpose
 
-Skill design from observed repeatable work.
+Skill design from observed repeatable work or source-backed tutorials. For public video, playlist, or creator research, follow [video learning](references/video-learning.md). Keep learning, skill creation, authorized execution, and verification separate.
 
 ## HStack V6 role
 
@@ -20,7 +20,7 @@ Layer 1 (assistant) turns a repeated, evidenced task into a skill; Layer 3 revie
 
 **Model tier:** T2 drafts the skill; T0 checks the examples. See [model-routing.md](references/model-routing.md).
 
-Optional upstream references (use only when installed): `skill-creator`.
+Optional upstream references (use only when installed): `skill-creator`; the [Video Skill suite](https://github.com/EnzoVezzaro/ai-explainer-skill) (`video-skill`, `video-skill-learn`, `video-skill-create`, `video-skill-verify`). These are external, not bundled. Prefer existing extraction/compilation; do not install a duplicate tool.
 
 ## Collect evidence first
 

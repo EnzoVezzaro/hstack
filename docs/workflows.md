@@ -37,7 +37,7 @@ Twelve core workflows from the activity analysis of Claude Code, Codex, OpenCode
 | `patch-patrol` | `/patch-patrol` | W2 Verificar y arreglar |
 | `interface-check` | `/interface-check` | W2 Verificar y arreglar |
 | `save-point` | `/save-point` | W2 Verificar y arreglar |
-| `skill-workbench` | `/skill-workbench` | W12 Otros / general |
+| `skill-workbench` | `/skill-workbench` | W12 Otros / general; [public tutorial and video learning](../skills/skill-workbench/references/video-learning.md) |
 | `visual-test` | `/visual-test` | W2 Verificar y arreglar |
 | `product-hunt-launch` | `/product-hunt-launch` | W7 Contenido, productos y docs |
 | `set-analytics` | `/set-analytics` | W11 Seguridad, datos y backend |
@@ -92,6 +92,7 @@ The router [`/hstack`](../skills/hstack/SKILL.md) classifies work and names one 
 | Something is broken | `verify-and-fix`: reproduce root cause, fix, rerun the exact path | `save-point` when the contract is "it worked in an older version"; `fix-ci` when the failing check is CI |
 | Review a change | `patch-patrol` for an independent diff review | `antislop-review` for generic writing/style patterns; `interface-check` for screen layout and accessibility; `visual-test` for real browser or desktop flows. These inspect different artifacts and do not replace each other |
 | Change or design UI | `ui-design` for design work; `interface-check` for a screen-level pass; `visual-test` for real interaction | `haf` is inspiration research only. For a requested experiment, use the optional `ui-design` lab to compare a prototype against a baseline; `visual-test` verifies it |
+| Learn from a tutorial or creator | `skill-workbench` (evidence → optional draft skill → scoped handoff) | `research-explain` remains the generic library/market research route; `motion-graphic` creates original videos, not tutorial skills. No new route or extractor |
 | Coordinate agents | `relay-room` for one live Orca project; `coordinate-agents` for several workers | `stoner` is a standing long-horizon loop over many repos, not a one-off coordination call |
 | Ship | `publish-git` prepares and commits; `deploy`, `release`, and `product-hunt-launch` handle their named targets | Authorization is scoped per action; see the shared [execution contract](skill-contract.md) |
 

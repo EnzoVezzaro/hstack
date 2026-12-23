@@ -67,7 +67,7 @@ Layer 1 (assistant) routes; Layer 2 (Orca) owns live sessions; Layer 3 decides; 
 | SEO audit | [seo-audit](../seo-audit/SKILL.md) |
 | SEO or LLM search: audit, implement approved fixes, benchmark, or measure | [seo](../seo/SKILL.md) |
 | Auth, endpoints, migrations, infra, or exposed keys | [security-backend](../security-backend/SKILL.md) |
-| A repeated task deserves its own skill | [skill-workbench](../skill-workbench/SKILL.md) |
+| Learn from a tutorial, video, playlist or creator; turn observed work into a reusable skill or refine one | [skill-workbench](../skill-workbench/SKILL.md) |
 | Hands-off mode: check every repo's PRs, work the queue until it's empty, repeat | [stoner](../stoner/SKILL.md) |
 | Too big for one agent or one session | [break-it-down](../break-it-down/SKILL.md) |
 | Work that must keep running for days or weeks on a schedule | [horizon](../horizon/SKILL.md) |

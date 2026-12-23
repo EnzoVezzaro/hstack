@@ -82,7 +82,7 @@ The CEO orchestrator uses pinned repository helpers for planning, escalation and
 | `set-analytics` | run-local, publish-git | PostHog wizard `npx @posthog/wizard@latest` or connected PostHog MCP (tool) | user install / host tool; see the skill prerequisites |
 | `setup-hstack` | — | agent CLIs it detects; browser/computer-use tools when assigned | install the `ego-browser` skill or use an existing browser; Ego Lite is a separate tool |
 | `setup-install` | — | none | n/a |
-| `skill-workbench` | — | `skill-creator` source skill: discover locally; not verified as a built-in | not bundled; locally discoverable, provenance unverified unless documented upstream |
+| `skill-workbench` | — | optional `skill-creator`; external [Video Skill suite](https://github.com/EnzoVezzaro/ai-explainer-skill) (learn, create, verify); public video metadata/transcript and frame tools | Not bundled; discover actual installed skills and tools. [Video learning reference](../skills/skill-workbench/references/video-learning.md) documents source-only discovery alternatives, validation and limits. Do not auto-install. |
 | `stoner` | coordinate-agents, fix-ci, verify-and-fix, puff-puff-pass, reconcile-branches, break-it-down, handoff, horizon | live Orca CLI (tool) and GitHub CLI `gh` (tool) | install Orca (<https://github.com/stablyai/orca>); verify with `orca --help` |
 | `take-one-dude` | implement-feature, verify-and-fix | none | n/a |
 | `token-balancer` | — | live Orca CLI quota surfaces (tool, not a source skill) | install Orca (<https://github.com/stablyai/orca>); verify with `orca --help` |
