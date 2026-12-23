@@ -15,7 +15,7 @@ for (const folder of readdirSync(skillsDir).sort()) {
   if (!existsSync(path)) { errors.push(`Missing SKILL.md: ${folder}`); continue; }
   paths.push(path);
 }
-const EXPECTED = 65;
+const EXPECTED = 66;
 if (paths.length !== EXPECTED) errors.push(`Expected ${EXPECTED} published skills; found ${paths.length}.`);
 
 // Real YAML frontmatter validation (PyYAML), not a regex approximation.
@@ -127,7 +127,7 @@ else {
     cpSync(join(skillsDir, one), join(rawOne, one), { recursive: true });
     check(rawOne, [one], 'raw copied individual skill');
 
-    const selected = names.filter(n => ['hstack', 'interface-check', 'publish-git'].includes(n));
+    const selected = names.filter(n => ['hstack', 'interface-check', 'publish-git', 'video-lab'].includes(n));
     const rawSelected = join(tmp, 'raw-selected');
     for (const s of selected) cpSync(join(skillsDir, s), join(rawSelected, s), { recursive: true });
     check(rawSelected, selected, 'skills-CLI-style selected install');

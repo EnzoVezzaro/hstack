@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img alt="65 skills" src="https://img.shields.io/badge/skills-65-3b5336?style=for-the-badge">
+  <img alt="66 skills" src="https://img.shields.io/badge/skills-66-3b5336?style=for-the-badge">
   <img alt="$50 a month with optional OpenCode Go" src="https://img.shields.io/badge/whole%20crew-%2450%2Fmo-ffc44a?style=for-the-badge&labelColor=0e1413">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-0e1413?style=for-the-badge"></a>
 </p>
@@ -22,7 +22,7 @@
 
 I run a small crew of AI agents for $40 a month, or $50 with optional OpenCode Go for director work. One of them listens to me, two of them make the decisions, and a handful of free ones do the typing. It took five versions to get here. Somewhere around the third one, I stopped babysitting terminals and started finishing my coffee while it was still warm. Now I just enjoy it with some green while I talk to Codex / ChatGPT.
 
-HSTACK (read "high stack") is my setup, written down as 65 agent skills for coordinating work across multiple repositories. It runs on one rule: expensive models make decisions and cheap models do the work. The paid models plan and review; the free ones write the code. Nothing gets merged, deployed, or deleted until I say yes.
+HSTACK (read "high stack") is my setup, written down as 66 agent skills for coordinating work across multiple repositories. It runs on one rule: expensive models make decisions and cheap models do the work. The paid models plan and review; the free ones write the code. Nothing gets merged, deployed, or deleted until I say yes.
 
 The skills are plain [Agent Skills](https://agentskills.io), a folder of `skills/<name>/SKILL.md` files, so they work in Claude Code, Codex, OpenCode, Cursor, and most agents that read the format.
 
@@ -143,7 +143,7 @@ flowchart TD
 
 ## The skill execution contract
 
-All 65 skills follow the same [HStack execution contract](docs/skill-contract.md): resolve the real project and worktree, use live Orca state only after confirming the runtime, keep one owner per bounded task, verify on the reported revision, and require explicit approval for outward-facing changes. Source-skill names do not mean those tools are installed. If Orca is unavailable, a director brief remains **unsent**, never a fabricated handoff.
+All 66 skills follow the same [HStack execution contract](docs/skill-contract.md): resolve the real project and worktree, use live Orca state only after confirming the runtime, keep one owner per bounded task, verify on the reported revision, and require explicit approval for outward-facing changes. Source-skill names do not mean those tools are installed. If Orca is unavailable, a director brief remains **unsent**, never a fabricated handoff.
 
 See the [60-skill audit from November 22, 2026](docs/skill-audit-2026-11-22.md); `/benchmark` and `/resume-all` were added after it. The current slash commands are preserved; the [consolidation proposal](docs/consolidation-proposal.md) is not a migration.
 
@@ -455,14 +455,30 @@ Where it lands is a choice, not a built-in: GitHub releases, Vercel, AWS, Google
 |---|---|
 | [`/ui-design`](skills/ui-design/SKILL.md) | You want a UI, a landing page, or a logo designed or fixed. For exploratory work, try the [optional design-lab pilot](docs/experiments/design-lab/README.md). |
 | [`/antislop-review`](skills/antislop-review/SKILL.md) | It looks like every other AI-generated landing page, gradient included. |
-| [`/motion-graphic`](skills/motion-graphic/SKILL.md) | You want an animated explainer or a short video, built with HyperFrames. |
 | [`/humanize`](skills/humanize/SKILL.md) | The text reads like a chatbot on its third espresso. Rewrites it and keeps every fact. |
 | [`/docs-content`](skills/docs-content/SKILL.md) | Docs, product data, or links have drifted away from reality. |
 | [`/write-readme-opensource`](skills/write-readme-opensource/SKILL.md) | A project is going public and needs a README and CONTRIBUTING written from the real code. |
 | [`/seo-audit`](skills/seo-audit/SKILL.md) | Search can't find you, and you'd like to know why, ranked by how much it hurts. |
 | [`/seo`](skills/seo/SKILL.md) | One front door for search and AI-answer visibility: audit read-only, fix only what you approve, then benchmark and measure. |
 | [`/security-backend`](skills/security-backend/SKILL.md) | Auth, endpoints, migrations, infra, or a key that ended up somewhere it shouldn't. Starts on a top-tier model. |
-| [`/skill-workbench`](skills/skill-workbench/SKILL.md) | You keep asking for the same thing. Turns it into a skill so you can stop asking. |
+| [`/skill-workbench`](skills/skill-workbench/SKILL.md) | Turn repeated work into an evidence-backed, tested skill. |
+
+</details>
+
+<details open>
+<summary><b>🎬 Video Lab — lights, camera, agents!</b></summary>
+
+One front door for your videos, from finding out how a tutorial works to exporting a finished film. Start with [`/video-lab`](skills/video-lab/SKILL.md), then pick a mode. The [toolbox](skills/video-lab/references/toolbox.md) maps all the optional companion skills; it doesn't install them or change the project's renderer.
+
+| Command | Use it when |
+|---|---|
+| `/video-lab learn <url>` | Watch and learn from a tutorial, playlist or creator; keep timestamped evidence. |
+| `/video-lab skill <url>` | Turn a demonstrated workflow into a reusable, validated Agent Skill. |
+| `/video-lab breakdown <video>` | Break the video down scene by scene, including visuals, cuts and sound. |
+| `/video-lab style <reference>` | Design an original episode using a studied visual style. |
+| `/video-lab make <project>` / `edit` | Make or edit an explainer, animation, product video or reusable asset kit using the project’s tools. |
+| `/video-lab verify <artifact>` | Check an extracted skill, reproduced technique or exact rendered video and report the evidence. |
+| [`/motion-graphic`](skills/motion-graphic/SKILL.md) | A focused HyperFrames motion graphic or short explainer. |
 
 </details>
 
@@ -549,6 +565,7 @@ Install these together:
 | `puff-puff-pass` | `implement-feature`, `patch-patrol`, `publish-git` |
 | `ui-design`, `haf` | `interface-check`, `ui-design` |
 | `product-hunt-launch` | `humanize`, `motion-graphic`, `ui-design` |
+| `video-lab` | `motion-graphic`, `humanize`, `visual-test` when relevant |
 | `write-readme-opensource`, `reposell-release` | `protect-repo` |
 | `implement-feature`, `resume-work`, `handoff` | `acc-context` (when a repo has `.acc/`) |
 | `stoner` | `coordinate-agents`, `fix-ci`, `verify-and-fix`, `puff-puff-pass`, `reconcile-branches`, `break-it-down`, `handoff`, `horizon` |
@@ -565,7 +582,8 @@ A few skills lean on skills that live elsewhere. When one is missing, the skill 
 - The `antislop` family and `impeccable` for design and writing checks.
 - The `hyperframes` family and `media-use` for `motion-graphic`.
 - `humanizer` for `humanize`, plus `copywriting` and `copy-editing` from [marketingskills](https://github.com/coreyhaines31/marketingskills) for launch copy.
-- `skill-creator` for `skill-workbench`.
+- Optional `skill-creator` for `skill-workbench`.
+- [Video Skill](https://github.com/EnzoVezzaro/ai-explainer-skill) (learn/create/verify), `rea-video`, `reverse-any-video`, `style-sampling`, `motlab` and its asset skill, `hyperframes` and `media-use` for [Video Lab](skills/video-lab/references/toolbox.md). Discover the actual installed tools; no automatic installation or duplicated engine.
 - The PostHog wizard (`npx @posthog/wizard@latest`), or the PostHog MCP when it's connected, for `set-analytics`.
 - The `acc`, `rs`, `reposell`, `proagent`, and `ace-proagents` CLIs for my own tools. Each skill installs its CLI from npm when it's missing.
 
