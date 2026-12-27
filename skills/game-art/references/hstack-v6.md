@@ -12,7 +12,14 @@ HSTACK is the workflow policy. Orca is the system of record and the executor for
 | 4 · Workers / independent reviewers | Change only the owned worktree or resource. Return evidence against the exact revision or artifact, not a verbal Done. Use configured models only inside approved cost and action limits. |
 | 5 · Browser and desktop | Use a verified session, suitable connector, or local environment only for the authorized task. A missing session is a dependency, not proof that the owner must intervene. |
 
+## Project routes
+
+- Use `video-lab` for video research, tutorial-derived skills, production, editing and verification. Use `motion-graphic` for a focused coded animation or explainer and `skill-workbench` for reusable non-video workflows.
+- Use `game-art` for game sprites, animation, props, tiles and maps. Check the asset contract and verify changes in the target game before accepting them.
+
 ## Dispatch and completion
+
+When `<project>` selects `session-5h-recent`, follow [five-hour model routing](./model-routing.md#five-hour-routing-for-claude-code-and-codex). Refresh usage before dispatch and at every worker report. Protect the review reserve and honor both the shared cap and the coordinator limit below.
 
 1. Read live project, worktree, item, run and worker state. Separate records labeled active from an actual observed worker. Missing or truncated inventory fails closed.
 2. Make each lane declare its owner, worktree/access scope, dependencies and acceptance proof. Prefer ready unrelated lanes over tickets waiting on a shared external gate. Allow at most four concurrent starts per coordinator by default, including work already running. Serialize overlapping writable paths, shared contracts or shared mutable external state, even across branches.

@@ -12,16 +12,16 @@ Shared rules (bundled in `references/`): [execution contract](references/skill-c
 
 ## HStack V6 role
 
-Layer 4 worker writes the change; Layer 3 approves the acceptance check. Routine work goes to free models. See [hstack-v6.md](references/hstack-v6.md).
+Layer 4 owns implementation and evidence. Layer 3 handles architecture, material risk, and acceptance decisions that need its judgment. Routine work uses the lowest capable approved tier. See [hstack-v6.md](references/hstack-v6.md).
 
 **Model tier:** T0 for routine changes, T1 for multi-file work. Escalate to T2 after two failed verifications or when the change crosses an architecture boundary. See [model-routing.md](references/model-routing.md).
 
-0. If the repo has `.acc/`, pull focused context with `acc-context` first.
+0. Use `acc-context` only if the repo has ACC and it supplies missing context for the affected area.
 1. Confirm the repo, branch or worktree, and any uncommitted changes. Do not overwrite work in progress.
-2. Write the acceptance check first: a test, or an observable behavior you can run. If the spec is ambiguous, ask one question before coding.
+2. Write the acceptance check first: a test, or an observable behavior you can run. Ask if ambiguity changes the scope or acceptance; otherwise state a reversible assumption.
 3. Implement the smallest change that passes the check. Keep unrelated edits out.
-4. Run the check and the existing suite.
-5. Hand off to `verify-and-fix` before anything is committed.
+4. Run the acceptance check on the finished change. Add relevant regression checks for broader impact or repository requirements.
+5. Use `verify-and-fix` if a check fails or a separate verification pass is needed. Keep required independent review and commit authorization unchanged.
 
 ## Report
 

@@ -24,10 +24,10 @@ Optional upstream references (use only when installed): `impeccable`, `antislop-
 
 ## Inspect before editing
 
-1. Read the repo's design system and interface instructions together with `impeccable`, `antislop-ui`, and `antislop-human` when people-facing interaction is involved.
+1. Read the design and interface guidance for the affected behavior. Load a companion only for a relevant visual or accessibility gap.
 2. Pin the exact route, screen, state, viewport, and revision. Look at the running app first: use the project's browser/e2e tooling, and `orca-computer-use` only when the target is a native window or browser chrome that code cannot inspect.
 3. Record concrete findings with reproduction steps and user impact. Separate functional, layout, copy, responsive, accessibility, and polish issues.
-4. For multi-part work, follow `orchestrated-visual-remediation`: read-only audit first, then disjoint implementation owners, then an independent retest by the director. Do not delegate speculative defects.
+4. Use `orchestrated-visual-remediation` for genuinely disjoint work or when independent review is required. One owner can inspect and repair a related set of findings. Do not delegate speculative defects.
 
 ## Repair in bounded passes
 

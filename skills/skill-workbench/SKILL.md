@@ -37,7 +37,7 @@ Optional upstream references (use only when installed): `skill-creator`.
 ## Write it
 
 - Follow the installed `skill-creator` guidance and standard `SKILL.md` frontmatter; put the trigger in the description and keep the body procedural.
-- Include file and user-data preservation, verification evidence, and the completion report where they are part of the real workflow.
+- Keep preservation, authority, and observable acceptance as invariants. Link optional methods instead of scripting every step. Audit inherited rules against their original failure modes before making them permanent.
 - Link to source skills and evidence notes in H Stack. Do not copy unrelated proprietary or vendored skill bodies.
 
 ## Report confidence

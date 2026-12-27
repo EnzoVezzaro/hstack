@@ -40,9 +40,17 @@ python3 scripts/token-balancer/snapshot.py --json   # for a report
 
 Run it from an H Stack checkout. The snapshot reads `result.rateLimits` from `orca account list --json`. Each reported provider (claude, codex, opencode-go, cursor, antigravity, gemini, kimi, minimax, zcode, grok, …) can include `status`, `planType`, and windows such as `session`, `weekly`, `monthly`, or `buckets`, each with `usedPercent` and a reset time.
 
-- **Headroom** is 100 minus the highest `usedPercent` across that provider's windows. The tightest window is the one that stops you.
-- **Bands:** `ready` (40% or more left), `tight` (15–39% left: small T0/T1 tasks only), `hold` (any window at 100% or under 15% left: wait for the reset), `unknown` (status is not `ok`).
-- Treat `unknown` as unknown. Never estimate a quota from a plan name, a model label, or token counts in chat.
+For Claude and Codex use only `session` for headroom. Weekly values are warnings. Other providers retain their tightest window. For the two-subscription policy read the confirmed cap and reserve. Keep a local JSON reading per unchanged account pair. Example from the H Stack checkout with a 15% reserve:
+
+```bash
+readings=$(mktemp -d)
+python3 scripts/token-balancer/snapshot.py --json > "$readings/first.json"
+# At a worker report 15–60 minutes later
+python3 scripts/token-balancer/snapshot.py --previous "$readings/first.json" --reserve 15 --json > "$readings/second.json"
+```
+
+Refresh before dispatch and at every worker report without polling. Keep distinct private readings outside version control. Pass the most recent eligible baseline 15–60 minutes old per account pair, retaining earlier readings when reports arrive closer together. Compare samples with the same reset and nondecreasing usage. Discard history on account changes. A reading older than ten minutes, a missing observation time or expired reset is unknown. A missing reset permits provisional use only. Allow one minute of reset clock skew beyond five hours. Never extrapolate an early window average. Without two comparable speeds, use current session use provisionally among eligible providers. A tie keeps the split. The `balance` decision overrides display bands. Skip unknown and hold (actual reserve reached). Favor a side without projected pressure over `slow`. Among sides with the same pressure status, use `expiring` capacity for short tasks within ten minutes of reset, then compare projected use or current use. If both are slow, reduce concurrency even on a tie. If both are out, record the next reset wake or obtain a fresh reading. See the [worked example](references/model-routing.md#five-hour-routing-for-claude-code-and-codex).
+
 - **OpenCode Go is subscription headroom.** Its `status`, `headroom`, `band`, and `error_class` describe only the `opencode-go` rate-limit entry. A missing Go subscription is `status: error`, `headroom: null`, `band: unknown`, `error_class: no_go_subscription`; it does not mean free OpenCode models are unavailable.
 - **OpenCode worker/model availability is a separate section.** The JSON snapshot has `opencode.agents` and `opencode.models`. Agent state comes from `orca agent installed --json`: `available` means Orca currently detects that agent CLI as launchable on the selected host; `unavailable` means it is absent from that successful list; `unknown` means the command failed or returned unusable data. This does not launch an agent or verify a task run.
 - Model state comes from the read-only `opencode models` catalog. `available` means the exact model ID is listed, `unavailable` means it is absent from a successful nonempty catalog response, and `unknown` means the catalog command failed, timed out, or returned no model entries. In particular, check `opencode/hy4-flash-free`. Catalog presence is not quota, remaining usage, successful authentication, or proof that a run will complete.
@@ -66,11 +74,11 @@ Compare like with like. Session percent, weekly percent, requests, and tokens ar
 For each `<project>`, take the next task and its tier from [model-routing.md](references/model-routing.md), then choose in this order:
 
 1. Allowed for that tier by the project's `## hstack models` mapping.
-2. Its provider is `ready`, or `tight` with a small task. Skip `hold` and `unknown`.
-3. The best verified record on comparable work.
-4. The lowest cost among what's left. When two providers are close, take the one with more headroom so neither runs dry.
+2. For the two-subscription policy apply `balance.next` among capable models, respecting the shared strong-worker cap and different-model review. Recommend giving the healthier available side the next eligible task. Never offer paid fallback. Keep nearly finished work in place. Follow the checkpoint and reserve rules in model routing. For other providers `ready` means at least 40% left and `tight` means 15% to below 40% (small tasks only). Skip `hold` and `unknown`.
+3. Use the best verified record on comparable work to resolve remaining choices.
+4. Prefer lower cost among equivalent choices.
 
-Give one fallback from a different provider. If nothing qualifies, say so and give the earliest reset time. Don't push the task up a tier just to find capacity. Raising the tier is the owner's call.
+Give a different-provider fallback only if eligible. If nothing qualifies, say so and give the earliest reset time. Don't push the task up a tier just to find capacity. Raising the tier is the owner's call.
 
 When several projects draw on the same provider, split by priority. The highest-priority project gets the scarce allowance first, and the rest move to the fallback.
 
@@ -80,7 +88,7 @@ For a schedule, use [horizon](../horizon/SKILL.md) to draft a fresh-run monitor 
 
 ## Report
 
-One line of snapshot per provider: band, headroom, binding window, reset, and observation time. Then for each `<project>`: next task and tier, recommended model and fallback, the evidence behind it, confidence (observed / provisional), and any owner action needed. End with the next scheduled check, only if one is actually active.
+Include recent pace, projected balance, reserve and the least urgent task to pause if needed. One line per provider: band, headroom, binding window, reset, and observation time. Then for each `<project>`: next task and tier, recommended model and fallback, the evidence behind it, confidence (observed / provisional), and any owner action needed. End with the next scheduled check, only if one is actually active.
 
 ## Limitations
 
@@ -90,7 +98,7 @@ One line of snapshot per provider: band, headroom, binding window, reset, and ob
 
 ## Troubleshooting
 
-- **No `rateLimits` in the output:** this Orca version doesn't report usage. Say subscription headroom is unknown and recommend on performance and cost alone, marked provisional.
+- **No `rateLimits` in the output:** this Orca version doesn't report usage. Report unknown and withhold subscription routing.
 - **A provider error:** report the sanitized error class. Do not reproduce raw provider error strings, which may include account or authentication details. Fixing account configuration is an owner action.
 - **OpenCode catalog or agent probe is unknown:** report the source and safe error class (`timeout`, `command_failed`, `command_unavailable`, `invalid_json`, or `invalid_response`). Do not substitute old chat history for current model availability.
 - **The numbers look wrong:** check `updatedAt`, re-run after a minute, and report both readings rather than picking one.

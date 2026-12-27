@@ -16,7 +16,7 @@ Layer 2 (Orca) routes the brief; Layer 3 defines the definition of done. See [hs
 
 **Model tier:** T0 writes the brief from the record; T2 reviews it when the next agent works on something risky. See [model-routing.md](references/model-routing.md).
 
-0. If the repo has `.acc/`, pull focused context with `acc-context` first.
+0. Use focused `acc-context` only if relevant context is missing from the evidence already available.
 1. Summarize the goal, the current state, and what is verified versus claimed.
 2. List the files, branch, worktree, and commands the next agent needs.
 3. State the exact next step and the definition of done.

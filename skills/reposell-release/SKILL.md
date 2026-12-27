@@ -20,7 +20,7 @@ Layer 4 runs the CLI and the checks at T0 or T1; Layer 3 reviews the audit at T2
 
 **Model tier:** T0 or T1 runs the gates; T2 reviews the audit. See [model-routing.md](references/model-routing.md).
 
-1. Install the CLI if missing: `npm install -g @reposell/cli`.
+1. Use a supported installed CLI. If missing, get authorization before a global install; otherwise report the missing prerequisite.
 2. For a new repo: `reposell init` with the user present. The wizard asks for a Stripe Payment Link and secret key. The user enters secrets themselves; never paste them into chat, files, or commits.
 3. Check licensing first: `reposell audit` and `reposell license check`. A BLOCKED result stops here.
 4. Declare the release: `reposell release <tag> --price <n>`, with the price the user gave.
