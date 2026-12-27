@@ -15,7 +15,7 @@ for (const folder of readdirSync(skillsDir).sort()) {
   if (!existsSync(path)) { errors.push(`Missing SKILL.md: ${folder}`); continue; }
   paths.push(path);
 }
-const EXPECTED = 66;
+const EXPECTED = 67;
 if (paths.length !== EXPECTED) errors.push(`Expected ${EXPECTED} published skills; found ${paths.length}.`);
 
 // Real YAML frontmatter validation (PyYAML), not a regex approximation.

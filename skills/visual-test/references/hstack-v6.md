@@ -15,6 +15,7 @@ HSTACK is the workflow policy. Orca is the system of record and the executor for
 ## Project routes
 
 - Use `video-lab` for video research, tutorial-derived skills, production, editing and verification. Use `motion-graphic` for a focused coded animation or explainer and `skill-workbench` for reusable non-video workflows.
+- Use `game-art` for game sprites, animation, props, tiles and maps. Check the asset contract and verify changes in the target game before accepting them.
 
 ## Dispatch and completion
 
