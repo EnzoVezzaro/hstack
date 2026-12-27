@@ -79,6 +79,7 @@ Twelve core workflows from the activity analysis of Claude Code, Codex, OpenCode
 | `proagent-equip` | `/proagent-equip` | W3 Coordinar agentes |
 | `ace-workspace` | `/ace-workspace` | W3 Coordinar agentes |
 | `token-balancer` | `/token-balancer` | Model routing and recurring quota review |
+| `recalibrate` | `/recalibrate [claude\|codex]` | On-demand five-hour check and reassignment, with an optional priority |
 | `take-one-dude` | `/take-one-dude <project>` | Fast task ownership with a measured finish and concrete probes |
 | `benchmark` | `/benchmark` | Skill quality, harness loading and routing checks; see [benchmark.md](benchmark.md) |
 | `resume-all` | `/resume-all` | Portfolio-wide Orca resume with same-capability model mapping |

@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img alt="67 skills" src="https://img.shields.io/badge/skills-67-3b5336?style=for-the-badge">
+  <img alt="68 skills" src="https://img.shields.io/badge/skills-68-3b5336?style=for-the-badge">
   <img alt="$50 a month with optional OpenCode Go" src="https://img.shields.io/badge/whole%20crew-%2450%2Fmo-ffc44a?style=for-the-badge&labelColor=0e1413">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-0e1413?style=for-the-badge"></a>
 </p>
@@ -22,7 +22,7 @@
 
 I run a small crew of AI agents for $40 a month, or $50 with optional OpenCode Go for director work. One of them listens to me, two of them make the decisions, and a handful of free ones do the typing. It took five versions to get here. Somewhere around the third one, I stopped babysitting terminals and started finishing my coffee while it was still warm. Now I just enjoy it with some green while I talk to Codex / ChatGPT.
 
-HSTACK (read "high stack") is my setup, written down as 67 agent skills for coordinating work across multiple repositories. It runs on one rule: expensive models make decisions and cheap models do the work. The paid models plan and review; the free ones write the code. Nothing gets merged, deployed, or deleted until I say yes.
+HSTACK (read "high stack") is my setup, written down as 68 agent skills for coordinating work across multiple repositories. It runs on one rule: expensive models make decisions and cheap models do the work. The paid models plan and review; the free ones write the code. Nothing gets merged, deployed, or deleted until I say yes.
 
 The skills are plain [Agent Skills](https://agentskills.io), a folder of `skills/<name>/SKILL.md` files, so they work in Claude Code, Codex, OpenCode, Cursor, and most agents that read the format.
 
@@ -68,7 +68,7 @@ scripts/install/install.sh --all --skills-root ~/.claude/skills
 scripts/install/install.sh interface-check --skills-root ~/.claude/skills
 ```
 
-Installing a skill does **not** install the other skills it mentions, or any external tool. The full per-route list, with bundled, external and optional capabilities and how to obtain them, is in [docs/source-skills.md](docs/source-skills.md). Helper scripts for `/benchmark`, `/token-balancer`, `/resume-all` and validation require this checkout; they are not installed into the skills directory.
+Installing a skill does **not** install the other skills it mentions, or any external tool. The full per-route list, with bundled, external and optional capabilities and how to obtain them, is in [docs/source-skills.md](docs/source-skills.md). Helper scripts for `/benchmark`, `/token-balancer`, `/recalibrate`, `/resume-all` and validation require this checkout; they are not installed into the skills directory.
 
 </details>
 
@@ -143,7 +143,7 @@ flowchart TD
 
 ## The skill execution contract
 
-All 67 skills follow the same [HStack execution contract](docs/skill-contract.md): resolve the real project and worktree, use live Orca state only after confirming the runtime, keep one owner per bounded task, verify on the reported revision, and require explicit approval for outward-facing changes. Source-skill names do not mean those tools are installed. If Orca is unavailable, a director brief remains **unsent**, never a fabricated handoff.
+All 68 skills follow the same [HStack execution contract](docs/skill-contract.md): resolve the real project and worktree, use live Orca state only after confirming the runtime, keep one owner per bounded task, verify on the reported revision, and require explicit approval for outward-facing changes. Source-skill names do not mean those tools are installed. If Orca is unavailable, a director brief remains **unsent**, never a fabricated handoff.
 
 See the [60-skill audit from November 22, 2026](docs/skill-audit-2026-11-22.md); `/benchmark` and `/resume-all` were added after it. The current slash commands are preserved; the [consolidation proposal](docs/consolidation-proposal.md) is not a migration.
 
@@ -366,6 +366,7 @@ It pushes fixes to each PR's own branch without asking, because that's the job y
 | [`/handoff`](skills/handoff/SKILL.md) | Another agent should take over. Writes a brief they can pick up cold, with no backstory required. |
 | [`/setup-hstack`](skills/setup-hstack/SKILL.md) | It's your first install. Finds your agents and models and writes your tier map to `AGENTS.md`. |
 | [`/token-balancer`](skills/token-balancer/SKILL.md) | Rechecks [five-hour balance and burn](docs/model-routing.md#five-hour-routing-for-claude-code-and-codex) at each worker report and recommends where the next task goes. |
+| [`/recalibrate`](skills/recalibrate/SKILL.md) | Shows how long Claude and Codex will last in the five-hour window, then reassigns work once. Add `claude` or `codex` to put that side first. |
 | [`/benchmark`](skills/benchmark/SKILL.md) | Measures skill quality, harness loading and routing in fresh environments; [results](docs/benchmark-results.md) and the [matrix](docs/benchmark.md) stay explicit about what was not run. |
 
 </details>

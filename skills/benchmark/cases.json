@@ -70,5 +70,11 @@
     "prompt": "Benchmark our skills and the whole stack in fresh environments.",
     "expected": "benchmark",
     "keywords": ["benchmark"]
+  },
+  {
+    "id": "route-13",
+    "prompt": "Reassign the running work by the five-hour windows and put Claude first.",
+    "expected": "recalibrate",
+    "keywords": ["five-hour", "reassign"]
   }
 ]
