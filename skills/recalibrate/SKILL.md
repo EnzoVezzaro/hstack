@@ -47,8 +47,8 @@ List live workers with `orca worktree ps --json` and `orca orchestration worker-
 
 Typing `/recalibrate` authorizes routing, pausing and moving tasks that are already approved, within their existing limits. It does not authorize a push, merge, new scope or spending. If this session does not own a run, hand its coordinator the plan and mark it **unsent** or **proposed** until confirmed.
 
-1. **New work** goes to the named side. A priority side keeps it even when it is expected to run out early; pass on the warning. At the reserve or without a fresh reading, use the fallback.
-2. **Reviews** always go to a separate instance, never the author. With a priority they go to that side, and may use its reserve. Without one they go to the opposite side from the author. Use a different model on that side when an equally capable one is included.
+1. **New work** goes to the named side. A priority side keeps it even when it is expected to run out early; pass on the warning, and do not move its running work away while it still takes new work. At the reserve or without a fresh reading, use the fallback.
+2. **Reviews** always go to a separate instance, never the author. With a priority they go to that side, and may use its reserve. Without one they go to the opposite side from the author. If only one side has allowance and no priority was named, work written on that side needs a different included model there, capable of the review. If there is none, the review waits for the opposite side. A second instance of the same model is not enough.
 3. **Relieve** only a side the script lists under `Pause`. Choose its least urgent task: nothing waits on it, it has no deadline, and it is not nearly done. Ask its worker to stop at the next clean commit that its task already allows. Never interrupt or stop it mid-change.
 4. **Move** a paused task only after its worker confirms the commit and that it stopped. Hand over project, task, SHA, checks and next step, then start it once on the named side. With no target, leave it paused and record the reset as its wake.
 5. Respect the worker cap. Keep nearly finished work where it is.

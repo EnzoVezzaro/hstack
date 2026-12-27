@@ -76,6 +76,29 @@ class Plan(unittest.TestCase):
             self.assertEqual((result["new_work"], result["reviews"], result["fallback"]), (side, side, other))
             self.assertTrue(any(w.startswith(f"{side}: at this pace it runs out") for w in result["warnings"]))
 
+            # The side being sent new work must not also be told to move work away.
+            self.assertEqual(result["pause"], [])
+
+    def test_priority_still_relieves_the_other_side(self):
+        result = run(entry(40), entry(40), {"claude": 39, "codex": 25}, prefer="claude")
+        self.assertEqual((result["new_work"], result["pause"]), ("claude", [dict(side="codex", move_to="claude")]))
+
+    def test_single_open_side_without_priority_needs_a_different_model(self):
+        for out, only in (snapshot.PAIR, snapshot.PAIR[::-1]):
+            stale = entry(5)
+            stale["updatedAt"] -= HOUR
+            for unavailable in (entry(100), stale):
+                sides = {out: unavailable, only: entry(20)}
+                result = run(sides["claude"], sides["codex"])
+                self.assertEqual((result["new_work"], result["reviews"]), (only, only))
+                rule = f"{only}-authored work needs a different included model there, or waits for {out}"
+                self.assertEqual(result["review_rule"], rule)
+                self.assertIn(rule, recalibrate.report(result))
+
+    def test_review_rule_absent_when_opposite_side_or_priority_applies(self):
+        self.assertIsNone(run(entry(20), entry(20))["review_rule"])
+        self.assertIsNone(run(entry(20), entry(100), prefer="claude")["review_rule"])
+
     def test_priority_falls_back_at_reserve_but_reviews_may_use_it(self):
         result = run(entry(90), entry(20), prefer="claude")
         self.assertEqual((result["new_work"], result["reviews"], result["fallback"]), ("codex", "claude", None))

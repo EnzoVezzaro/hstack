@@ -110,6 +110,7 @@ def plan(decision, prefer=None, now=0):
     open_for_work = [n for n in PAIR if sides[n]["state"] not in ("unknown", "hold")]
     open_for_review = [n for n in PAIR if sides[n]["left"]]
 
+    review_rule = None
     if prefer:
         order = (prefer, other[prefer])
         work = next((n for n in order if n in open_for_work), "wait")
@@ -120,6 +121,10 @@ def plan(decision, prefer=None, now=0):
         fallback = other[work] if work in PAIR and other[work] in open_for_work else None
         review = ("opposite side from the author" if len(open_for_review) == 2
                   else open_for_review[0] if open_for_review else "wait")
+        if review in PAIR:
+            # No owner priority: a second instance of the author's own model is not enough.
+            review_rule = (f"{review}-authored work needs a different included model there, "
+                           f"or waits for {other[review]}")
 
     def expiring(name):
         reset = sides[name]["resets"]
@@ -128,10 +133,10 @@ def plan(decision, prefer=None, now=0):
     pressed = [n for n in PAIR if sides[n]["state"] == "hold"
                or sides[n]["state"] == "slow" and not expiring(n)]
     healthy = [n for n in PAIR if sides[n]["state"] in ("provisional", "recent")]
-    if not healthy and open_for_work:
-        # Nowhere better to go: the side still taking work keeps going, the other is relieved.
-        keep = work if work in PAIR else PAIR[0]
-        pressed = [n for n in pressed if n != keep]
+    # Never move work off the side that is being sent new work. In a tie between two
+    # pressed sides, one keeps working and the other is relieved.
+    keep = work if work in PAIR else PAIR[0] if not healthy and open_for_work else None
+    pressed = [n for n in pressed if n != keep]
     pause = [dict(side=n, move_to=other[n] if other[n] in healthy else None) for n in pressed]
 
     warnings = []
@@ -153,7 +158,7 @@ def plan(decision, prefer=None, now=0):
     if prefer and work != prefer:
         warnings.append(f"Priority {prefer} cannot take ordinary work now; "
                         + (f"using {work}." if work != "wait" else "neither side can."))
-    return dict(sides=sides, priority=prefer, new_work=work, reviews=review, fallback=fallback,
+    return dict(sides=sides, priority=prefer, new_work=work, reviews=review, review_rule=review_rule, fallback=fallback,
                 pause=pause, warnings=warnings, reserve=decision["reserve"])
 
 
@@ -181,7 +186,8 @@ def report(result):
         lines.append(f"{name}: {side['left']:g}% left, {pace}, {end}, resets {clock(side['resets'])}")
     priority = f" (priority {result['priority']})" if result["priority"] else ""
     lines.append(f"New work: {result['new_work']}{priority}, fallback: {result['fallback'] or 'none'}")
-    lines.append(f"Reviews: {result['reviews']}, separate instance, never the author")
+    lines.append(f"Reviews: {result['reviews']}, separate instance, never the author"
+                 + (f"; {result['review_rule']}" if result["review_rule"] else ""))
     for item in result["pause"]:
         target = f"move it to {item['move_to']}" if item["move_to"] else "keep it paused until a reset"
         lines.append(f"Pause: least urgent {item['side']} work at a clean commit, then {target}")
