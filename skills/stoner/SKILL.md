@@ -45,7 +45,7 @@ Read an optional `## stoner` block in `AGENTS.md` (project or `~/.claude/AGENTS.
    Respect the owner's priorities from `AGENTS.md` or today's `plan-horizon`. Split big items with `break-it-down`. Give each task a tier, an owner, and a done check.
 5. **Work the queue.** Dispatch tasks in order with `coordinate-agents`, never more than `max workers` at once:
    - failing checks → `fix-ci`;
-   - review comments and unfinished changes → `implement-feature` or `verify-and-fix`, reviewed with `puff-puff-pass`;
+   - review comments and unfinished changes → `implement-feature` or `verify-and-fix`; use `puff-puff-pass` for an explicit two-model review or where required independent review warrants it;
    - conflicts and merge-ready sets → `reconcile-branches`;
    - UI changes → `visual-test` with the matching platform mode before they count as done.
    A task is done only with evidence: green checks, resolved threads, a passing run. Push the fix to **that PR's own branch** under the standing `stoner` PR-branch push grant; record the grant's source (`## stoner` in the consumer project's `AGENTS.md` or the session request). That grant does not authorize merging. Escalate a task that fails twice; park it with a `handoff` brief if it fails at T2.

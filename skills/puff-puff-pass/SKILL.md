@@ -24,10 +24,10 @@ Layer 4 worker implements; Layer 3 director reviews; the worker fixes; the direc
 
 1. Write the acceptance check first, as in `implement-feature`: a test or an observable behavior.
 2. **Puff:** a T0 or T1 worker implements the smallest change that passes the check, runs it, and records the result.
-3. **Puff again:** the worker reruns the full suite and writes a short note: what changed, why, and what it is unsure about.
+3. **Prepare the evidence:** run relevant regression checks not already covered. Write a short note on the change and remaining uncertainty.
 4. **Pass:** send the diff, the note, and the acceptance check to a stronger, different model for review with `patch-patrol`. The reviewer reports findings it can show (a failing case, a line, a risk); it does not rewrite the code.
 5. The worker fixes each finding. Findings the worker disputes go back to the reviewer with evidence.
-6. The reviewer checks the fixes once more. Stop after two review rounds; if findings remain, escalate one tier or ask the user.
+6. If the revision changed, the reviewer checks affected findings and any new material risk. Stop after two review rounds; escalate remaining findings or ask the user.
 7. Nothing is merged or pushed here; hand the approved change to `publish-git`.
 
 ## Report
