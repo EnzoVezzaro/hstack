@@ -33,14 +33,14 @@ If the target could be reached through a CLI, an API, logs, or the app's own tes
 2. Load the `ego-browser` skill and open the app in Ego Lite. Use the user's logged-in sessions only when the task needs them.
 3. Follow each main flow as a user would: click, type, navigate. Note every step that fails or looks wrong.
 4. Take a screenshot at each failure and at the final state.
-5. Repeat the failing flow once to confirm it is not flaky.
+5. Repeat only when a failure is ambiguous, intermittent, or the requested test requires it. Do not repeat an uncertain external side effect.
 
 ## Mode: desktop (computer use)
 
 1. Pick the tool that is available: `orca-computer-use` (`orca computer`) inside Orca, Codex Computer Use from Codex, or computer use in the Claude desktop app. Check which one is running before starting.
-2. Install or relaunch the exact build under test. Close older copies of the app first so you do not test the wrong version.
+2. Select the exact build under test. Isolate it or report the obstacle; do not close user-owned running copies without authorization.
 3. Follow each main flow as a person would: open, click, type, use menus and dialogs. Read the accessibility tree where the tool offers it.
-4. Take a screenshot at each failure and at the final state. Repeat a failing flow once to rule out flakiness.
+4. Capture screenshots needed to show failure or final state. Repeat only for ambiguous or intermittent failures, or when the requested test requires it.
 5. Do not enter passwords, payment details, or change system settings unless the user asked for that step.
 
 ## Report

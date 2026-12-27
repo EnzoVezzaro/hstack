@@ -16,7 +16,7 @@ Uses [ProAgents](https://github.com/EnzoVezzaro/proagents), which gives an exist
 
 ## HStack V6 role
 
-Layer 3 picks the profile; Layer 4 runs equipped at T0 or T1. A good profile is often cheaper than escalating to a bigger model; try it before moving up a tier.
+Layer 3 picks the profile; Layer 4 runs equipped at T0 or T1. Use a profile to fill a named expertise or context gap; do not stack profiles or change model tiers by default.
 
 **Model tier:** T2 picks the profile; the equipped worker runs at T0 or T1. See [model-routing.md](references/model-routing.md).
 
@@ -25,7 +25,7 @@ Layer 3 picks the profile; Layer 4 runs equipped at T0 or T1. A good profile is 
 3. Pick the profile that matches the task, for example `security-engineer`, `staff-engineer`, or `developer-experience-engineer`. Combine two when needed: `proagent equip staff-engineer security-engineer`.
 4. Check it with `proagent inspect <profile>` and `proagent validate`.
 5. Equip the worker: `proagent equip <profile>`, or `proagent compile <profile> --target claude-code` for a specific harness.
-6. Dispatch the task as usual. The verifier is still a different agent.
+6. Dispatch within the existing ownership scope. Keep an independent verifier when warranted or required.
 
 ## Report
 

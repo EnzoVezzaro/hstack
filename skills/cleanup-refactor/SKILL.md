@@ -18,7 +18,7 @@ Layer 4 does the refactor in small steps; Layer 3 reviews any behavior change. S
 
 1. Find unused code and files by searching for references. Use a dead-code tool if the project has one.
 2. Propose the list before deleting.
-3. Delete in small steps. Run the tests after each one.
+3. Make small coherent batches. Test intermediate changes when they introduce distinct risk, then run the relevant acceptance checks on the final revision.
 4. Refactor only where tests cover the behavior. Behavior must not change.
 5. Ask before deleting anything outside the code: images, caches, containers, or data.
 

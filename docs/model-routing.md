@@ -6,6 +6,17 @@ Your own map lives in your `AGENTS.md` (or `CLAUDE.md`) under a `## hstack model
 
 H Stack coordinates a **multi-repo** setup. Name the target `<project>` for every task, resolve it to the exact Orca repo/worktree, and keep each repo's instructions, model map, quota observations, and worktree state separate. For tasks spanning repos, list each project explicitly. Use [`/token-balancer`](../skills/token-balancer/SKILL.md) for read-only, evidence-based quota and model recommendations across a named project set.
 
+## Five-hour routing for Claude Code and Codex
+
+Select `window: session-5h-recent` in the consumer project's `## hstack models`. Confirm the review and fix reserve (example `reserve-percent: 15`) and shared cap (example `max-strong-workers: 2`). Use included capacity only. Verify overages are off. Never fall back to paid credits.
+
+1. **Before dispatch and at every worker report**, refresh [the snapshot](../skills/token-balancer/SKILL.md) and active owners. Compare each five-hour balance (100 minus used %), recent burn in percentage points/hour and hours to reset. Weekly use is warning only. Honor service refusals.
+2. **Route the next eligible task** to the side with more projected balance at reset (current balance minus burn × hours remaining). Hold ordinary work only at the actual reserve. A projected breach means slow down and favor the healthier peer. If both project a breach, keep the lower projection working at reduced concurrency. On equal pressure prefer a short task on allowance expiring within ten minutes. If pressure persists at the next report, pause its least urgent work at a clean authorized commit. Prefer finishing nearly complete work. A tie keeps the split. With missing speed, compare current balances provisionally after pressure and expiry checks. Missing or stale usage blocks that side.
+3. **Protect handoffs.** Record project, task, owner, SHA, checks and next step. Confirm the original worker stopped before resuming once on the eligible peer. If a clean commit is unavailable, preserve edits with their owner. At exhaustion checkpoint and switch safely or record a wake at reset (request fresh data if unknown). Never spend the reserve on ordinary work.
+4. **Keep quality fixed.** Use the strongest included model for design, debugging, security and independent review at medium effort unless high risk or failed. Use smaller models only for bounded work with a proving check. Escalate after two failures. Require a different reviewer and model on the final revision. Only the authorized coordinator dispatches within [V6 limits](hstack-v6.md) and the shared cap.
+
+For example, over 30 minutes in `<project>`, Claude rises from 30% to 40% used with three hours left. Its remaining 60% at 20 points/hour projects to zero. Codex rises from 38% to 42% with two hours left, projecting to 42% remaining. With 15% reserved, give Codex the next ready task. Reverse the assignment if the readings swap. These are estimates. Track verified results, retries and escalations per role and window before claiming savings or equivalent quality.
+
 ## Tiers
 
 ![The model pyramid: you and ChatGPT on top, then high mode, directors (optionally OpenCode Go), supervisors, and workers at the base](../assets/animations/tier-pyramid.gif)
@@ -23,7 +34,7 @@ OpenCode Go can be assigned at any tier: director, supervisor or worker. Pick th
 
 ### Any provider fits the same shape
 
-The tiers describe jobs, not brands. GLM (Z.ai), DeepSeek, Kimi, or any other provider works the same way: the provider's strongest model goes in high mode, its flagship in directors, a mid-size model in supervisors, and its fast or flash model in workers. Mixing providers is fine, as long as the model that checks a change is not the one that wrote it.
+The tiers describe jobs, not brands. GLM (Z.ai), DeepSeek, Kimi, or any other provider works the same way: the provider's strongest model goes in high mode, its flagship in directors, a mid-size model in supervisors, and its fast or flash model in workers. Mixing providers is fine. When independent review is required, use a separate reviewer; a different model can add useful diversity but does not substitute for independence.
 
 ### The zero-dollar version
 
@@ -69,7 +80,7 @@ Escalate one tier at a time. Say in the report why you escalated.
 
 ## Always
 
-- The agent that verifies is not the agent that wrote the change. Prefer a different model.
+- The worker can run routine acceptance checks. For required independent review, use someone other than the author; use a different model when the task or workflow calls for it. Orca closeout still requires its native independent evidence.
 - Paid tiers (T2, T3) are spent on decisions and reviews, not on typing.
-- Respect any budget written in your `AGENTS.md`. If a task would exceed it, stop and ask.
+- Show the worker the real limits it needs to plan around, when known. Never exceed an approved budget; stop at the boundary and retain the evidence and next step.
 - Escalating never skips the owner's approval for outward-facing actions.
