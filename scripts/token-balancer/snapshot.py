@@ -59,11 +59,11 @@ def windows(entry):
     out = []
     for key in ("session", "weekly", "fableWeekly", "monthly"):
         window = entry.get(key)
-        if isinstance(window, dict) and numeric(window.get("usedPercent")) and window["usedPercent"] <= 100:
-            out.append((key, window["usedPercent"], reset_of(window)))
+        if isinstance(window, dict) and numeric(window.get("usedPercent")):
+            out.append((key, min(100, window["usedPercent"]), reset_of(window)))
     for index, bucket in enumerate(entry.get("buckets") or [], start=1):
-        if isinstance(bucket, dict) and isinstance(bucket.get("usedPercent"), (int, float)):
-            out.append((f"bucket-{index}", bucket["usedPercent"], reset_of(bucket)))
+        if isinstance(bucket, dict) and numeric(bucket.get("usedPercent")):
+            out.append((f"bucket-{index}", min(100, bucket["usedPercent"]), reset_of(bucket)))
     return out
 
 

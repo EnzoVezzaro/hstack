@@ -36,6 +36,11 @@ class SnapshotTest(unittest.TestCase):
         self.assertEqual(self.rows["claude"]["headroom"], 98)
         self.assertEqual(self.rows["claude"]["binding_window"], "session")
 
+    def test_over_limit_window_still_holds_other_provider(self):
+        entry = {"status": "ok", "session": {"usedPercent": 10}, "monthly": {"usedPercent": 105}}
+        row = snapshot.summarize({"other": entry})[0]
+        self.assertEqual((row["binding_window"], row["headroom"], row["band"]), ("monthly", 0, "hold"))
+
     def test_bands(self):
         self.assertEqual(self.rows["claude"]["band"], "ready")
         self.assertEqual(self.rows["cursor"]["band"], "tight")
