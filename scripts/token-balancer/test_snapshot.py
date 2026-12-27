@@ -152,6 +152,13 @@ class Balance(unittest.TestCase):
         self.old["claude"]["used"] = 19
         self.assertEqual(self.decide()["next"], "codex")
 
+    def test_pressure_precedes_provisional_usage(self):
+        self.old["claude"]["used"] = 30
+        del self.old["codex"]
+        self.limits["codex"] = reading(50)
+        decision = self.decide()
+        self.assertEqual((decision["next"], decision["metric"]), ("codex", "pressure"))
+
     def test_short_sample_does_not_project(self):
         self.limits["claude"] = reading(1, 4.9)
         self.old["claude"] = dict(stamp=NOW - 180_000, used=0, reset=NOW + 4.9 * HOUR)

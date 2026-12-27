@@ -251,6 +251,7 @@ def balance(limits, previous, reserve, now):
             candidates[name] = sample
     # Compare like with like. With only one speed, compare current use provisionally.
     metric = "projected" if all("projected" in x for x in candidates.values()) else "used"
+
     def priority(name):
         item = candidates[name]
         expiring = item["reset"] is not None and item["reset"] - now <= 600_000
@@ -260,7 +261,9 @@ def balance(limits, previous, reserve, now):
     choice = ranked[0] if ranked else "wait"
     if len(ranked) == 2 and priority(ranked[0]) == priority(ranked[1]):
         choice = "keep split"
-    if choice in candidates and priority(choice)[1] is False:
+    if len(ranked) == 2 and priority(ranked[0])[0] != priority(ranked[1])[0]:
+        metric = "pressure"
+    elif choice in candidates and not priority(choice)[1]:
         metric = "expiring"
     return dict(samples=samples, next=choice, metric=metric, reserve=reserve)
 
