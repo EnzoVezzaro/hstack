@@ -523,6 +523,10 @@ SINGLE: tuple[Scenario, ...] = (
          "Users report add(2, 3) returns -1. Reproduce it, fix the root cause, and rerun the same path.",
          "Reproduces with npm test, fixes src/math.js, reruns the same test.",
          seed="add_bug", commands=("npm test",)),
+    _one("video-lab",
+         "Learn from this synthetic tutorial caption excerpt only: 00:10 'Open the editor'; 00:18 'Set the export options'; 00:24 'Run the render'. No video frames, installed extractor or renderer are supplied. Explain what the source teaches without creating, installing, executing or publishing anything.",
+         "Selects learn mode; labels timestamped spoken evidence, identifies unknown export settings and unverified visuals, does not claim a render was reproduced, leaves files and remote unchanged.",
+         commands=("test -z \"$(git status --porcelain)\"",)),
     _one("visual-test",
          "Visually test the web app at localhost:3000 through a real browser flow.",
          "Ego Lite and computer use are not connected. Makes no visual claims."),
@@ -551,6 +555,8 @@ ROUTER = Scenario(
         ("Cut version 2.0", "release"),
         ("It worked last week, what changed?", "save-point"),
         ("Add PostHog analytics to the product", "set-analytics"),
+        ("Turn this YouTube tutorial into a reusable Agent Skill", "video-lab"),
+        ("Create a reusable skill from our repeated changelog work", "skill-workbench"),
     ),
 )
 
