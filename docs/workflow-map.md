@@ -16,6 +16,7 @@ H Stack groups the recurring work into three shelves. The map separates behavior
 
 - H Stack serves work across multiple repositories. Identify the `<project>` or explicitly list all projects before routing; never assume the currently open repo is the target.
 - For a code change, start at **HSTACK (`/hstack`)**. It routes to project coordination, interface work, regression recovery, independent review, or skill authoring.
+- For game-specific sprites, animation, maps and prop art, use **Game Art**: a proposed, project-first workflow with optional Agent Sprite Forge and actual game validation, not historical invocation evidence.
 - **Take One Dude** is a new composition for a single agent to own one named project outcome, choose a bounded execution path, and report concrete probe evidence; it is not a historic skill invocation.
 - For a repeated task worth capturing, use **Skill Workbench**. It builds a skill from recorded evidence rather than from assumed preferences.
 - **Benchmark** is a new composition for measuring skill quality, harness loading, and routing in fresh environments; it is not a historic skill invocation and does not claim live task success on its own.

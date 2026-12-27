@@ -44,6 +44,7 @@ Twelve core workflows from the activity analysis of Claude Code, Codex, OpenCode
 | `fix-ci` | `/fix-ci` | W5 Publicar y git |
 | `deploy` | `/deploy` | W5 Publicar y git |
 | `antislop-review` | `/antislop-review` | W10 Diseño UI / landing |
+| `game-art` | `/game-art <project>` | Game artwork, sprite/animation QA and actual engine integration |
 | `motion-graphic` | `/motion-graphic` | W10 Diseño UI / landing |
 | `seo-audit` | `/seo-audit` | W7 Contenido, productos y docs |
 | `seo` | `/seo` | W7 Contenido, productos y docs |

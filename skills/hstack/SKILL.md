@@ -60,6 +60,7 @@ Layer 1 (assistant) routes; Layer 2 (Orca) owns live sessions; Layer 3 decides; 
 | Free disk space | [cleanup-disk-space](../cleanup-disk-space/SKILL.md) |
 | Design or adjust UI, a landing page, or a logo | [ui-design](../ui-design/SKILL.md) |
 | Check UI, copy, or code for generic AI patterns | [antislop-review](../antislop-review/SKILL.md) |
+| Create or validate game sprites, animation, props, maps and artwork | [game-art](../game-art/SKILL.md) |
 | Make a motion graphic or short video | [motion-graphic](../motion-graphic/SKILL.md) |
 | Update docs, product data, or links | [docs-content](../docs-content/SKILL.md) |
 | Make text sound like a person wrote it | [humanize](../humanize/SKILL.md) |
