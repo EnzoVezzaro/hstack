@@ -15,7 +15,7 @@ SKILLS = ROOT / "skills"
 V5 = ROOT / "docs" / "hstack-v5.md"
 
 NO_PROJECT = {"420", "get-stoned", "haf", "a-new-day", "plan-horizon", "wrap-day", "blocker-radar",
-              "horizon", "setup-hstack", "token-balancer", "skill-workbench"}
+              "horizon", "setup-hstack", "token-balancer", "recalibrate", "skill-workbench"}
 
 SECTIONS = {
     "prerequisites": (

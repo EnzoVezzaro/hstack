@@ -23,6 +23,7 @@ H Stack groups the recurring work into four shelves. The map separates behavior 
 - For video learning, video-to-skill, reference analysis, original video production and verification, use **[Video Lab](../skills/video-lab/SKILL.md)**. Select only the needed specialists from its [toolbox](../skills/video-lab/references/toolbox.md); learning alone is not execution or permission to install. Motion Graphics remains a focused companion.
 - **Benchmark** is a new composition for measuring skill quality, harness loading, and routing in fresh environments; it is not a historic skill invocation and does not claim live task success on its own.
 - **Resume All** is a new composition over Orca's portfolio state; it resumes only genuinely interrupted work and is not a historic skill invocation.
+- **Recalibrate** is a new command requested by the owner. It applies the Token Balancer comparison once, on demand; it is not a historic skill invocation.
 - For personal daily operations, choose the smallest fit: **A New Day**, **Plan Horizon**, **Wrap Day**, or **Blocker Radar**.
 
 ## Evidence boundary

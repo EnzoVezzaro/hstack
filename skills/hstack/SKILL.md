@@ -34,6 +34,7 @@ Layer 1 (assistant) routes; Layer 2 (Orca) owns live sessions; Layer 3 decides; 
 | Review all Orca bots, their work, and real blockers | [orca-bot-roster](../orca-bot-roster/SKILL.md) |
 | Run the v6 CEO queue with bounded parallel dispatch | [hstack-v6](../hstack-v6/SKILL.md) |
 | Check subscription quotas and choose a model for the next work across projects | [token-balancer](../token-balancer/SKILL.md) |
+| Check the Claude and Codex five-hour windows now and reassign work, optionally putting one first | [recalibrate](../recalibrate/SKILL.md) |
 | "Continue where you left off" | [resume-work](../resume-work/SKILL.md) |
 | Check every Orca project, resume interrupted work, and move it to an equally capable model | [resume-all](../resume-all/SKILL.md) |
 | Another agent should take over | [handoff](../handoff/SKILL.md) |

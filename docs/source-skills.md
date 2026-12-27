@@ -18,7 +18,7 @@ npx skills add EnzoVezzaro/hstack
 # or: cp -R skills/* ~/.claude/skills/
 ```
 
-Installing a skill does **not** install the other skills it mentions, or any external tool. Companion-skill links are optional. Helper scripts (`benchmark`, `token-balancer`, `resume-all`, `validate-repo`) require this repository checkout; they are not copied by an installer and no standalone helper payload is claimed.
+Installing a skill does **not** install the other skills it mentions, or any external tool. Companion-skill links are optional. Helper scripts (`benchmark`, `token-balancer` (also used by `recalibrate`), `resume-all`, `validate-repo`) require this repository checkout; they are not copied by an installer and no standalone helper payload is claimed.
 
 The CEO orchestrator uses pinned repository helpers for planning, escalation and completion; standalone skill copies do not include those scripts.
 
@@ -69,6 +69,7 @@ The CEO orchestrator uses pinned repository helpers for planning, escalation and
 | `publish-git` | verify-and-fix | npm CLI (tool) when publishing a package | user install / host tool; see the skill prerequisites |
 | `puff-puff-pass` | implement-feature, patch-patrol, publish-git | none | n/a |
 | `reconcile-branches` | verify-and-fix, cleanup-worktrees-branches | live Orca CLI (tool) and GitHub CLI `gh` (tool) | install Orca (<https://github.com/stablyai/orca>); verify with `orca --help` |
+| `recalibrate` | token-balancer | live Orca CLI usage and worker state (tool, not a source skill) | install Orca (<https://github.com/stablyai/orca>); verify with `orca --help` |
 | `relay-room` | — | live Orca CLI (tool); optional `orca-cli` / `orchestration` source skills | install Orca (<https://github.com/stablyai/orca>); verify with `orca --help` |
 | `release` | verify-and-fix, humanize | GitHub CLI `gh` (tool); npm when publishing a package | install <https://cli.github.com> and authenticate |
 | `reposell-release` | protect-repo | `reposell` CLI (tool) | user install / host tool; see the skill prerequisites |

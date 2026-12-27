@@ -11,8 +11,8 @@
 #
 # This installs only the named skill folders. Optional companion skills, tools,
 # and external source skills are not installed; see docs/source-skills.md.
-# Helper scripts are NOT installed: /benchmark, /token-balancer and /resume-all
-# require a repository checkout (see docs/benchmark.md and the skill files).
+# Helper scripts are NOT installed: /benchmark, /token-balancer, /recalibrate
+# and /resume-all require a repository checkout (see docs/benchmark.md and the skill files).
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"

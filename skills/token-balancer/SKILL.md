@@ -12,7 +12,7 @@ Shared rules (bundled in `references/`): [execution contract](references/skill-c
 
 ## Purpose
 
-Keep work moving across the owner's Orca projects. Read how much of each subscription is left, then match each next task to a model that has the allowance to finish it and a record of doing that kind of work well. This skill observes and recommends. It never selects an account, launches or reassigns an agent, changes a model, or spends paid credits.
+Keep work moving across the owner's Orca projects. Read how much of each subscription is left, then match each next task to a model that has the allowance to finish it and a record of doing that kind of work well. This skill observes and recommends. It never selects an account, launches or reassigns an agent, changes a model, or spends paid credits. To apply the result once on demand, use [recalibrate](../recalibrate/SKILL.md).
 
 **Example:** `/token-balancer <project-a> <project-b>`: what can each project's next task run on right now?
 **Example:** `/token-balancer every 2h until Friday, <project>`: the same check on a schedule.
