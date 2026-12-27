@@ -113,7 +113,7 @@ class Balance(unittest.TestCase):
             self.old[fast]["used"] = 30
             decision = self.decide()
             self.assertEqual(decision["next"], slow)
-            self.assertEqual(decision["samples"][fast]["state"], "hold")
+            self.assertEqual(decision["samples"][fast]["state"], "slow")
             self.old[fast]["used"] = 39
 
     def test_early_no_extrapolation(self):
@@ -136,13 +136,42 @@ class Balance(unittest.TestCase):
         del self.limits["codex"]["updatedAt"]
         with patch("snapshot.time.time", return_value=NOW / 1000):
             result = snapshot.snapshot(self.limits, {"stub": True}, self.old)
-        self.assertEqual(result["balance"]["next"], "wait")
+        self.assertEqual(result["balance"]["next"], "claude")
         self.assertEqual({r["provider"]: r["band"] for r in result["subscriptions"]},
-                         {"claude": "hold", "codex": "unknown"})
+                         {"claude": "slow", "codex": "unknown"})
 
     def test_tie_and_reserve(self):
         self.assertEqual(self.decide()["next"], "keep split")
-        self.assertEqual(snapshot.balance(self.limits, self.old, 52, NOW)["next"], "wait")
+        self.assertEqual(snapshot.balance(self.limits, self.old, 60, NOW)["next"], "wait")
+
+    def test_both_under_pressure_keep_working(self):
+        for name in snapshot.PAIR:
+            self.limits[name] = reading(30)
+            self.old[name]["used"] = 20
+        self.assertEqual(self.decide()["next"], "keep split")
+        self.old["claude"]["used"] = 19
+        self.assertEqual(self.decide()["next"], "codex")
+
+    def test_short_sample_does_not_project(self):
+        self.limits["claude"] = reading(1, 4.9)
+        self.old["claude"] = dict(stamp=NOW - 180_000, used=0, reset=NOW + 4.9 * HOUR)
+        result = self.decide()
+        self.assertEqual(result["samples"]["claude"]["state"], "provisional")
+        self.assertEqual(result["next"], "claude")
+
+    def test_reset_missing_jitter_expiry_and_near_reset(self):
+        self.limits["claude"] = reading(0)
+        session = self.limits["claude"]["session"]
+        del session["resetsAt"]
+        self.assertEqual(self.decide()["next"], "claude")
+        session["resetsAt"] = NOW + 5 * HOUR + 1000
+        self.assertEqual(self.decide()["next"], "claude")
+        session["resetsAt"] = NOW
+        self.assertEqual(self.decide()["next"], "codex")
+        self.limits["claude"] = reading(60, .05)
+        self.assertEqual(self.decide()["next"], "claude")
+        self.limits["claude"] = reading(85, .05)
+        self.assertEqual(self.decide()["next"], "codex")
 
     def test_reset_time_changes_choice(self):
         self.limits["codex"] = reading(40, 3)

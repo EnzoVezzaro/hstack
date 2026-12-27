@@ -232,27 +232,36 @@ def balance(limits, previous, reserve, now):
         if not isinstance(session, dict):
             continue
         used, reset, stamp = session.get("usedPercent"), session.get("resetsAt"), entry.get("updatedAt")
-        if not all(map(numeric, (used, reset, stamp))) or used > 100:
+        if not numeric(used) or used > 100 or not numeric(stamp) or not 0 <= now - stamp <= 600_000:
             continue
-        if not (0 <= now - stamp <= 600_000 and now < reset <= stamp + 18_000_000):
+        if reset is not None and not (numeric(reset) and now < reset <= stamp + 18_060_000):
             continue
         sample = samples[name] = dict(used=used, reset=reset, stamp=stamp, state="provisional")
         old = previous.get(name, {})
-        if (isinstance(old, dict) and old.get("reset") == reset and numeric(old.get("stamp")) and numeric(old.get("used"))
-                and 180_000 <= stamp - old["stamp"] <= 3_600_000 and old["used"] <= used):
+        if (reset is not None and isinstance(old, dict) and old.get("reset") == reset and numeric(old.get("stamp")) and numeric(old.get("used"))
+                and 900_000 <= stamp - old["stamp"] <= 3_600_000 and old["used"] <= used):
             rate = (used - old["used"]) * 3_600_000 / (stamp - old["stamp"])
             end = used + rate * (reset - stamp) / 3_600_000
             sample.update(points_per_hour=round(rate, 2), projected=round(end, 2), state="recent")
-        if sample.get("projected", used) >= 100 - reserve:
+        if used >= 100 - reserve:
             sample["state"] = "hold"
         else:
+            if sample.get("projected", 0) >= 100 - reserve:
+                sample["state"] = "slow"
             candidates[name] = sample
     # Compare like with like. With only one speed, compare current use provisionally.
     metric = "projected" if all("projected" in x for x in candidates.values()) else "used"
-    ranked = sorted(candidates, key=lambda name: candidates[name][metric])
+    def priority(name):
+        item = candidates[name]
+        expiring = item["reset"] is not None and item["reset"] - now <= 600_000
+        return (item["state"] == "slow", not expiring, item[metric])
+
+    ranked = sorted(candidates, key=priority)
     choice = ranked[0] if ranked else "wait"
-    if len(ranked) == 2 and candidates[ranked[0]][metric] == candidates[ranked[1]][metric]:
+    if len(ranked) == 2 and priority(ranked[0]) == priority(ranked[1]):
         choice = "keep split"
+    if choice in candidates and priority(choice)[1] is False:
+        metric = "expiring"
     return dict(samples=samples, next=choice, metric=metric, reserve=reserve)
 
 
@@ -264,8 +273,8 @@ def snapshot(limits, availability=None, previous=None, reserve=TIGHT):
             sample = decision["samples"].get(row["provider"])
             if not sample:
                 row["band"] = "unknown"
-            elif sample["state"] == "hold":
-                row["band"] = "hold"
+            elif sample["state"] in ("hold", "slow"):
+                row["band"] = sample["state"]
     return {"subscriptions": rows, "balance": decision, "opencode": availability or live_availability()}
 
 
