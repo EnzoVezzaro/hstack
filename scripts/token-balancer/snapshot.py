@@ -12,6 +12,9 @@ import json
 import re
 import subprocess
 import sys
+import time
+
+PAIR = ("claude", "codex")
 
 READY = 40
 TIGHT = 15
@@ -56,7 +59,7 @@ def windows(entry):
     out = []
     for key in ("session", "weekly", "fableWeekly", "monthly"):
         window = entry.get(key)
-        if isinstance(window, dict) and isinstance(window.get("usedPercent"), (int, float)):
+        if isinstance(window, dict) and numeric(window.get("usedPercent")) and window["usedPercent"] <= 100:
             out.append((key, window["usedPercent"], reset_of(window)))
     for index, bucket in enumerate(entry.get("buckets") or [], start=1):
         if isinstance(bucket, dict) and isinstance(bucket.get("usedPercent"), (int, float)):
@@ -64,8 +67,12 @@ def windows(entry):
     return out
 
 
+def numeric(value):
+    return type(value) in (int, float) and 0 <= value < 10**14
+
+
 def reset_of(window):
-    if window.get("resetsAt"):
+    if numeric(window.get("resetsAt")) and window["resetsAt"]:
         return dt.datetime.fromtimestamp(window["resetsAt"] / 1000).isoformat(timespec="minutes")
     description = window.get("resetDescription")
     if isinstance(description, str) and re.fullmatch(r"\d{1,2}:\d{2}(?:\s?[AP]M)?", description):
@@ -73,10 +80,10 @@ def reset_of(window):
     return None
 
 
-def band(headroom, wins):
+def band(headroom, reserve=None):
     if headroom is None:
         return "unknown"
-    if any(used >= 100 for _, used, _ in wins) or headroom < TIGHT:
+    if (reserve is None and headroom < TIGHT) or (reserve is not None and headroom <= reserve):
         return "hold"
     return "ready" if headroom >= READY else "tight"
 
@@ -93,7 +100,7 @@ def error_class(error):
     return "provider_error" if error else None
 
 
-def summarize(limits):
+def summarize(limits, reserve=TIGHT):
     rows = []
     for name, entry in limits.items():
         if not isinstance(entry, dict) or "status" not in entry:
@@ -102,8 +109,9 @@ def summarize(limits):
         if provider == "opencodeGo" or name == "opencodeGo":
             provider = "opencode-go"
         wins = windows(entry) if entry.get("status") == "ok" else []
-        headroom = 100 - max(used for _, used, _ in wins) if wins else None
-        binding = max(wins, key=lambda window: window[1]) if wins else None
+        eligible = [w for w in wins if w[0] == "session"] if provider in PAIR else wins
+        binding = max(eligible, key=lambda window: window[1], default=None)
+        headroom = 100 - binding[1] if binding else None
         err = error_class(entry.get("error"))
         note = {
             "no_go_subscription": "No OpenCode Go subscription reported by Orca.",
@@ -119,7 +127,7 @@ def summarize(limits):
             "headroom": headroom,
             "binding_window": binding[0] if binding else None,
             "resets": binding[2] if binding else None,
-            "band": band(headroom, wins),
+            "band": band(headroom, reserve if provider in PAIR else None),
             "error_class": err,
             "note": note,
             "observed": reset_of({"resetsAt": entry["updatedAt"]}) if entry.get("updatedAt") else None,
@@ -212,8 +220,53 @@ def live_availability():
     }
 
 
-def snapshot(limits, availability=None):
-    return {"subscriptions": summarize(limits), "opencode": availability or live_availability()}
+def balance(limits, previous, reserve, now):
+    """Orca timestamps are milliseconds. Only compare recent samples in one session."""
+    samples = {}
+    candidates = {}
+    for name in PAIR:
+        entry = limits.get(name)
+        if not isinstance(entry, dict) or entry.get("status") != "ok":
+            continue
+        session = entry.get("session")
+        if not isinstance(session, dict):
+            continue
+        used, reset, stamp = session.get("usedPercent"), session.get("resetsAt"), entry.get("updatedAt")
+        if not all(map(numeric, (used, reset, stamp))) or used > 100:
+            continue
+        if not (0 <= now - stamp <= 600_000 and now < reset <= stamp + 18_000_000):
+            continue
+        sample = samples[name] = dict(used=used, reset=reset, stamp=stamp, state="provisional")
+        old = previous.get(name, {})
+        if (isinstance(old, dict) and old.get("reset") == reset and numeric(old.get("stamp")) and numeric(old.get("used"))
+                and 180_000 <= stamp - old["stamp"] <= 3_600_000 and old["used"] <= used):
+            rate = (used - old["used"]) * 3_600_000 / (stamp - old["stamp"])
+            end = used + rate * (reset - stamp) / 3_600_000
+            sample.update(points_per_hour=round(rate, 2), projected=round(end, 2), state="recent")
+        if sample.get("projected", used) >= 100 - reserve:
+            sample["state"] = "hold"
+        else:
+            candidates[name] = sample
+    # Compare like with like. With only one speed, compare current use provisionally.
+    metric = "projected" if all("projected" in x for x in candidates.values()) else "used"
+    ranked = sorted(candidates, key=lambda name: candidates[name][metric])
+    choice = ranked[0] if ranked else "wait"
+    if len(ranked) == 2 and candidates[ranked[0]][metric] == candidates[ranked[1]][metric]:
+        choice = "keep split"
+    return dict(samples=samples, next=choice, metric=metric, reserve=reserve)
+
+
+def snapshot(limits, availability=None, previous=None, reserve=TIGHT):
+    decision = balance(limits, previous or {}, reserve, time.time() * 1000)
+    rows = summarize(limits, reserve)
+    for row in rows:
+        if row["provider"] in PAIR:
+            sample = decision["samples"].get(row["provider"])
+            if not sample:
+                row["band"] = "unknown"
+            elif sample["state"] == "hold":
+                row["band"] = "hold"
+    return {"subscriptions": rows, "balance": decision, "opencode": availability or live_availability()}
 
 
 def table(data):
@@ -223,6 +276,15 @@ def table(data):
         left = f"{row['headroom']}%" if row["headroom"] is not None else "?"
         lines.append(f"{row['provider']:<13}{row['band']:<9}{left:>5}  {(row['binding_window'] or '-'):<22}"
                      f"{(row['resets'] or '-'):<18}{row['note'] or ''}")
+    decision = data["balance"]
+    for name in PAIR:
+        sample = decision["samples"].get(name, {})
+        row = next((r for r in rows if r["provider"] == name), {})
+        weekly = row.get("windows", {}).get("weekly", "?")
+        lines.append(f"{name} 5h: {sample.get('state', 'unknown')}, used {sample.get('used', '?')}%, "
+                     f"{sample.get('points_per_hour', '?')} points/h, projected {sample.get('projected', '?')}%, "
+                     f"weekly warning only: {weekly}%")
+    lines.append(f"Next: {decision['next']} by {decision['metric']} (reserve {decision['reserve']}%)")
     lines.append("\nOpenCode agents:")
     for agent, item in data["opencode"]["agents"].items():
         lines.append(f"  {agent}: {item['state']} ({item['source']}{', ' + item['error'] if item.get('error') else ''})")
@@ -238,8 +300,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--input", help="saved `orca account list --json` payload")
     parser.add_argument("--json", action="store_true", help="print JSON instead of a table")
+    parser.add_argument("--previous", type=argparse.FileType("r"), help="earlier snapshot --json")
+    parser.add_argument("--reserve", type=int, default=TIGHT, help="percent reserved for review and fixes")
     args = parser.parse_args()
-    data = snapshot(load(args.input))
+    if not 1 <= args.reserve <= 99:
+        parser.error("reserve must be 1 to 99")
+    previous = json.load(args.previous)["balance"]["samples"] if args.previous else {}
+    data = snapshot(load(args.input), previous=previous, reserve=args.reserve)
     print(json.dumps(data, indent=2) if args.json else table(data))
 
 

@@ -365,7 +365,7 @@ It pushes fixes to each PR's own branch without asking, because that's the job y
 | [`/resume-work`](skills/resume-work/SKILL.md) | You typed "continue". It checks what actually got done before it believes anyone. |
 | [`/handoff`](skills/handoff/SKILL.md) | Another agent should take over. Writes a brief they can pick up cold, with no backstory required. |
 | [`/setup-hstack`](skills/setup-hstack/SKILL.md) | It's your first install. Finds your agents and models and writes your tier map to `AGENTS.md`. |
-| [`/token-balancer`](skills/token-balancer/SKILL.md) | Checks available Orca subscription limits across named projects and recommends a model for the next task, with evidence. |
+| [`/token-balancer`](skills/token-balancer/SKILL.md) | Rechecks [five-hour balance and burn](docs/model-routing.md#five-hour-routing-for-claude-code-and-codex) at each worker report and recommends where the next task goes. |
 | [`/benchmark`](skills/benchmark/SKILL.md) | Measures skill quality, harness loading and routing in fresh environments; [results](docs/benchmark-results.md) and the [matrix](docs/benchmark.md) stay explicit about what was not run. |
 
 </details>
