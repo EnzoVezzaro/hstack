@@ -44,7 +44,7 @@ The CEO orchestrator uses pinned repository helpers for planning, escalation and
 | `deploy` | verify-and-fix | target platform CLI/API chosen from the project (tool) | user install / host tool; see the skill prerequisites |
 | `docs-content` | — | `antislop` and copywriting sources (not bundled; provenance not verified here) | user install / host tool; see the skill prerequisites |
 | `fix-ci` | verify-and-fix | GitHub CLI `gh` (tool) or platform CI API | install <https://cli.github.com> and authenticate |
-| `game-art` | interface-check, visual-test | optional external Agent Sprite Forge v1.0.0 (pinned 508103db) | inspect [upstream](https://github.com/0x0funky/agent-sprite-forge/tree/508103db2b340b2cda0de3bd2b198d0e9f233b7e); not bundled/installed; explicit provider authorization only |
+| `game-art` | interface-check, visual-test | optional external Agent Sprite Forge v1.0.0 (pinned 5375f7d2) | inspect [upstream](https://github.com/0x0funky/agent-sprite-forge/tree/5375f7d274acc40ef20638d9bcc9777dc6eba599); not bundled/installed; explicit provider authorization only |
 | `get-stoned` | — | none | n/a |
 | `haf` | interface-check, ui-design | `ego-browser` / browser access (tool) | install the `ego-browser` skill or use an existing browser; Ego Lite is a separate tool |
 | `handoff` | acc-context | live Orca CLI (tool) for discovery/delivery; optional `acc-context` | install Orca (<https://github.com/stablyai/orca>); verify with `orca --help` |

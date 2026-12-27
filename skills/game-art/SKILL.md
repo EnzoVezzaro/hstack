@@ -10,7 +10,7 @@ metadata:
 
 Shared rules (bundled in `references/`): [execution contract](references/skill-contract.md), [V6 roles](references/hstack-v6.md), [model routing](references/model-routing.md). Other H Stack skills are **optional companions**, not installed with this skill.
 
-Use [Agent Sprite Forge](https://github.com/0x0funky/agent-sprite-forge/tree/508103db2b340b2cda0de3bd2b198d0e9f233b7e) (MIT, v1.0.0) as an optional, pinned external workflow. See [integration and validation](references/agent-sprite-forge.md). Do not install, execute an unreviewed skill, send private assets or spend by default. Existing provider access is not consent for API charges. Prefer existing art, an already authorized no-cost host tool or deterministic offline processing; stop if new media generation has no allowed route.
+Use [Agent Sprite Forge](https://github.com/0x0funky/agent-sprite-forge/tree/5375f7d274acc40ef20638d9bcc9777dc6eba599) (MIT, v1.0.0) as an optional, pinned external workflow. See [integration and validation](references/agent-sprite-forge.md). Do not install, execute an unreviewed skill, send private assets or spend by default. Existing provider access is not consent for API charges. Prefer existing art, an already authorized no-cost host tool or deterministic offline processing; stop if new media generation has no allowed route.
 
 1. Resolve the named game repo, existing style reference, asset contract, engine, logical dimensions, alpha, palette, frame order, duration and anchors. Keep original and editable source.
 2. Approve one master still per character, inspect at actual play size. Batch action requests only after approval.
