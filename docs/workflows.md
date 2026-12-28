@@ -46,6 +46,7 @@ Twelve core workflows from the activity analysis of Claude Code, Codex, OpenCode
 | `deploy` | `/deploy` | W5 Publicar y git |
 | `antislop-review` | `/antislop-review` | W10 Diseño UI / landing |
 | `game-art` | `/game-art <project>` | Game artwork, sprite/animation QA and actual engine integration |
+| `game-distribution` | `/game-distribution <project> [audit\|prepare\|submit\|verify\|monitor]` | Game marketing, platform ranking, release listings, submission evidence and verified distribution |
 | `motion-graphic` | `/motion-graphic` | W10 Diseño UI / landing |
 | `seo-audit` | `/seo-audit` | W7 Contenido, productos y docs |
 | `seo` | `/seo` | W7 Contenido, productos y docs |
@@ -97,7 +98,7 @@ The router [`/hstack`](../skills/hstack/SKILL.md) classifies work and names one 
 | Change or design UI | `ui-design` for design work; `interface-check` for a screen-level pass; `visual-test` for real interaction | `haf` is inspiration research only. For a requested experiment, use the optional `ui-design` lab to compare a prototype against a baseline; `visual-test` verifies it |
 | Learn from a video, compile a skill, or make/review a video | `video-lab` (select learn, skill, breakdown, style, make/edit or verify) | Existing Video Skill, visual-analysis and rendering companions; `motion-graphic` remains focused. No duplicated extractor or renderer |
 | Coordinate agents | `relay-room` for one live Orca project; `coordinate-agents` for several workers | `stoner` is a standing long-horizon loop over many repos, not a one-off coordination call |
-| Ship | `publish-git` prepares and commits; `deploy`, `release`, and `product-hunt-launch` handle their named targets | Authorization is scoped per action; see the shared [execution contract](skill-contract.md) |
+| Ship | `publish-git` prepares and commits; `deploy`, `release`, `product-hunt-launch`, and `game-distribution` handle their named targets | Authorization is scoped per action; see the shared [execution contract](skill-contract.md) |
 
 Handoffs are one-way: a skill may hand verification to `verify-and-fix`, review to `patch-patrol`, or preparation to `publish-git`, and then stops owning that step. Avoid chains that hand a task back to the skill that produced it; that is circular routing and unbounded recursive handoff.
 

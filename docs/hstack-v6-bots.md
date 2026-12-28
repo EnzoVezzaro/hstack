@@ -61,7 +61,7 @@ flowchart TD
 | Director | OpenCode | One persistent chat per project: scope, acceptance, verification. Creates and removes supervisors and workers for each task. | Supervisors and workers |
 | SEO Especialist | OpenCode | Technical SEO, keywords, rankings. | Director |
 | Marketing Tin | OpenCode | Promotion copy and assets, AdSense, staged posts. | Director, CFO |
-| Distribution | OpenCode | Launches, listings, referrals, the distribution calendar. | Director |
+| Distribution | OpenCode | Launches, listings, referrals, the distribution calendar; use [game-distribution](../skills/game-distribution/SKILL.md) for named game projects. | Director |
 | Social Media Specialist | OpenCode | The daily social pass, replies and staged posts. | Director, CFO, Job Hunting & Income Specialist |
 | Job Hunting & Income Specialist | OpenCode | Job and income opportunities. | Director (daily report), CTO, CFO, Social Media Specialist |
 | Bot Marley | Codex | Bounded experiments and divergent research with the stoner-family skills ([`get-stoned`](../skills/get-stoned/SKILL.md), [`stoner`](../skills/stoner/SKILL.md), [`haf`](../skills/haf/SKILL.md)). Reports PASS, FAIL or INCONCLUSIVE with evidence. | Director, when an experiment needs project work |

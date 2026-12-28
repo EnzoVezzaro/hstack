@@ -45,6 +45,7 @@ The CEO orchestrator uses pinned repository helpers for planning, escalation and
 | `docs-content` | — | `antislop` and copywriting sources (not bundled; provenance not verified here) | user install / host tool; see the skill prerequisites |
 | `fix-ci` | verify-and-fix | GitHub CLI `gh` (tool) or platform CI API | install <https://cli.github.com> and authenticate |
 | `game-art` | interface-check, visual-test | optional external Agent Sprite Forge v1.0.0 (pinned 5375f7d2) | inspect [upstream](https://github.com/0x0funky/agent-sprite-forge/tree/5375f7d274acc40ef20638d9bcc9777dc6eba599); not bundled/installed; explicit provider authorization only |
+| `game-distribution` | game-art, visual-test, verify-and-fix, deploy, humanize | optional official platform SDK/MCP/API, existing authorized browser or Ego Lite, marketing copy skills | [platform catalogue](../skills/game-distribution/references/platforms.md); integration/install and external publication are not automatic |
 | `get-stoned` | — | none | n/a |
 | `haf` | interface-check, ui-design | `ego-browser` / browser access (tool) | install the `ego-browser` skill or use an existing browser; Ego Lite is a separate tool |
 | `handoff` | acc-context | live Orca CLI (tool) for discovery/delivery; optional `acc-context` | install Orca (<https://github.com/stablyai/orca>); verify with `orca --help` |
