@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img alt="70 skills" src="https://img.shields.io/badge/skills-70-3b5336?style=for-the-badge">
+  <img alt="71 skills" src="https://img.shields.io/badge/skills-71-3b5336?style=for-the-badge">
   <img alt="$50 a month with optional OpenCode Go" src="https://img.shields.io/badge/whole%20crew-%2450%2Fmo-ffc44a?style=for-the-badge&labelColor=0e1413">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-0e1413?style=for-the-badge"></a>
 </p>
@@ -22,7 +22,7 @@
 
 I run a small crew of AI agents for $40 a month, or $50 with optional OpenCode Go for director work. One of them listens to me, two of them make the decisions, and a handful of free ones do the typing. It took five versions to get here. Somewhere around the third one, I stopped babysitting terminals and started finishing my coffee while it was still warm. Now I just enjoy it with some green while I talk to Codex / ChatGPT.
 
-HSTACK (read "high stack") is my setup, written down as 70 agent skills for coordinating work across multiple repositories. It runs on one rule: expensive models make decisions and cheap models do the work. The paid models plan and review; the free ones write the code. Nothing gets merged, deployed, or deleted until I say yes.
+HSTACK (read "high stack") is my setup, written down as 71 agent skills for coordinating work across multiple repositories. It runs on one rule: expensive models make decisions and cheap models do the work. The paid models plan and review; the free ones write the code. Nothing gets merged, deployed, or deleted until I say yes.
 
 The skills are plain [Agent Skills](https://agentskills.io), a folder of `skills/<name>/SKILL.md` files, so they work in Claude Code, Codex, OpenCode, Cursor, and most agents that read the format.
 
@@ -143,7 +143,7 @@ flowchart TD
 
 ## The skill execution contract
 
-All 70 skills follow the same [HStack execution contract](docs/skill-contract.md): resolve the real project and worktree, use live Orca state only after confirming the runtime, keep one owner per bounded task, verify on the reported revision, and require explicit approval for outward-facing changes. Source-skill names do not mean those tools are installed. If Orca is unavailable, a director brief remains **unsent**, never a fabricated handoff.
+All 71 skills follow the same [HStack execution contract](docs/skill-contract.md): resolve the real project and worktree, use live Orca state only after confirming the runtime, keep one owner per bounded task, verify on the reported revision, and require explicit approval for outward-facing changes. Source-skill names do not mean those tools are installed. If Orca is unavailable, a director brief remains **unsent**, never a fabricated handoff.
 
 See the [60-skill audit from November 22, 2026](docs/skill-audit-2026-11-22.md); `/benchmark` and `/resume-all` were added after it. The current slash commands are preserved; the [consolidation proposal](docs/consolidation-proposal.md) is not a migration.
 
@@ -499,6 +499,7 @@ One front door for your videos, from finding out how a tutorial works to exporti
 |---|---|
 | [`/game-art`](skills/game-art/SKILL.md) | You need game-ready characters, animation, props, tiles or maps with measurable asset QA. Optional pinned [Agent Sprite Forge](https://github.com/0x0funky/agent-sprite-forge), existing style first, no automatic paid generation. |
 | [`/blizzard-game-design-documents`](skills/blizzard-game-design-documents/SKILL.md) | Design and review one-page visual game specifications, inspired by Stone Librande; editable templates, decision and playtest evidence. |
+| [`/game-impostors`](skills/game-impostors/SKILL.md) | Optimize distant vegetation and props using multi-view impostor atlases, LOD transitions and matched visual/performance checks. |
 
 </details>
 

@@ -64,6 +64,7 @@ Layer 1 (assistant) routes; Layer 2 (Orca) owns live sessions; Layer 3 decides; 
 | Check UI, copy, or code for generic AI patterns | [antislop-review](../antislop-review/SKILL.md) |
 | Create or validate game sprites, animation, props, maps and artwork | [game-art](../game-art/SKILL.md) |
 | Design, audit, review or iterate one-page visual game design documents and gameplay mechanics | [blizzard-game-design-documents](../blizzard-game-design-documents/SKILL.md) |
+| Optimize distant 3D vegetation or props using multi-view impostors and benchmark LODs | [game-impostors](../game-impostors/SKILL.md) |
 | Learn from a video or tutorial, create a video-derived skill, break down a reference, make/edit or verify a video | [video-lab](../video-lab/SKILL.md) |
 | Make a focused coded motion graphic or animated explainer | [motion-graphic](../motion-graphic/SKILL.md) |
 | Update docs, product data, or links | [docs-content](../docs-content/SKILL.md) |
