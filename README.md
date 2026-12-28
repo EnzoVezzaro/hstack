@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img alt="68 skills" src="https://img.shields.io/badge/skills-68-3b5336?style=for-the-badge">
+  <img alt="69 skills" src="https://img.shields.io/badge/skills-69-3b5336?style=for-the-badge">
   <img alt="$50 a month with optional OpenCode Go" src="https://img.shields.io/badge/whole%20crew-%2450%2Fmo-ffc44a?style=for-the-badge&labelColor=0e1413">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-0e1413?style=for-the-badge"></a>
 </p>
@@ -22,7 +22,7 @@
 
 I run a small crew of AI agents for $40 a month, or $50 with optional OpenCode Go for director work. One of them listens to me, two of them make the decisions, and a handful of free ones do the typing. It took five versions to get here. Somewhere around the third one, I stopped babysitting terminals and started finishing my coffee while it was still warm. Now I just enjoy it with some green while I talk to Codex / ChatGPT.
 
-HSTACK (read "high stack") is my setup, written down as 68 agent skills for coordinating work across multiple repositories. It runs on one rule: expensive models make decisions and cheap models do the work. The paid models plan and review; the free ones write the code. Nothing gets merged, deployed, or deleted until I say yes.
+HSTACK (read "high stack") is my setup, written down as 69 agent skills for coordinating work across multiple repositories. It runs on one rule: expensive models make decisions and cheap models do the work. The paid models plan and review; the free ones write the code. Nothing gets merged, deployed, or deleted until I say yes.
 
 The skills are plain [Agent Skills](https://agentskills.io), a folder of `skills/<name>/SKILL.md` files, so they work in Claude Code, Codex, OpenCode, Cursor, and most agents that read the format.
 
@@ -143,7 +143,7 @@ flowchart TD
 
 ## The skill execution contract
 
-All 68 skills follow the same [HStack execution contract](docs/skill-contract.md): resolve the real project and worktree, use live Orca state only after confirming the runtime, keep one owner per bounded task, verify on the reported revision, and require explicit approval for outward-facing changes. Source-skill names do not mean those tools are installed. If Orca is unavailable, a director brief remains **unsent**, never a fabricated handoff.
+All 69 skills follow the same [HStack execution contract](docs/skill-contract.md): resolve the real project and worktree, use live Orca state only after confirming the runtime, keep one owner per bounded task, verify on the reported revision, and require explicit approval for outward-facing changes. Source-skill names do not mean those tools are installed. If Orca is unavailable, a director brief remains **unsent**, never a fabricated handoff.
 
 See the [60-skill audit from November 22, 2026](docs/skill-audit-2026-11-22.md); `/benchmark` and `/resume-all` were added after it. The current slash commands are preserved; the [consolidation proposal](docs/consolidation-proposal.md) is not a migration.
 
@@ -433,7 +433,6 @@ Where it lands is a choice, not a built-in: GitHub releases, Vercel, AWS, Google
 | [`/publish-git`](skills/publish-git/SKILL.md) | Commit, push, merge. Asks before anything leaves your machine. |
 | [`/deploy`](skills/deploy/SKILL.md) | `/deploy <deployment-source>`. Confirms the target and version, deploys, then checks the live site runs that version. |
 | [`/set-analytics`](skills/set-analytics/SKILL.md) | You'd like to know if anyone uses the thing. Installs PostHog (by default), plans the first events, adds a proxy and consent, and checks real events arrive. |
-| [`/product-hunt-launch`](skills/product-hunt-launch/SKILL.md) | It's launch day. Drafts the listing and the assets, and posts only when you say go. |
 
 </details>
 
@@ -463,6 +462,16 @@ Where it lands is a choice, not a built-in: GitHub releases, Vercel, AWS, Google
 | [`/seo`](skills/seo/SKILL.md) | One front door for search and AI-answer visibility: audit read-only, fix only what you approve, then benchmark and measure. |
 | [`/security-backend`](skills/security-backend/SKILL.md) | Auth, endpoints, migrations, infra, or a key that ended up somewhere it shouldn't. Starts on a top-tier model. |
 | [`/skill-workbench`](skills/skill-workbench/SKILL.md) | Turn repeated work into an evidence-backed, tested skill. |
+
+</details>
+
+<details open>
+<summary><b>📣 Marketing & distribution</b></summary>
+
+| Skill | Use it when |
+|---|---|
+| [`/product-hunt-launch`](skills/product-hunt-launch/SKILL.md) | Draft a launch listing and assets; publish only to the approved destination. |
+| [`/game-distribution`](skills/game-distribution/SKILL.md) | Rank game storefronts, AI-native communities and web portals; prepare, submit, verify and monitor approved releases. Includes a [42-platform catalogue](skills/game-distribution/references/platforms.md) and per-game ledger. |
 
 </details>
 
@@ -542,6 +551,7 @@ release:      /release <project>
 deploy:       /deploy <project> main
 analytics:    /set-analytics <project> PostHog, EU region, session replay only after cookie consent.
 launch:       /product-hunt-launch <project> Draft everything for Tuesday. Don't post.
+games:        /game-distribution <project> audit  # Rank web and AI-game channels; do not publish.
 words:        /humanize <project> the launch post.
 ideas:        /get-stoned <project> How could onboarding work without a signup form?
 inspiration:  /haf <project> Scroll-driven landing pages with 3D type, for a developer tool.
@@ -575,6 +585,7 @@ Install these together:
 | `puff-puff-pass` | `implement-feature`, `patch-patrol`, `publish-git` |
 | `ui-design`, `haf` | `interface-check`, `ui-design` |
 | `product-hunt-launch` | `humanize`, `motion-graphic`, `ui-design` |
+| `game-distribution` | `game-art`, `visual-test`, `verify-and-fix`, `deploy`, `humanize` |
 | `video-lab` | `motion-graphic`, `humanize`, `visual-test` when relevant |
 | `write-readme-opensource`, `reposell-release` | `protect-repo` |
 | `implement-feature`, `resume-work`, `handoff` | `acc-context` (when a repo has `.acc/`) |

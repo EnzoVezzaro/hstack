@@ -1,6 +1,6 @@
 # Workflow map
 
-H Stack groups the recurring work into four shelves. The map separates behavior visible in the local monthly activity analysis from new compositions, and names the evidence tier for each. It does not claim that an H Stack route name was historically invoked.
+H Stack groups the recurring work into five shelves. The map separates behavior visible in the local monthly activity analysis from new compositions, and names the evidence tier for each. It does not claim that an H Stack route name was historically invoked.
 
 ## Work shelves
 
@@ -10,6 +10,7 @@ H Stack groups the recurring work into four shelves. The map separates behavior 
 | Experience and recovery | Visual reviews, responsive and accessibility checks, regression recovery | Interface Check, Save Point | Visual-review sources (`impeccable`, `antislop-ui`, `orca-computer-use`) were invoked; Save Point is inferred from repeated user corrections. Both route names are thread-only. |
 | Daily operations | Morning briefings, day/week/month planning, end-of-day reports, blockers | A New Day, Plan Horizon, Wrap Day, Blocker Radar | User-specified routines over live Orca state; no historic invocation was found. |
 | Video Lab | Video-learning and production tasks requested by the owner | Video Lab, Motion Graphics | Proposed route composition from separately discovered skills and an observed tutorial transcript; no historical Video Lab invocation or render run claimed. |
+| Marketing & distribution | Owner-requested game distribution inventory and listing workflows | Game Distribution, Product Hunt Launch | New game-specific composition; no historical skill invocation or live publication claimed. |
 
 ## Routing rules
 
@@ -18,6 +19,7 @@ H Stack groups the recurring work into four shelves. The map separates behavior 
 - H Stack serves work across multiple repositories. Identify the `<project>` or explicitly list all projects before routing; never assume the currently open repo is the target.
 - For a code change, start at **HSTACK (`/hstack`)**. It routes to project coordination, interface work, regression recovery, independent review, or skill authoring.
 - For game-specific sprites, animation, maps and prop art, use **Game Art**: a proposed, project-first workflow with optional Agent Sprite Forge and actual game validation, not historical invocation evidence.
+- For game marketing and publication, use **[Game Distribution](../skills/game-distribution/SKILL.md)**: a new owner-requested composition of platform research, actual release QA, listing stages and evidence. It is not historical invocation or proof of live integration.
 - **Take One Dude** is a new composition for a single agent to own one named project outcome, choose a bounded execution path, and report concrete probe evidence; it is not a historic skill invocation.
 - For a repeated non-video task, use **Skill Workbench**. It builds a skill from recorded evidence rather than assumed preferences.
 - For video learning, video-to-skill, reference analysis, original video production and verification, use **[Video Lab](../skills/video-lab/SKILL.md)**. Select only the needed specialists from its [toolbox](../skills/video-lab/references/toolbox.md); learning alone is not execution or permission to install. Motion Graphics remains a focused companion.

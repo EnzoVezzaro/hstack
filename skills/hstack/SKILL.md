@@ -53,6 +53,7 @@ Layer 1 (assistant) routes; Layer 2 (Orca) owns live sessions; Layer 3 decides; 
 | Commit, push, merge | [publish-git](../publish-git/SKILL.md) |
 | Deploy from a given source | [deploy](../deploy/SKILL.md) |
 | Launch on Product Hunt | [product-hunt-launch](../product-hunt-launch/SKILL.md) |
+| Distribute a game on web portals, AI game communities or stores; prepare, submit, verify or monitor listings | [game-distribution](../game-distribution/SKILL.md) |
 | Add analytics to the product (PostHog by default) | [set-analytics](../set-analytics/SKILL.md) |
 | Merge to main and clear worktrees and branches | [cleanup-worktrees-branches](../cleanup-worktrees-branches/SKILL.md) |
 | Get many branches and worktrees ready to merge into main, in the right order | [reconcile-branches](../reconcile-branches/SKILL.md) |
