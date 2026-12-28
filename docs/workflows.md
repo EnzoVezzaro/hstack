@@ -46,6 +46,7 @@ Twelve core workflows from the activity analysis of Claude Code, Codex, OpenCode
 | `deploy` | `/deploy` | W5 Publicar y git |
 | `antislop-review` | `/antislop-review` | W10 Diseño UI / landing |
 | `game-art` | `/game-art <project>` | Game artwork, sprite/animation QA and actual engine integration |
+| `blizzard-game-design-documents` | `/blizzard-game-design-documents <project>` | Visual one-page game design, mechanics, review and playtest evidence |
 | `game-distribution` | `/game-distribution <project> [audit\|prepare\|submit\|verify\|monitor]` | Game marketing, platform ranking, release listings, submission evidence and verified distribution |
 | `motion-graphic` | `/motion-graphic` | W10 Diseño UI / landing |
 | `seo-audit` | `/seo-audit` | W7 Contenido, productos y docs |

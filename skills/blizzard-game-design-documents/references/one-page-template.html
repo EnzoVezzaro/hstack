@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-page game design · synthetic feature example</title>
+<style>
+  @page { size: A4 landscape; margin: 9mm; }
+  * { box-sizing: border-box; }
+  :root { --ink:#18313c; --paper:#fffdf8; --line:#c7d7d4; --teal:#086e68; --amber:#9a5316; }
+  body { margin:0; color:var(--ink); background:var(--paper); font:11pt/1.24 system-ui,sans-serif; }
+  .sheet { max-width:279mm; min-height:190mm; margin:auto; padding:0; display:grid; grid-template-rows:auto auto 1fr auto; gap:3mm; }
+  header { border-bottom:2px solid var(--teal); padding-bottom:2mm; display:flex; justify-content:space-between; align-items:flex-end; gap:6mm; }
+  h1 { font-size:24pt; line-height:1; margin:0 0 1mm; letter-spacing:-.05em; }
+  h2 { font-size:13pt; margin:0 0 2mm; line-height:1.1; }
+  p { margin:0; } .meta { text-align:right; font-size:9pt; } .kicker { font-size:8.5pt; text-transform:uppercase; letter-spacing:.1em; font-weight:700; color:var(--teal); }
+  .purpose { display:grid; grid-template-columns:1.2fr 1fr; gap:4mm; }
+  .card { border:1px solid var(--line); border-radius:2mm; padding:3mm; background:white; }
+  .body { display:grid; grid-template-columns:2.05fr 1fr; gap:3mm; }
+  .flow { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; align-items:stretch; gap:2mm; margin-top:4mm; }
+  .node { min-height:22mm; border:1.4px solid var(--teal); padding:2.5mm; border-radius:1.5mm; background:#edf8f5; }
+  .step { font-weight:700; display:block; font-size:10pt; color:var(--teal); margin-bottom:1.3mm; }
+  .arrow { align-self:center; font-size:17pt; font-weight:700; color:var(--teal); }
+  .paths { margin-top:3mm; display:grid; grid-template-columns:1fr 1fr; gap:2.5mm; }
+  .path { border-left:3px solid var(--teal); padding:2mm 3mm; background:#f0f8f6; font-size:10pt; }
+  .path.warning { border-color:var(--amber); background:#fff5e8; } .path strong { display:block; margin-bottom:1mm; }
+  .aside { display:grid; gap:2mm; grid-template-rows:auto auto; }
+  ul { margin:0; padding-left:4mm; } li { margin-bottom:1mm; }
+  footer { font-size:9pt; border-top:1px solid var(--line); padding-top:1.6mm; display:flex; justify-content:space-between; gap:4mm; }
+  @media screen and (max-width:760px) { .sheet { padding:14px; } header,.purpose,.body,.paths { display:block; } .card { margin-bottom:10px; } .flow { grid-template-columns:1fr; } .arrow { transform:rotate(90deg); justify-self:center; } .meta {text-align:left;} }
+  @media print { body {print-color-adjust:exact; -webkit-print-color-adjust:exact;} .sheet{max-width:none;min-height:0;} .card, .flow, .paths {break-inside:avoid;} }
+</style>
+</head>
+<body>
+<!-- Replace the fictional content, retain explicit decision/test labels; adjust page size or split if a spec no longer fits. -->
+<main class="sheet" aria-label="One-page design sheet">
+<header>
+  <div><p class="kicker">Synthetic example · SYS-01 · core mechanic</p><h1>Island courier: deliver safely</h1><p>An original sample for a fictional adventure game.</p></div>
+  <div class="meta"><strong>r1 · Proposed</strong><br>Owner: TBD · Build: not checked<br>Page: A4 landscape</div>
+</header>
+<section class="purpose" aria-label="Purpose and rules">
+  <div class="card"><h2>Player experience</h2><p>Choose a route under changing conditions, help a resident and see your progress preserved.</p></div>
+  <div class="card"><h2>System rule</h2><p>A delivery counts only on arrival. A blocked route explains its condition and offers an alternative.</p></div>
+</section>
+<section class="body">
+  <section class="card"><h2>Core player loop</h2><p>Input → state → feedback → completion or recovery.</p>
+    <div class="flow" aria-label="Choose route, travel and deliver">
+      <div class="node"><span class="step">01 · Choose</span>View destinations and route constraints.</div><span class="arrow" aria-hidden="true">→</span>
+      <div class="node"><span class="step">02 · Travel</span>Move through the region; evaluate a gate.</div><span class="arrow" aria-hidden="true">→</span>
+      <div class="node"><span class="step">03 · Deliver</span>Confirm arrival, mark objective complete.</div>
+    </div>
+    <div class="paths"><div class="path"><strong>Pass / success · T01</strong>Receive feedback, bank progress, choose next delivery.</div><div class="path warning"><strong>Blocked / failed · T02, T03</strong>Explain condition, reroute or return to checkpoint; banked progress stays.</div></div>
+  </section>
+  <aside class="aside" aria-label="Review and test conditions">
+    <div class="card"><h2>Acceptance cases</h2><ul><li><strong>T01:</strong> objective updates on arrival.</li><li><strong>T02:</strong> blocked gate gives useful feedback.</li><li><strong>T03:</strong> retry preserves banked progress.</li><li><strong>T04:</strong> printed sheet has one legible page.</li></ul></div>
+    <div class="card"><h2>Decision log / unknowns</h2><p>All mechanic details are fictional proposals. Exact route time, retry cost and accessibility targets are TBD. Real game test evidence: none.</p></div>
+  </aside>
+</section>
+<footer><span>OVERVIEW → SYS-01 · Original template, independent adaptation of one-page design principles.</span><span>Design ≠ implemented gameplay.</span></footer>
+</main>
+</body>
+</html>
