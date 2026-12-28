@@ -33,6 +33,7 @@ The CEO orchestrator uses pinned repository helpers for planning, escalation and
 | `antislop-review` | — | `antislop` source-skill family and copywriting sources (not bundled; provenance not verified here) | not bundled; locally discoverable, provenance unverified unless documented upstream |
 | `benchmark` | — | optional `skillevaluator` (tool); other frameworks are references only | user install / host tool; see the skill prerequisites |
 | `blizzard-game-design-documents` | game-art, visual-test, verify-and-fix | optional existing SVG/Mermaid/HTML editor and print/PDF renderer | [source evidence](../skills/blizzard-game-design-documents/references/source-evidence.md); no official Blizzard tool or automatic installation |
+| `game-impostors` | game-art, visual-test, verify-and-fix | existing game renderer; optional Node.js reference tests | [source evidence](../skills/game-impostors/references/source-evidence.md); no paid plugin or automatic installation |
 | `blocker-radar` | — | live Orca CLI (tool, not a source skill) | install Orca (<https://github.com/stablyai/orca>); verify with `orca --help` |
 | `break-it-down` | — | ACC when a repo has `.acc/`; ACE CLI (tool) when used | user install / host tool; see the skill prerequisites |
 | `check-github` | — | GitHub CLI `gh` (tool) | install <https://cli.github.com> and authenticate |

@@ -17,6 +17,7 @@ HSTACK is the workflow policy. Orca is the system of record and the executor for
 - Use `video-lab` for video research, tutorial-derived skills, production, editing and verification. Use `motion-graphic` for a focused coded animation or explainer and `skill-workbench` for reusable non-video workflows.
 - Use `game-art` for game sprites, animation, props, tiles and maps. Check the asset contract and verify changes in the target game before accepting them.
 - Use `blizzard-game-design-documents` for one-page visual specifications, approved design decisions and actual playtest acceptance. It is an independent adaptation of Stone Librande’s public method.
+- Use `game-impostors` for multi-view impostor baking, rendering and matched performance/visual benchmarks; preserve near mesh and gameplay fallbacks.
 - Use `game-distribution` for game marketing and distribution. Marketing Tin prepares listing assets, Distribution tracks approved platform submissions and actual acceptance, and the Director owns release QA and changes.
 - Use `recalibrate` for a one-time five-hour check of Claude and Codex that reassigns approved work, with an optional priority side. Use `token-balancer` for recommendations without changes.
 
