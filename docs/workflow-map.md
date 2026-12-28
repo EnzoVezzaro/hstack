@@ -18,6 +18,7 @@ H Stack groups the recurring work into five shelves. The map separates behavior 
 
 - H Stack serves work across multiple repositories. Identify the `<project>` or explicitly list all projects before routing; never assume the currently open repo is the target.
 - For a code change, start at **HSTACK (`/hstack`)**. It routes to project coordination, interface work, regression recovery, independent review, or skill authoring.
+- For a scoped gameplay design question use **[Blizzard-style Game Design Documents](../skills/blizzard-game-design-documents/SKILL.md)**: a new, independent, source-attributed one-page visual design and review composition, not historical invocation or live game proof.
 - For game-specific sprites, animation, maps and prop art, use **Game Art**: a proposed, project-first workflow with optional Agent Sprite Forge and actual game validation, not historical invocation evidence.
 - For game marketing and publication, use **[Game Distribution](../skills/game-distribution/SKILL.md)**: a new owner-requested composition of platform research, actual release QA, listing stages and evidence. It is not historical invocation or proof of live integration.
 - **Take One Dude** is a new composition for a single agent to own one named project outcome, choose a bounded execution path, and report concrete probe evidence; it is not a historic skill invocation.
