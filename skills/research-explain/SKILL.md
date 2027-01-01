@@ -22,6 +22,10 @@ Layer 4 gathers evidence; Layer 3 decides on the recommendation. See [hstack-v6.
 4. Explain the mechanism. Separate what is verified from what is inferred.
 5. Make a recommendation with the main unknowns.
 
+## Public company and role research
+
+Start with official company pages, job postings and published team or press contacts. If those sources do not answer a specific business question, an existing authorized Monid connection can help discover candidate organizations and professional roles. Read [the optional Monid workflow](references/monid-people.md) before making any call. It is a discovery aid, not an identity authority, screening service, or permission to contact people. No connection or spending is enabled by this skill.
+
 ## Report
 
 Question, candidates compared, recommendation, evidence with links, and unknowns. Make no code changes.

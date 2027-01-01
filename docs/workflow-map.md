@@ -35,3 +35,5 @@ H Stack groups the recurring work into five shelves. The map separates behavior 
 The source report covers 2026-10-21 through 2026-11-21. It searched local Claude Code transcripts and a partial Orca bridge audit; it did not cover every harness, machine, account, or session store. See [skill-usage.md](skill-usage.md) for counts and limitations. H Stack's composition names are not presented as prior usage.
 
 Three compositions drafted in the earlier revision — `field-notes`, `launch-runway`, and `portfolio-radio` — are not part of this inventory. They had no invoked, mentioned, or inferred evidence tier and were proposed only as new names over recurring activity; they were removed rather than kept to reach a skill count. `field-notes` and `portfolio-radio` were also explicitly rejected.
+
+- For public company and role research, the optional [Monid reference](../skills/research-explain/references/monid-people.md) extends the existing research workflow. This is a new reference, not evidence of an installed or previously used connector.
