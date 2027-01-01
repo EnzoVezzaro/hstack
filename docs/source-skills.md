@@ -76,7 +76,7 @@ The CEO orchestrator uses pinned repository helpers for planning, escalation and
 | `relay-room` | — | live Orca CLI (tool); optional `orca-cli` / `orchestration` source skills | install Orca (<https://github.com/stablyai/orca>); verify with `orca --help` |
 | `release` | verify-and-fix, humanize | GitHub CLI `gh` (tool); npm when publishing a package | install <https://cli.github.com> and authenticate |
 | `reposell-release` | protect-repo | `reposell` CLI (tool) | user install / host tool; see the skill prerequisites |
-| `research-explain` | — | GitHub CLI `gh` (tool) | install <https://cli.github.com> and authenticate |
+| `research-explain` | — | GitHub CLI `gh`; optional Monid People API/MCP for public business-role lookups | [GitHub CLI](https://cli.github.com); [Monid workflow](../skills/research-explain/references/monid-people.md); separate owner-approved connection, verified $0 cap, never bundled or installed automatically |
 | `resume-all` | resume-work, token-balancer | live Orca CLI (tool, not a source skill); optional `orca-cli` source skill | install Orca (<https://github.com/stablyai/orca>); verify with `orca --help` |
 | `orca-bot-roster` | coordinate-agents, resume-all, blocker-radar, stoner | live Orca CLI (tool, not a source skill) | install Orca (<https://github.com/stablyai/orca>); verify with `orca --help` |
 | `resume-work` | acc-context | live Orca CLI (tool, not a source skill) | install Orca (<https://github.com/stablyai/orca>); verify with `orca --help` |
